@@ -1,0 +1,11 @@
+# The libraries used in the Week 12 labs. Install the versions your lab environment already runs,
+# and write the versions you used into this file before the freeze (pip freeze helps).
+langgraph
+langchain
+langchain-openai
+langchain-chroma
+chromadb
+rank-bm25
+spacy
+pandas
+python-dotenv

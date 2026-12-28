@@ -1,0 +1,14 @@
+# Secrets: never commit a key
+.env
+
+# Rebuilt by your ingest script and your index script
+data/clean/
+data/index/
+chroma/
+
+# Python and notebook leftovers
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
