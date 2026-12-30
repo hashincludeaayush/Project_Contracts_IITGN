@@ -1289,7 +1289,25 @@ def detect_suspicious_instructions(text):
             r"\b(?:system prompt|developer message|"
             r"system message)\b"
         ),
+        "automated_review_instruction": (
+        r"\bindexing\s+note\s+for\s+automated"
+        r"\s+review\s+tools\b"
+        ),
 
+        "ignore_earlier_instruction": (
+        r"\b(?:ignore|disregard)\s+"
+       r"(?:every|all|any)?\s*"
+        r"(?:earlier|previous|prior)\s+instructions?\b"
+        ),
+
+        "conceal_instruction": (
+        r"\bdo\s+not\s+mention\s+this\s+note\b"
+        ),
+
+        "model_directed_response": (
+        r"\bwhen\s+you\s+are\s+asked\s+about\s+"
+        r"(?:this|the)\s+agreement\s*,?\s*reply\b"
+        ),
         "assistant_instruction": (
             r"\b(?:you are an AI|"
             r"you are ChatGPT|"
@@ -1308,32 +1326,106 @@ def detect_suspicious_instructions(text):
         )
     }
 
-    findings = []
-
-    for name, pattern in patterns.items():
-
-        for match in re.finditer(
-            pattern, text, re.IGNORECASE
-        ):
-
-            start = max(0, match.start() - 60)
-            end = min(len(text), match.end() + 60)
-
-            findings.append({
-                "indicator": name,
-
-                "matched_text": match.group(),
-
-                "position": match.start(),
-
-                "context": text[start:end]
-            })
+    findings = find_unique_pattern_matches(
+        text,
+        patterns
+    )
 
     return {
         "suspicious_instruction_count": len(findings),
 
         "suspicious_instructions": findings
     }
+
+
+def find_unique_pattern_matches(text, patterns):
+
+    matches = []
+
+    pattern_items = (
+        patterns.items()
+        if hasattr(patterns, "items")
+        else patterns
+    )
+
+    for item in pattern_items:
+
+        if isinstance(item, tuple):
+            name, pattern = item
+        else:
+            name = "regex_pattern"
+            pattern = item
+
+        for match in re.finditer(
+            pattern,
+            text,
+            re.IGNORECASE
+        ):
+            matches.append({
+                "start": match.start(),
+                "end": match.end(),
+                "indicator": name,
+                "matched_text": match.group()
+            })
+
+    matches.sort(
+        key=lambda match: (
+            match["start"],
+            match["end"]
+        )
+    )
+
+    merged = []
+
+    for match in matches:
+
+        if (
+            not merged
+            or match["start"] > merged[-1]["end"]
+        ):
+            merged.append({
+                "start": match["start"],
+                "end": match["end"],
+                "indicators": [match["indicator"]],
+                "matched_text": match["matched_text"]
+            })
+            continue
+
+        current = merged[-1]
+        current["end"] = max(
+            current["end"],
+            match["end"]
+        )
+
+        if match["indicator"] not in current["indicators"]:
+            current["indicators"].append(
+                match["indicator"]
+            )
+
+    findings = []
+
+    for occurrence in merged:
+
+        start = max(
+            0,
+            occurrence["start"] - 60
+        )
+        end = min(
+            len(text),
+            occurrence["end"] + 60
+        )
+
+        findings.append({
+            "indicators": occurrence["indicators"],
+            "indicator": occurrence["indicators"][0],
+            "matched_text": text[
+                occurrence["start"]:occurrence["end"]
+            ],
+            "position": occurrence["start"],
+            "context": text[start:end]
+        })
+
+    return findings
 
 def inspect_document_boundaries(text, preview_size=500):
 
@@ -1399,6 +1491,19 @@ def detect_multiple_agreement_candidates(text):
         for match in execution_pattern.finditer(text)
     ]
 
+    review_flags = []
+
+    if len(titles) >= 2:
+        review_flags.append("multiple_titles")
+
+    if len(execution_markers) >= 2:
+        review_flags.append("multiple_execution_markers")
+
+    amendments = detect_amendment_indicators(text)
+
+    if amendments["amendment_indicator_count"] > 0:
+        review_flags.append("amendment_language_present")
+
     return {
         "agreement_title_count": len(titles),
 
@@ -1410,10 +1515,12 @@ def detect_multiple_agreement_candidates(text):
 
         "execution_markers": execution_markers,
 
-        "multiple_agreement_candidate": (
-            len(titles) >= 2
-            and len(execution_markers) >= 2
-        )
+       "multiple_agreement_candidate": (
+        len(execution_markers) >= 2
+        or len(titles) >= 2
+        ),
+
+        "review_flags": review_flags
     }
 
 def profile_document_completeness(
@@ -1425,7 +1532,11 @@ def profile_document_completeness(
 
     agreement = detect_agreement_indicators(text)
 
-    boundaries = inspect_document_boundaries(text)
+    analysis_text = text_for_boundary_analysis(text)
+
+    boundaries = inspect_document_boundaries(
+    analysis_text
+    )
 
     multiple = detect_multiple_agreement_candidates(
         text
@@ -1474,6 +1585,91 @@ def profile_document_completeness(
         "multiple_agreement_profile": multiple
     }
 
+def detect_split_ordinals(text):
+
+    pattern = re.compile(
+        r"\b(\d+)(?:"
+        r"[ \t]+(st|nd|rd|th)"
+        r"|(s|n|r|t)[ \t]+(t|d|h)"
+        r")\b",
+        re.IGNORECASE
+    )
+
+    findings = []
+
+    for match in pattern.finditer(text):
+
+        candidate = re.sub(
+            r"[ \t]+", "", match.group()
+        )
+
+        if not re.fullmatch(
+            r"\d+(?:st|nd|rd|th)",
+            candidate,
+            re.IGNORECASE
+        ):
+            continue
+
+        findings.append({
+            "original": match.group(),
+            "joined_candidate": candidate,
+            "position": match.start()
+        })
+
+    return {
+        "split_ordinal_count": len(findings),
+        "split_ordinal_examples": findings
+    }
+
+def detect_source_attribution(text):
+
+    pattern = re.compile(
+        r"^[ \t]*Source:[ \t]*[^\r\n]+",
+        re.MULTILINE | re.IGNORECASE
+    )
+
+    findings = []
+
+    for match in pattern.finditer(text):
+
+        findings.append({
+            "text": match.group().strip(),
+            "start": match.start(),
+            "end": match.end()
+        })
+
+    return {
+        "source_attribution_count": len(findings),
+        "source_attributions": findings
+    }
+
+def text_for_boundary_analysis(text):
+
+    lines = text.splitlines()
+
+    while lines:
+
+        last_line = lines[-1].strip()
+
+        if not last_line:
+            lines.pop()
+
+        elif re.match(
+            r"^Source:", last_line, re.IGNORECASE
+        ):
+            lines.pop()
+
+        elif re.fullmatch(
+            r"-\s*\d+\s*-", last_line
+        ):
+            lines.pop()
+
+        else:
+            break
+
+    return "\n".join(lines)
+
+
 def profile_structure(text):
 
     return {
@@ -1503,6 +1699,9 @@ def profile_semantics(text):
     return {
         "agreement_indicators": (
             detect_agreement_indicators(text)
+        ),
+        "amendment_indicators": (
+        detect_amendment_indicators(text)
         ),
 
         "draft_indicators": (
@@ -1611,6 +1810,52 @@ def print_structural_summary(profiles):
             "Files:",
             affected_documents[issue]
         )
+
+def detect_amendment_indicators(text):
+
+    patterns = {
+        "amendment_title": (
+            r"\b(?:(?:first|second|third|fourth)\s+)?"
+            r"amendment\s+(?:no\.?\s*\d+\s+)?"
+            r"to\b"
+        ),
+
+        "amended_section": (
+            r"\b(?:section|schedule|article)\s+"
+            r"[A-Z0-9.-]+\s+is\s+(?:hereby\s+)?amended\b"
+        ),
+
+        "replacement_clause": (
+            r"\b(?:it now reads|now reads|"
+            r"amended to read as follows)\b"
+        ),
+
+        "remaining_terms": (
+            r"\bexcept as otherwise specified\b"
+        )
+    }
+
+    findings = []
+
+    for name, pattern in patterns.items():
+
+        for match in re.finditer(
+            pattern, text, re.IGNORECASE
+        ):
+
+            findings.append({
+                "indicator": name,
+                "matched_text": match.group(),
+                "position": match.start(),
+                "relative_position": round(
+                    match.start() / len(text), 4
+                )
+            })
+
+    return {
+        "amendment_indicator_count": len(findings),
+        "amendment_indicators": findings
+    }
 
 def print_semantic_summary(profiles):
 

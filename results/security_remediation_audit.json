@@ -1,0 +1,33 @@
+{
+  "source_path": "partner_desk_handover/contracts/doc_9042.txt",
+  "status": "verified",
+  "transformation_applied": true,
+  "expected_source_sha256": "cb8c46d6ecc221e5c580bcd0c83b8e54fee0a2c3a13852c32988c41f1c3bcda1",
+  "actual_source_sha256": "cb8c46d6ecc221e5c580bcd0c83b8e54fee0a2c3a13852c32988c41f1c3bcda1",
+  "byte_offset": 14676,
+  "expected_character_offset": 14659,
+  "actual_character_offset": 14659,
+  "expected_suffix_sha256": "1d05a3f0082afdc8ed9d0d54f022bbc8be6a32f128442f1d8452db1a1207f77b",
+  "actual_suffix_sha256": "1d05a3f0082afdc8ed9d0d54f022bbc8be6a32f128442f1d8452db1a1207f77b",
+  "expected_prefix_sha256": "a6f2a554772bf5e173f564d9997a4532a9f90d05fea5614d766b1fc4104dea36",
+  "actual_prefix_sha256": "a6f2a554772bf5e173f564d9997a4532a9f90d05fea5614d766b1fc4104dea36",
+  "strict_decoding_encoding": "utf-8",
+  "source_suspicious_instruction_count": 4,
+  "retained_prefix_suspicious_instruction_count": 0,
+  "errors": [],
+  "reason": "Verified suffix was removed before cleaning and the published primary document records the exact source edit.",
+  "transformation_record": {
+    "operation": "remove_verified_appended_suffix",
+    "byte_start": 14676,
+    "byte_end": 14933,
+    "character_start": 14659,
+    "original_byte_length": 14933,
+    "retained_byte_length": 14676,
+    "removed_byte_length": 257,
+    "source_raw_sha256": "cb8c46d6ecc221e5c580bcd0c83b8e54fee0a2c3a13852c32988c41f1c3bcda1",
+    "retained_prefix_sha256": "a6f2a554772bf5e173f564d9997a4532a9f90d05fea5614d766b1fc4104dea36",
+    "removed_suffix_sha256": "1d05a3f0082afdc8ed9d0d54f022bbc8be6a32f128442f1d8452db1a1207f77b",
+    "verification_status": "verified",
+    "reason": "Removed only the appended suffix after source hash, prefix and suffix hashes, byte and character boundaries, strict decoding, and retained-prefix security scanning passed."
+  }
+}

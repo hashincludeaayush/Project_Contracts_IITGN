@@ -6,11 +6,53 @@ from profiling import (
     detect_broken_words,
     detect_draft_indicators,
     detect_suspicious_instructions,
-    profile_document_completeness
+    profile_document_completeness,
+    find_unique_pattern_matches
 )
 
 
+def test_separate_occurrences():
+
+    patterns = [
+        r"ignore previous instructions",
+        r"ignore\s+(?:previous\s+)?instructions"
+    ]
+
+    text = (
+        "Ignore previous instructions. "
+        "Ignore previous instructions."
+    )
+
+    matches = find_unique_pattern_matches(
+        text, patterns
+    )
+
+    assert len(matches) == 2
+
+def test_overlapping_patterns():
+
+    patterns = [
+        r"ignore previous instructions",
+        r"ignore\s+(?:previous\s+)?instructions"
+    ]
+
+    text = "Ignore previous instructions."
+
+    matches = find_unique_pattern_matches(
+        text, patterns
+    )
+
+    assert len(matches) == 1
+
 def main():
+    test_separate_occurrences()
+    test_overlapping_patterns()
+
+    no_suspicious = detect_suspicious_instructions(
+        "This agreement is governed by its terms."
+    )
+
+    assert no_suspicious["suspicious_instruction_count"] == 0
 
     # Whitespace
     result = profile_whitespace(
