@@ -3,6 +3,8 @@ import re
 
 from text_cleaner import (
     VERIFIED_BROKEN_WORDS,
+    clean_stage_one,
+    clean_stage_two,
     detect_hard_wrap_occurrences
 )
 
@@ -27,7 +29,9 @@ def calculate_validation_statistics(text):
 
 def validate_cleaned_document(
     original_text,
-    cleaned_text
+    cleaned_text,
+    stage=None,
+    filename=None
 ):
 
     before = calculate_validation_statistics(
@@ -40,6 +44,28 @@ def validate_cleaned_document(
 
     errors = []
     warnings = []
+
+    if stage is None:
+        replayed_text = clean_stage_one(original_text)["cleaned_text"]
+    elif stage == "stage_one":
+        replayed_text = clean_stage_one(original_text)["cleaned_text"]
+    elif stage == "stage_two":
+        replayed_text = clean_stage_two(
+            original_text,
+            filename=filename
+        )["cleaned_text"]
+    else:
+        replayed_text = None
+        errors.append(f"Unsupported cleaning stage: {stage}")
+
+    if (
+        replayed_text is not None
+        and replayed_text != cleaned_text
+    ):
+        errors.append(
+            "Cleaned output cannot be reproduced by the approved "
+            "cleaning stage"
+        )
 
     # Check blank output
     if after["is_blank"]:

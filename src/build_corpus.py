@@ -454,8 +454,10 @@ def build_clean_corpus(
         stage_one_text = stage_one["cleaned_text"]
 
         stage_one_validation = validate_cleaned_document(
-    staged_text,
-    stage_one_text
+            staged_text,
+            stage_one_text,
+            stage="stage_one",
+            filename=filename
         )
 
         if not stage_one_validation["is_valid"]:
@@ -481,8 +483,10 @@ def build_clean_corpus(
 # General validation
 
         validation = validate_cleaned_document(
-    stage_one_text,
-            stage_two_text
+        stage_one_text,
+        stage_two_text,
+        stage="stage_two",
+        filename=filename
     )
 
 
