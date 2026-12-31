@@ -1,5 +1,14 @@
-"""Build the baseline Chroma vector index from data/clean/ (R3)."""
+"""Build the baseline Chroma vector index from the Data Owner's clean corpus manifest (R3).
+
+Source eligibility:
+- Reads data/clean/contracts/corpus_manifest.json (38 primary contracts) by default.
+- Verifies UTF-8 decoding, unique filename/source_path, and clean SHA-256 hashes.
+- Keeps partial contracts (data/clean/partial_contracts/) excluded unless --include-partial is set.
+- Preserves provenance, offsets, and hashes on every chunk; never indexes register/ledger/mails.
+"""
 import argparse
+import hashlib
+import json
 import shutil
 from pathlib import Path
 
@@ -10,27 +19,107 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from src.llm_client import LoggedEmbeddings
 
 ROOT = Path(__file__).resolve().parent.parent
-CLEAN_DIR = ROOT / "data" / "clean"
-CHROMA_DIR = ROOT / "data" / "index" / "chroma"
+PRIMARY_MANIFEST = ROOT / "data" / "clean" / "contracts" / "corpus_manifest.json"
+PARTIAL_MANIFEST = ROOT / "data" / "clean" / "partial_contracts" / "corpus_manifest.json"
+INDEX_DIR = ROOT / "data" / "index"
+CHROMA_DIR = INDEX_DIR / "chroma"
+INDEX_META_PATH = INDEX_DIR / "index_meta.json"
 
 
-def load_clean_documents(clean_dir: Path) -> list[Document]:
-    """Load non-empty cleaned agreement .txt files with filename metadata."""
-    if not clean_dir.exists():
+def _extract_entries(payload: object) -> list[dict]:
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in ("entries", "contracts", "files", "documents", "items"):
+            if isinstance(payload.get(key), list):
+                return payload[key]
+    raise ValueError("Unsupported corpus_manifest.json structure; expected a list or dict with 'entries'.")
+
+
+def _resolve_clean_path(entry: dict, manifest_dir: Path, filename: str) -> Path:
+    for key in ("clean_path", "clean_file_path", "output_path", "path"):
+        val = entry.get(key)
+        if val:
+            p = Path(str(val))
+            return p if p.is_absolute() else (ROOT / p if (ROOT / p).exists() else manifest_dir / p.name)
+    return manifest_dir / filename
+
+
+def load_manifest_documents(
+    manifest_path: Path,
+    default_corpus_type: str = "primary",
+) -> tuple[list[Document], list[dict]]:
+    """Load and SHA-256-verify contracts strictly from a corpus_manifest.json file."""
+    if not manifest_path.exists():
         raise FileNotFoundError(
-            f"{clean_dir} does not exist. Run the Data Owner's ingest script first to populate data/clean/."
+            f"{manifest_path} not found. Run the Data Owner's corpus build scripts first."
         )
-    files = sorted(clean_dir.glob("*.txt"))
-    if not files:
-        raise FileNotFoundError(f"No .txt agreements found in {clean_dir}.")
 
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entries = _extract_entries(payload)
+    manifest_dir = manifest_path.parent
+
+    seen_files: set[str] = set()
+    seen_sources: set[str] = set()
     docs: list[Document] = []
-    for path in files:
-        text = path.read_text(encoding="utf-8", errors="replace")
-        if text.strip():
-            docs.append(Document(page_content=text, metadata={"file": path.name, "source": str(path)}))
-    print(f"Loaded {len(docs)} non-empty agreements from {clean_dir}")
-    return docs
+    verified_records: list[dict] = []
+
+    for entry in entries:
+        filename = str(
+            entry.get("filename")
+            or entry.get("file")
+            or entry.get("clean_filename")
+            or Path(str(entry.get("clean_path", ""))).name
+        ).strip()
+        if not filename:
+            raise ValueError(f"Manifest entry missing filename in {manifest_path}: {entry}")
+
+        source_path = str(
+            entry.get("archive_source_path")
+            or entry.get("source_path")
+            or entry.get("raw_path")
+            or filename
+        ).strip()
+
+        if filename in seen_files:
+            raise ValueError(f"Duplicate filename in {manifest_path}: {filename}")
+        if source_path in seen_sources:
+            raise ValueError(f"Duplicate source_path in {manifest_path}: {source_path}")
+        seen_files.add(filename)
+        seen_sources.add(source_path)
+
+        clean_path = _resolve_clean_path(entry, manifest_dir, filename)
+        if not clean_path.exists():
+            raise FileNotFoundError(f"Clean contract listed in manifest is missing: {clean_path}")
+
+        raw_bytes = clean_path.read_bytes()
+        actual_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        expected_sha256 = str(entry.get("clean_sha256") or entry.get("sha256") or "").strip().lower()
+        if expected_sha256 and actual_sha256.lower() != expected_sha256:
+            raise ValueError(
+                f"SHA-256 mismatch for {filename}: expected {expected_sha256}, got {actual_sha256}"
+            )
+
+        text = raw_bytes.decode("utf-8")
+        if not text.strip():
+            raise ValueError(f"Empty clean contract in manifest: {clean_path}")
+
+        doc_id = str(entry.get("document_id") or entry.get("doc_id") or Path(filename).stem).strip()
+        corpus_type = str(entry.get("corpus_type") or default_corpus_type).strip()
+
+        meta = {
+            "document_id": doc_id,
+            "file": filename,
+            "filename": filename,
+            "source_path": source_path,
+            "clean_sha256": actual_sha256,
+            "corpus_type": corpus_type,
+        }
+        docs.append(Document(page_content=text, metadata=meta))
+        verified_records.append(meta)
+
+    print(f"Verified {len(docs)} {default_corpus_type} agreements from {manifest_path}")
+    return docs, verified_records
 
 
 def chunk_documents(
@@ -38,27 +127,45 @@ def chunk_documents(
     chunk_size: int = 1500,
     chunk_overlap: int = 150,
 ) -> list[Document]:
-    """Split agreements into passages while preserving exact contract wording and filename."""
+    """Split agreements into chunks while preserving exact decoded offsets and provenance."""
     splitter = RecursiveCharacterTextSplitter(
         separators=["\n\n", "\n", ". ", " ", ""],
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
+        add_start_index=True,
     )
     raw_chunks = splitter.split_documents(docs)
 
     chunks: list[Document] = []
-    per_file_idx: dict[str, int] = {}
+    per_doc_idx: dict[str, int] = {}
     for d in raw_chunks:
-        text = d.page_content.strip()
-        if not text:
+        raw_text = d.page_content
+        stripped = raw_text.strip()
+        if not stripped:
             continue
-        fname = d.metadata["file"]
-        c_idx = per_file_idx.get(fname, 0)
-        per_file_idx[fname] = c_idx + 1
+        leading_ws = len(raw_text) - len(raw_text.lstrip())
+        start_offset = max(0, int(d.metadata.get("start_index", 0)) + leading_ws)
+        end_offset = start_offset + len(stripped)
+
+        doc_id = d.metadata["document_id"]
+        c_idx = per_doc_idx.get(doc_id, 0)
+        per_doc_idx[doc_id] = c_idx + 1
+
         chunks.append(
             Document(
-                page_content=text,
-                metadata={"file": fname, "chunk_id": f"{fname}::{c_idx}"},
+                page_content=stripped,
+                metadata={
+                    "chunk_id": f"{doc_id}::{c_idx}",
+                    "document_id": doc_id,
+                    "file": d.metadata["file"],
+                    "filename": d.metadata["filename"],
+                    "source_path": d.metadata["source_path"],
+                    "clean_sha256": d.metadata["clean_sha256"],
+                    "corpus_type": d.metadata["corpus_type"],
+                    "section_title": "",
+                    "start_offset": start_offset,
+                    "end_offset": end_offset,
+                },
             )
         )
     print(f"Total chunks created: {len(chunks)}")
@@ -72,7 +179,7 @@ def build_chroma_index(
     rebuild: bool = False,
     batch_size: int = 100,
 ) -> Chroma:
-    """Persist chunks into Chroma in batches."""
+    """Persist chunks into Chroma in batches with cosine distance."""
     if rebuild and persist_dir.exists():
         shutil.rmtree(persist_dir)
     persist_dir.mkdir(parents=True, exist_ok=True)
@@ -95,10 +202,37 @@ def build_chroma_index(
     return vectorstore
 
 
+def save_index_meta(
+    path: Path,
+    records: list[dict],
+    chunk_size: int,
+    chunk_overlap: int,
+    embed_model: str,
+    dimensions: int,
+    include_partial: bool,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    meta = {
+        "version": "thin_v1",
+        "include_partial_indexed": include_partial,
+        "chunker": "recursive",
+        "chunk_size": chunk_size,
+        "chunk_overlap": chunk_overlap,
+        "embed_model": embed_model,
+        "dimensions": dimensions,
+        "document_count": len(records),
+        "documents": records,
+    }
+    path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved index metadata to {path}")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build baseline Chroma index from data/clean/.")
-    parser.add_argument("--clean-dir", type=Path, default=CLEAN_DIR)
-    parser.add_argument("--chroma-dir", type=Path, default=CHROMA_DIR)
+    parser = argparse.ArgumentParser(description="Build baseline Chroma index from corpus_manifest.json.")
+    parser.add_argument("--primary-manifest", type=Path, default=PRIMARY_MANIFEST)
+    parser.add_argument("--partial-manifest", type=Path, default=PARTIAL_MANIFEST)
+    parser.add_argument("--include-partial", action="store_true", help="Also index partial contracts (excluded in thin baseline).")
+    parser.add_argument("--index-dir", type=Path, default=INDEX_DIR)
     parser.add_argument("--chunk-size", type=int, default=1500)
     parser.add_argument("--chunk-overlap", type=int, default=150)
     parser.add_argument("--dimensions", type=int, default=768)
@@ -107,9 +241,23 @@ def main() -> None:
     args = parser.parse_args()
 
     embeddings = LoggedEmbeddings(model=args.embed_model, dimensions=args.dimensions)
-    docs = load_clean_documents(args.clean_dir)
+    docs, records = load_manifest_documents(args.primary_manifest, default_corpus_type="primary")
+    if args.include_partial and args.partial_manifest.exists():
+        p_docs, p_records = load_manifest_documents(args.partial_manifest, default_corpus_type="partial")
+        docs.extend(p_docs)
+        records.extend(p_records)
+
     chunks = chunk_documents(docs, chunk_size=args.chunk_size, chunk_overlap=args.chunk_overlap)
-    build_chroma_index(chunks, embeddings, args.chroma_dir, rebuild=args.rebuild)
+    build_chroma_index(chunks, embeddings, args.index_dir / "chroma", rebuild=args.rebuild)
+    save_index_meta(
+        args.index_dir / "index_meta.json",
+        records=records,
+        chunk_size=args.chunk_size,
+        chunk_overlap=args.chunk_overlap,
+        embed_model=embeddings.model,
+        dimensions=args.dimensions,
+        include_partial=args.include_partial,
+    )
 
 
 if __name__ == "__main__":

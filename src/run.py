@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from src.llm_client import build_chat_llm, logged_chat
-from src.retrieve import ContractRetriever, DEFAULT_CHROMA_DIR, Passage, mask_query
+from src.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage, mask_query
 
 SYSTEM_PROMPT = """You are a contract review assistant for Amul's Partner Desk.
 Use ONLY the provided contract excerpts to answer the question.
@@ -105,14 +105,14 @@ def main() -> None:
     parser.add_argument("--chat-model", default=None)
     parser.add_argument("--embed-model", default=None)
     parser.add_argument("--dimensions", type=int, default=768)
-    parser.add_argument("--chroma-dir", type=Path, default=DEFAULT_CHROMA_DIR)
+    parser.add_argument("--index-dir", type=Path, default=DEFAULT_INDEX_DIR)
     args = parser.parse_args()
 
     if args.questions and not args.out:
         parser.error("--out is required when using --questions.")
 
     retriever = ContractRetriever(
-        chroma_dir=args.chroma_dir,
+        index_dir=args.index_dir,
         dimensions=args.dimensions,
         embed_model=args.embed_model,
     )
