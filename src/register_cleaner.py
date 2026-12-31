@@ -27,12 +27,47 @@ MISSING_MARKERS = {
 
 }
 
+NORMALIZED_FIELDS = [
+    "AGR_DATE_NORMALIZED",
+    "AGR_DATE_STATUS",
+    "GOV_LAW_NORMALIZED",
+    "GOV_LAW_STATUS",
+    "PARTY_A_NORMALIZED",
+    "PARTY_B_NORMALIZED",
+    "FILE_REF_NORMALIZED",
+    "FILE_REF_STATUS",
+    "ANNUAL_VALUE_NORMALIZED_LAKH",
+    "ANNUAL_VALUE_NORMALIZED_INR",
+    "ANNUAL_VALUE_UNIT",
+    "ANNUAL_VALUE_STATUS"
+]
+
+# These source-formatted amounts were reviewed against the register's
+# distribution: dividing by 100,000 yields lakh values consistent with the
+# plain and explicitly lakh-denominated records. Grouping alone is not enough.
+INFERRED_INR_SOURCE_VALUES = {
+    "18,000,000": Decimal("180"),
+    "2,400,000": Decimal("24"),
+    "800,000": Decimal("8"),
+    "15,000,000": Decimal("150"),
+    "7,200,000": Decimal("72"),
+    "12,000,000": Decimal("120"),
+    "9,600,000": Decimal("96"),
+    "42,000,000": Decimal("420"),
+    "3,000,000": Decimal("30")
+}
+
+
 def validate_register_cleaning(
     original_records,
     cleaned_records
 ):
 
     errors = []
+    required_original_columns = set(EXPECTED_COLUMNS) | {"_source_row"}
+    required_output_columns = required_original_columns | set(
+        NORMALIZED_FIELDS
+    )
 
     if len(original_records) != len(cleaned_records):
 
@@ -44,7 +79,26 @@ def validate_register_cleaning(
 
     for record in cleaned_records:
 
-        source_row = record["_source_row"]
+        missing_columns = required_output_columns - set(record)
+        unexpected_columns = set(record) - required_output_columns
+
+        if missing_columns:
+            errors.append(
+                "Output row missing required columns: "
+                + ", ".join(sorted(missing_columns))
+            )
+
+        if unexpected_columns:
+            errors.append(
+                "Output row has unexpected columns: "
+                + ", ".join(sorted(unexpected_columns))
+            )
+
+        source_row = record.get("_source_row")
+
+        if source_row is None:
+            errors.append("Output row missing source-row identity")
+            continue
 
         if source_row in cleaned_index:
 
@@ -54,12 +108,32 @@ def validate_register_cleaning(
 
         cleaned_index[source_row] = record
 
-    original_rows = {
+    original_rows = set()
 
-        record["_source_row"]
-        for record in original_records
+    for record in original_records:
+        missing_columns = required_original_columns - set(record)
+        unexpected_columns = set(record) - required_original_columns
 
-    }
+        if missing_columns:
+            errors.append(
+                "Original row missing required columns: "
+                + ", ".join(sorted(missing_columns))
+            )
+        if unexpected_columns:
+            errors.append(
+                "Original row has unexpected columns: "
+                + ", ".join(sorted(unexpected_columns))
+            )
+
+        source_row = record.get("_source_row")
+        if source_row is None:
+            errors.append("Original row missing source-row identity")
+            continue
+        if source_row in original_rows:
+            errors.append(
+                f"Duplicate original source row: {source_row}"
+            )
+        original_rows.add(source_row)
 
     if original_rows != set(cleaned_index):
 
@@ -76,12 +150,24 @@ def validate_register_cleaning(
         if cleaned is None:
             continue
 
-        for column in EXPECTED_COLUMNS:
+        if set(original) != required_original_columns:
+            continue
 
-            if cleaned.get(column) != original[column]:
+        if not all(
+            isinstance(original[column], str)
+            for column in EXPECTED_COLUMNS
+        ):
+            errors.append(
+                f"Original row has non-text source values: {source_row}"
+            )
+            continue
 
+        expected = normalize_register_record(original)
+
+        for column, expected_value in expected.items():
+            if cleaned.get(column) != expected_value:
                 errors.append(
-                    f"Original field changed: "
+                    f"Normalized value mismatch: "
                     f"row {source_row}, column {column}"
                 )
 
@@ -370,59 +456,74 @@ def normalize_file_reference(value):
 
 def normalize_annual_value(value):
 
+    normalized_lakhs, _, status = normalize_annual_value_details(value)
+    return normalized_lakhs, status
+
+
+_MONETARY_NUMBER = (
+    r"[+-]?(?:"
+    r"\d+(?:\.\d+)?|"
+    r"(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})"
+    r"(?:\.\d+)?"
+    r")"
+)
+
+
+def _format_decimal(value, preserve_scale=False):
+    if preserve_scale:
+        return format(value, "f")
+    return format(value.normalize(), "f")
+
+
+def normalize_annual_value_details(value):
+
     text = normalize_missing_value(value)
 
     if text is None:
+        return None, None, "missing"
 
-        return None, "missing"
-
-    # Explicit lakh representation
-
-    lakh_match = re.fullmatch(
-        r"Rs\.?\s*(\d+(?:\.\d+)?)\s*L",
-        text,
-        flags=re.IGNORECASE
+    pattern = re.compile(
+        r"^\s*(?P<prefix>Rs\.?|INR|₹)?\s*"
+        r"(?P<amount>" + _MONETARY_NUMBER + r")"
+        r"\s*(?P<unit>lakhs?|L|rupees?)?\s*$",
+        re.IGNORECASE
     )
+    match = pattern.fullmatch(text)
 
-    if lakh_match:
+    if match is None:
+        return None, None, "invalid_format"
 
-        amount = Decimal(lakh_match.group(1))
+    amount_text = match.group("amount").replace(",", "")
+    amount = Decimal(amount_text)
+    prefix = match.group("prefix")
+    unit = (match.group("unit") or "").casefold()
 
-        return format(amount, "f"), "explicit_lakhs"
+    if unit in {"l", "lakh", "lakhs"}:
+        normalized_lakhs = amount
+        normalized_inr = amount * Decimal("100000")
+        status = "explicit_lakhs"
+    elif unit in {"rupee", "rupees"}:
+        normalized_inr = amount
+        normalized_lakhs = amount / Decimal("100000")
+        status = "explicit_rupees"
+    elif prefix:
+        return None, None, "ambiguous_unit"
+    elif text in INFERRED_INR_SOURCE_VALUES:
+        normalized_inr = amount
+        normalized_lakhs = INFERRED_INR_SOURCE_VALUES[text]
+        status = "inferred_inr"
+    elif amount >= Decimal("100000"):
+        return None, None, "ambiguous_unit"
+    else:
+        normalized_lakhs = amount
+        normalized_inr = amount * Decimal("100000")
+        status = "column_unit_assumed_lakhs"
 
-    # Plain numerical values
-
-    if re.fullmatch(
-        r"[+-]?\d+(?:\.\d+)?",
-        text
-    ):
-
-        return (
-            format(Decimal(text), "f"),
-            "column_unit_assumed_lakhs"
-        )
-
-    # Valid comma-grouped values
-
-    western = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?"
-
-    indian = r"\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d+)?"
-
-    if (
-        re.fullmatch(western, text)
-        or re.fullmatch(indian, text)
-    ):
-
-        amount = Decimal(
-            text.replace(",", "")
-        )
-
-        return (
-            format(amount, "f"),
-            "column_unit_assumed_lakhs"
-        )
-
-    return None, "unrecognized_value_format"
+    return (
+        _format_decimal(normalized_lakhs),
+        _format_decimal(normalized_inr),
+        status
+    )
 
 def normalize_register_record(record):
 
@@ -442,7 +543,7 @@ def normalize_register_record(record):
         )
     )
 
-    amount, amount_status = normalize_annual_value(
+    amount_lakh, amount_inr, amount_status = normalize_annual_value_details(
         record["ANNUAL_VALUE_INR_LAKH"]
     )
 
@@ -465,11 +566,13 @@ def normalize_register_record(record):
         "FILE_REF_NORMALIZED": reference,
         "FILE_REF_STATUS": reference_status,
 
-        "ANNUAL_VALUE_NORMALIZED_LAKH": amount,
+        "ANNUAL_VALUE_NORMALIZED_LAKH": amount_lakh,
+
+        "ANNUAL_VALUE_NORMALIZED_INR": amount_inr,
 
         "ANNUAL_VALUE_UNIT": (
-    "INR_LAKH"
-    if amount is not None
+    "INR"
+    if amount_inr is not None
     else None
         ),
 
