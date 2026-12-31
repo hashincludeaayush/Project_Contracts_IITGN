@@ -3,6 +3,8 @@ import json
 import shutil
 import csv
 from pathlib import Path
+import time
+
 
 from text_cleaner import (
     clean_stage_one,
@@ -45,6 +47,68 @@ PARTIAL_DOCUMENTS = {
     }
 }
 
+def rename_with_retry(
+    source: Path,
+    destination: Path,
+    attempts: int = 8,
+    initial_delay: float = 0.2
+) -> Path:
+
+    if attempts < 1:
+
+        raise ValueError("Attempts must be at least 1")
+
+    for attempt in range(attempts):
+
+        if destination.exists():
+
+            raise FileExistsError(
+                f"Rename destination already exists: "
+                f"{destination}"
+            )
+
+        try:
+
+            return source.rename(destination)
+
+        except PermissionError as error:
+
+            windows_error = getattr(
+                error,
+                "winerror",
+                None
+            )
+
+            retryable_errors = {5, 32, 33}
+
+            if (
+
+                windows_error not in retryable_errors
+
+                or attempt == attempts - 1
+
+            ):
+
+                raise
+
+            delay = min(
+                initial_delay * (2 ** attempt),
+                2.0
+            )
+
+            print(
+
+                f"Temporary directory rename failure. "
+
+                f"Retry {attempt + 1}/{attempts - 1} "
+
+                f"after {delay:.2f}s"
+
+            )
+
+            time.sleep(delay)
+
+    raise RuntimeError("Directory rename did not complete")
 
 
 def select_eligible_documents(profiles, decisions):
@@ -618,13 +682,21 @@ def build_clean_corpus(
         shutil.rmtree(backup_dir)
 
     if clean_dir.exists():
-        clean_dir.rename(backup_dir)
-
+        rename_with_retry(
+            clean_dir,
+            backup_dir
+            )
     try:
-        temporary_dir.rename(clean_dir)
+        rename_with_retry(
+        temporary_dir,
+        clean_dir
+        )
     except Exception:
         if backup_dir.exists():
-            backup_dir.rename(clean_dir)
+            rename_with_retry(
+            backup_dir,
+            clean_dir
+            )
         raise
 
     if backup_dir.exists():

@@ -9,7 +9,142 @@ from filter import (
     load_review_decisions,
     validate_review_decisions,
 )
+from build_corpus import rename_with_retry
+from pathlib import Path
+import pytest
 
+def test_rename_retry(monkeypatch, tmp_path):
+
+    source = tmp_path / "temporary"
+
+    destination = tmp_path / "published"
+
+    source.mkdir()
+
+    (source / "contract.txt").write_text(
+        "Agreement text",
+        encoding="utf-8"
+    )
+
+    original_rename = Path.rename
+
+    calls = {"count": 0}
+
+    def simulated_rename(self, target):
+
+        calls["count"] += 1
+
+        if calls["count"] == 1:
+
+            error = PermissionError(
+                "Simulated temporary Windows lock"
+            )
+
+            error.winerror = 5
+
+            raise error
+
+        return original_rename(self, target)
+
+    monkeypatch.setattr(
+        Path,
+        "rename",
+        simulated_rename
+    )
+
+    rename_with_retry(
+
+        source,
+
+        destination,
+
+        initial_delay=0
+
+    )
+
+    assert calls["count"] == 2
+
+    assert destination.exists()
+
+    assert not source.exists()
+
+    assert (
+
+        destination / "contract.txt"
+
+    ).read_text(
+        encoding="utf-8"
+    ) == "Agreement text"
+
+def test_rename_existing_destination(tmp_path):
+
+    source = tmp_path / "temporary"
+
+    destination = tmp_path / "published"
+
+    source.mkdir()
+
+    destination.mkdir()
+
+    with pytest.raises(FileExistsError):
+
+        rename_with_retry(
+
+            source,
+
+            destination
+        )
+
+    assert source.exists()
+
+    assert destination.exists()
+
+def test_rename_persistent_failure(monkeypatch, tmp_path):
+
+    source = tmp_path / "temporary"
+
+    destination = tmp_path / "published"
+
+    source.mkdir()
+
+    calls = {"count": 0}
+
+    def failed_rename(self, target):
+
+        calls["count"] += 1
+
+        error = PermissionError(
+            "Persistent Windows lock"
+        )
+
+        error.winerror = 5
+
+        raise error
+
+    monkeypatch.setattr(
+        Path,
+        "rename",
+        failed_rename
+    )
+
+    with pytest.raises(PermissionError):
+
+        rename_with_retry(
+
+            source,
+
+            destination,
+
+            attempts=3,
+
+            initial_delay=0
+        )
+
+    assert calls["count"] == 3
+
+    assert source.exists()
+
+    assert not destination.exists()
 
 def test_corpus_build_and_repeatability():
 
