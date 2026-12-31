@@ -1,0 +1,7 @@
+{
+    "partner_desk_handover/contracts/doc_3142.txt||partner_desk_handover/contracts/doc_6887.txt": {
+        "canonical_path": "partner_desk_handover/contracts/doc_3142.txt",
+        "excluded_path": "partner_desk_handover/contracts/doc_6887.txt",
+        "reason": "retain preferred supply agreement; exclude explicit DRAFT - NOT FOR EXECUTION document"
+    }
+}
