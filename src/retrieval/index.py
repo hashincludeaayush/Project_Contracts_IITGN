@@ -16,9 +16,9 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from src.llm_client import LoggedEmbeddings
+from src.retrieval.llm_client import LoggedEmbeddings
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 PRIMARY_MANIFEST = ROOT / "data" / "clean" / "contracts" / "corpus_manifest.json"
 PARTIAL_MANIFEST = ROOT / "data" / "clean" / "partial_contracts" / "corpus_manifest.json"
 INDEX_DIR = ROOT / "data" / "index"

@@ -8,9 +8,9 @@ from typing import Any, TypedDict
 
 from langchain_chroma import Chroma
 
-from src.llm_client import LoggedEmbeddings
+from src.retrieval.llm_client import LoggedEmbeddings
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_INDEX_DIR = ROOT / "data" / "index"
 
 
@@ -69,7 +69,9 @@ class ContractRetriever:
         self.meta_path = self.index_dir / "index_meta.json"
 
         if not self.chroma_dir.exists():
-            raise FileNotFoundError(f"{self.chroma_dir} not found. Run `python -m src.index` first.")
+            raise FileNotFoundError(
+                f"{self.chroma_dir} not found. Run `python -m src.retrieval.index` first."
+            )
 
         self.index_meta: dict[str, Any] = {}
         self.primary_files: set[str] = set()
@@ -110,7 +112,6 @@ class ContractRetriever:
             return [], eligible_corpus, "empty_file_filter"
 
         if not allowed_files:
-            # Fallback if index_meta.json is absent; rely on Chroma metadata filter.
             return requested, eligible_corpus, None
 
         valid = [f for f in requested if f in allowed_files]

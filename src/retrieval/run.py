@@ -4,8 +4,8 @@ import json
 import re
 from pathlib import Path
 
-from src.llm_client import build_chat_llm, logged_chat
-from src.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage, mask_query
+from src.retrieval.llm_client import build_chat_llm, logged_chat
+from src.retrieval.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage, mask_query
 
 SYSTEM_PROMPT = """You are a contract review assistant for Amul's Partner Desk.
 Use ONLY the provided contract excerpts to answer the question.
