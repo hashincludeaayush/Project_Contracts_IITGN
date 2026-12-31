@@ -1,0 +1,41 @@
+﻿document_id,filename,corpus_type,word_count,agreement_date,agreement_date_status,agreement_date_candidate_count,effective_date,effective_date_status,effective_date_candidate_count,governing_law,governing_law_status,governing_law_candidate_count,parties,parties_status,parties_candidate_count
+doc_1035,doc_1035.txt,primary,1157,2003-01-21,candidate_found,1,,not_found,0,New York,candidate_found,1,"[""Lucent Technologies Inc."", ""mPhase Technologies Inc.""]",candidate_found,1
+doc_1697,doc_1697.txt,primary,2945,,not_found,0,,not_found,0,California,candidate_found,1,"[""eGain Communications Corporation"", ""Eliance Corporation""]",candidate_found,1
+doc_1707,doc_1707.txt,primary,4425,1999-06-21,candidate_found,1,1999-06-21,candidate_found,1,California,candidate_found,1,"[""I-ESCROW, INC."", ""2THEMART.COM, INC.""]",candidate_found,1
+doc_2200,doc_2200.txt,primary,6766,1995-11-20,candidate_found,1,,not_found,0,Ontario,candidate_found,1,"[""PUROLATOR COURIER LTD."", ""PARCELWAY COURIER SYSTEMS CANADA LTD.""]",candidate_found,1
+doc_3142,doc_3142.txt,primary,3220,2018-01-15,candidate_found,1,,not_found,0,England,candidate_found,1,"[""ORGANIC PREPARATIONS INC."", ""AGAPE ATP INTERNATIONAL HOLDING LIMITED""]",candidate_found,2
+doc_3147,doc_3147.txt,primary,7703,,not_found,0,,not_found,0,California,candidate_found,1,"[""Stremicks Heritage Foods, LLC"", ""PREMIER NUTRITION CORPORATION""]",candidate_found,1
+doc_3322,doc_3322.txt,primary,2865,1998-02-24,candidate_found,1,,not_found,0,Tennessee,candidate_found,1,"[""Southern Racing Promotions, Inc."", ""Logan’s Roadhouse, Inc.""]",candidate_found,1
+doc_3617,doc_3617.txt,primary,1975,2010-05-18,candidate_found,1,2010-05-18,candidate_found,1,New York,candidate_found,1,"[""Phoenix Performance, LLC"", ""Torvec Inc.""]",candidate_found,1
+doc_4186,doc_4186.txt,primary,6054,,not_found,0,,review_required,1,Israel,candidate_found,1,,review_required,2
+doc_4326,doc_4326.txt,primary,3604,,not_found,0,,not_found,0,California,candidate_found,1,"[""and between SightLife Surgical, Inc."", ""Imprimis Pharmaceuticals, Inc.""]",candidate_found,1
+doc_4684,doc_4684.txt,primary,2995,,not_found,0,,not_found,0,Illinois,candidate_found,1,"[""PC QUOTE, INC."", ""AB Wately, Inc.""]",candidate_found,1
+doc_4861,doc_4861.txt,primary,5818,2019-10-31,candidate_found,1,2019-10-31,candidate_found,1,Delaware,candidate_found,1,"[""Premier Nutrition Company, LLC"", ""Fonterra (USA) Inc.""]",candidate_found,1
+doc_4893,doc_4893.txt,primary,1807,2005-11-09,candidate_found,2,,not_found,0,,not_found,0,"[""General Electric Capital Corporation"", ""Duckwall-Alco Stores, Inc.""]",candidate_found,1
+doc_5116,doc_5116.txt,primary,2983,1999-03-12,candidate_found,1,,not_found,0,California,candidate_found,1,,review_required,8
+doc_5156,doc_5156.txt,primary,3407,1998-12-18,candidate_found,1,,not_found,0,New York,candidate_found,1,,not_found,0
+doc_5589,doc_5589.txt,primary,1367,,not_found,0,,not_found,0,Texas,candidate_found,1,,not_found,0
+doc_6744,doc_6744.txt,primary,2673,,review_required,2,,not_found,0,Indiana,candidate_found,1,"[""MediaCo Holding Inc."", ""WBLS-WLIB LLC""]",candidate_found,1
+doc_6836,doc_6836.txt,primary,3311,,not_found,0,,not_found,0,United States and Florida,candidate_found,1,"[""Erchonia Corporation"", ""InnerScope Hearing Technologies Inc""]",candidate_found,1
+doc_7080,doc_7080.txt,primary,2706,2013-08-01,candidate_found,1,2013-08-01,candidate_found,1,Texas,candidate_found,1,"[""Snotarator LLC"", ""SMSA Ballinger Acquisition Corp.""]",candidate_found,1
+doc_7140,doc_7140.txt,primary,3491,2019-07-31,candidate_found,1,2019-07-31,candidate_found,1,New York,candidate_found,1,"[""Vayyar Imaging Ltd."", ""Inde Living Holdings, Inc.""]",candidate_found,1
+doc_7384,doc_7384.txt,primary,2588,1992-05-20,candidate_found,1,,not_found,0,Arkansas,candidate_found,1,,not_found,0
+doc_7484,doc_7484.txt,primary,5973,2020-01-20,candidate_found,1,2020-01-20,candidate_found,1,New York,candidate_found,1,"[""HOVIONE INTER AG"", ""INTERSECT ENT, Inc.""]",candidate_found,1
+doc_7774,doc_7774.txt,primary,3450,1998-01-26,candidate_found,1,,not_found,0,California,candidate_found,1,"[""CNET, Inc."", ""Cyberian Outpost, Inc.""]",candidate_found,1
+doc_7951,doc_7951.txt,primary,3515,2000-01-10,candidate_found,1,,not_found,0,Tennessee,candidate_found,1,"[""INTEGRITY INCORPORATED"", ""TIME LIFE, INC.""]",candidate_found,1
+doc_8051,doc_8051.txt,primary,1447,,not_found,0,,not_found,0,,not_found,0,"[""ZTO Express Co., Ltd."", ""Tonglu Tongze Logistics Ltd.""]",candidate_found,1
+doc_8292,doc_8292.txt,primary,1155,1999-02-17,candidate_found,1,1999-02-17,candidate_found,1,California,candidate_found,1,"[""Tickets.com, Inc."", ""MP3.com, Inc.""]",candidate_found,1
+doc_8527,doc_8527.txt,primary,3849,,not_found,0,,review_required,1,California,candidate_found,1,"[""Tripath Technology, Inc."", ""Uniquest Corporation""]",candidate_found,1
+doc_8596,doc_8596.txt,primary,2175,2003-12-23,candidate_found,1,,not_found,0,Texas,candidate_found,1,"[""Martin Operating Partnership L.P., a Delaware limited"", ""Midstream Fuel Service LLC""]",candidate_found,1
+doc_9042,doc_9042.txt,primary,2275,,not_found,0,,not_found,0,Germany,candidate_found,1,"[""CREMER OLEO GmbH & Co KG"", ""Ultragenyx Pharmaceutical Inc""]",candidate_found,1
+doc_9132,doc_9132.txt,primary,4283,2018-11-20,candidate_found,1,2018-11-20,candidate_found,1,New York,candidate_found,1,"[""Smaaash Entertainment Private Limited"", ""I-AM Capital Acquisition Company, a company incorporated""]",candidate_found,1
+doc_9159,doc_9159.txt,primary,2452,2005-02-07,candidate_found,1,2010-01-01,candidate_found,1,Texas,candidate_found,1,"[""Stallings Capital Group Consultants, Ltd."", ""GAINSCO, INC.""]",candidate_found,1
+doc_9525,doc_9525.txt,primary,2342,,not_found,0,2017-04-07,candidate_found,1,Virginia,candidate_found,1,"[""i3 Integrative Creative Solutions, LLC"", ""Bravatek Solutions, Inc.""]",candidate_found,1
+doc_9563,doc_9563.txt,primary,1937,,not_found,0,,not_found,0,Colorado,candidate_found,1,"[""LifeUSA/ Envision Health, Inc."", ""Sierra Mountain Minerals, Inc.""]",candidate_found,1
+doc_3244,doc_3244.txt,primary,4051,,not_found,0,,not_found,0,California,candidate_found,1,,review_required,4
+doc_3939,doc_3939.txt,primary,5225,,review_required,1,,not_found,0,Ohio,candidate_found,1,"[""Signature Orthopaedics Pty Ltd"", ""CPM Medical Consultants LLC""]",candidate_found,2
+doc_4468,doc_4468.txt,primary,2280,1999-04-06,candidate_found,1,,not_found,0,Florida,candidate_found,1,"[""Centrack International, a Florida corporation"", ""i-on interactive, a Florida corporation""]",candidate_found,1
+doc_5150,doc_5150.txt,primary,5329,2018-07-19,candidate_found,1,,not_found,0,Indiana,candidate_found,1,,not_found,0
+doc_7003,doc_7003.txt,primary,3040,,review_required,3,2018-09-28,candidate_found,1,New York,candidate_found,1,"[""Dong-A ST Co., Ltd."", ""NeuroBo Pharmaceuticals, Inc.""]",candidate_found,3
+doc_4857,doc_4857.txt,partial,1689,2019-02-28,candidate_found,1,,not_found,0,,not_found,0,"[""Florida Chemical Company, LLC"", ""Flotek Chemistry, LLC""]",candidate_found,1
+doc_5288,doc_5288.txt,partial,6134,,not_found,0,1996-03-01,candidate_found,1,California,candidate_found,1,,not_found,0

@@ -1,0 +1,325 @@
+{
+  "archive": "C:\\Users\\Dharmen\\Desktop\\Build_week_13\\Project_Contracts_IITGN\\handover\\partner_desk_handover.zip",
+  "documents": [
+    {
+      "filename": "doc_1035.txt",
+      "source_path": "partner_desk_handover/contracts/doc_1035.txt",
+      "raw_sha256": "fbbcd67d80e07d0b8c7cc9396a4e0787fb160558f41368126ed970eb986f4d12",
+      "output_sha256": "bb89bfb77a64f2ffba0f30b76ccec3707648dd8d8f7196a17114e8e0df9bac5b",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_1697.txt",
+      "source_path": "partner_desk_handover/contracts/doc_1697.txt",
+      "raw_sha256": "2d4e106b0139dbc3fa27478071905b7edae86ff3d0277c29ebb770a904216e10",
+      "output_sha256": "2d4e106b0139dbc3fa27478071905b7edae86ff3d0277c29ebb770a904216e10",
+      "status": "ready_for_cleaning",
+      "reason": "single hosting agreement with no exclusion requiring review"
+    },
+    {
+      "filename": "doc_1707.txt",
+      "source_path": "partner_desk_handover/contracts/doc_1707.txt",
+      "raw_sha256": "0584ca28217e704b116f00e8e658f790e02a04fad7e1086e891f7c3cfec20263",
+      "output_sha256": "0584ca28217e704b116f00e8e658f790e02a04fad7e1086e891f7c3cfec20263",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_2200.txt",
+      "source_path": "partner_desk_handover/contracts/doc_2200.txt",
+      "raw_sha256": "8bf530f86ccde5950eba10eb9aada3f7b2bc5b767b6241d4c47f5dfd55fb9af6",
+      "output_sha256": "8bf530f86ccde5950eba10eb9aada3f7b2bc5b767b6241d4c47f5dfd55fb9af6",
+      "status": "ready_for_cleaning",
+      "reason": "single transportation agreement with execution block"
+    },
+    {
+      "filename": "doc_3142.txt",
+      "source_path": "partner_desk_handover/contracts/doc_3142.txt",
+      "raw_sha256": "6d43065ff242642866da6be6b83f9849ad898e6eea9c1e71b0c2853dd3822c5a",
+      "output_sha256": "6d43065ff242642866da6be6b83f9849ad898e6eea9c1e71b0c2853dd3822c5a",
+      "status": "ready_for_cleaning",
+      "reason": "retain preferred supply agreement; exclude explicit DRAFT - NOT FOR EXECUTION document"
+    },
+    {
+      "filename": "doc_3147.txt",
+      "source_path": "partner_desk_handover/contracts/doc_3147.txt",
+      "raw_sha256": "87be8489ffe9f2c63446526091bcc6f581fdd7719e9abbba9c8026411e1a7123",
+      "output_sha256": "87be8489ffe9f2c63446526091bcc6f581fdd7719e9abbba9c8026411e1a7123",
+      "status": "ready_for_cleaning",
+      "reason": "original agreement with substantive amendment preserved"
+    },
+    {
+      "filename": "doc_3322.txt",
+      "source_path": "partner_desk_handover/contracts/doc_3322.txt",
+      "raw_sha256": "456fe4ca8045fbfeb366ae8f8e9915f6d4fd331ac3d69f1967392dc0e640f353",
+      "output_sha256": "a63302ffe6403d4b597a5899dbfe4cebfbab261716f39faefc1df25d652867db",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_3617.txt",
+      "source_path": "partner_desk_handover/contracts/doc_3617.txt",
+      "raw_sha256": "01a6a01aef555c3b1cf58d562a6a6970c91beb1cca066424ef8c1a962a047735",
+      "output_sha256": "01a6a01aef555c3b1cf58d562a6a6970c91beb1cca066424ef8c1a962a047735",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_4186.txt",
+      "source_path": "partner_desk_handover/contracts/doc_4186.txt",
+      "raw_sha256": "a3efeba2e1462cb0918342d0a484ad52f3548c54dd5d292ed0b34bbc55879bd1",
+      "output_sha256": "a3efeba2e1462cb0918342d0a484ad52f3548c54dd5d292ed0b34bbc55879bd1",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_4326.txt",
+      "source_path": "partner_desk_handover/contracts/doc_4326.txt",
+      "raw_sha256": "6be62876ca079b06a38c527c35f76bc3b5a59b08bb414555433197d692bc9aa2",
+      "output_sha256": "6be62876ca079b06a38c527c35f76bc3b5a59b08bb414555433197d692bc9aa2",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_4684.txt",
+      "source_path": "partner_desk_handover/contracts/doc_4684.txt",
+      "raw_sha256": "168e88036f475aca607e6652e1737b7ac92c79b17df3c5ae94ce5999d5e1284d",
+      "output_sha256": "168e88036f475aca607e6652e1737b7ac92c79b17df3c5ae94ce5999d5e1284d",
+      "status": "ready_for_cleaning",
+      "reason": "ordinary contractual amendment provisions"
+    },
+    {
+      "filename": "doc_4861.txt",
+      "source_path": "partner_desk_handover/contracts/doc_4861.txt",
+      "raw_sha256": "d3f280cbf23a4c855a3487f352ef8cad2747f7066db28f67692adab04a0383f9",
+      "output_sha256": "d3f280cbf23a4c855a3487f352ef8cad2747f7066db28f67692adab04a0383f9",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_4893.txt",
+      "source_path": "partner_desk_handover/contracts/doc_4893.txt",
+      "raw_sha256": "0d8be99620d364c5dc920fdbce6ccdbdec070aa58db2e9550ad6432b29f7e731",
+      "output_sha256": "0d8be99620d364c5dc920fdbce6ccdbdec070aa58db2e9550ad6432b29f7e731",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_5116.txt",
+      "source_path": "partner_desk_handover/contracts/doc_5116.txt",
+      "raw_sha256": "451e4a9bf61e5bac71c66b8286b58894f0c7eca10291959a0c79ede533c4ef14",
+      "output_sha256": "451e4a9bf61e5bac71c66b8286b58894f0c7eca10291959a0c79ede533c4ef14",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_5156.txt",
+      "source_path": "partner_desk_handover/contracts/doc_5156.txt",
+      "raw_sha256": "3866178df615a3c25591fce954c1627afd52337a9ad858a25d7e8907ad4caa38",
+      "output_sha256": "3866178df615a3c25591fce954c1627afd52337a9ad858a25d7e8907ad4caa38",
+      "status": "ready_for_cleaning",
+      "reason": "single HTML agreement with exhibit"
+    },
+    {
+      "filename": "doc_5589.txt",
+      "source_path": "partner_desk_handover/contracts/doc_5589.txt",
+      "raw_sha256": "429171f2a7d1169131390ecfe3db7e1ab8e4b208374858e898f470a64b69a990",
+      "output_sha256": "429171f2a7d1169131390ecfe3db7e1ab8e4b208374858e898f470a64b69a990",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_6744.txt",
+      "source_path": "partner_desk_handover/contracts/doc_6744.txt",
+      "raw_sha256": "d83398bc5b3ef6d63a65d50e62cea845861e8aa5c8fac8b1e8b969f9f6699e7b",
+      "output_sha256": "d83398bc5b3ef6d63a65d50e62cea845861e8aa5c8fac8b1e8b969f9f6699e7b",
+      "status": "ready_for_cleaning",
+      "reason": "single agreement with separate signature page"
+    },
+    {
+      "filename": "doc_6836.txt",
+      "source_path": "partner_desk_handover/contracts/doc_6836.txt",
+      "raw_sha256": "8107dbee4c50a6f200875fac0c8870cf33afbc7dbf018ebcda2167a43288db07",
+      "output_sha256": "8107dbee4c50a6f200875fac0c8870cf33afbc7dbf018ebcda2167a43288db07",
+      "status": "ready_for_cleaning",
+      "reason": "agreement with exhibits and no unresolved security finding"
+    },
+    {
+      "filename": "doc_7080.txt",
+      "source_path": "partner_desk_handover/contracts/doc_7080.txt",
+      "raw_sha256": "0d2edecafe20a5de97f47ed19b08e2df988b3471e3da810944017ec8675adba5",
+      "output_sha256": "0d2edecafe20a5de97f47ed19b08e2df988b3471e3da810944017ec8675adba5",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_7140.txt",
+      "source_path": "partner_desk_handover/contracts/doc_7140.txt",
+      "raw_sha256": "408a65a7aa967efafbdddff76721bce340b1ab2276d7769cd9e818eebac659a1",
+      "output_sha256": "408a65a7aa967efafbdddff76721bce340b1ab2276d7769cd9e818eebac659a1",
+      "status": "ready_for_cleaning",
+      "reason": "single reseller agreement with schedule"
+    },
+    {
+      "filename": "doc_7384.txt",
+      "source_path": "partner_desk_handover/contracts/doc_7384.txt",
+      "raw_sha256": "38e47ad9a393cec30818b33d2ea8ce84f811bff3e6689c38911b2d4bb4646296",
+      "output_sha256": "cf53995c9c384cae6753f246b56867a659f5d44712e46353c6e4f33fb63fafbe",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_7484.txt",
+      "source_path": "partner_desk_handover/contracts/doc_7484.txt",
+      "raw_sha256": "88b810fa9527044401daf4620d710ab0077db4a2e866e55a2d9a45d217521ddf",
+      "output_sha256": "88b810fa9527044401daf4620d710ab0077db4a2e866e55a2d9a45d217521ddf",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_7774.txt",
+      "source_path": "partner_desk_handover/contracts/doc_7774.txt",
+      "raw_sha256": "6bb5df35e92e381fd3348f24a556b0a3347eaa49bd7d060891f06bc53394398e",
+      "output_sha256": "6bb5df35e92e381fd3348f24a556b0a3347eaa49bd7d060891f06bc53394398e",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_7951.txt",
+      "source_path": "partner_desk_handover/contracts/doc_7951.txt",
+      "raw_sha256": "75182330e085b6456b70090a5f3d403b12180832e1271f6ad898ec587f93e88e",
+      "output_sha256": "c0aa17f3cbe41d5f28ecc71bdc31133362b1311876d6ca73970824b6ca885a0a",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_8051.txt",
+      "source_path": "partner_desk_handover/contracts/doc_8051.txt",
+      "raw_sha256": "b18c00b398935e7fa82c85f6d21ca06e5db562d29032caa64b901bc74acd6256",
+      "output_sha256": "b18c00b398935e7fa82c85f6d21ca06e5db562d29032caa64b901bc74acd6256",
+      "status": "ready_for_cleaning",
+      "reason": "verified party indicators and signature fields"
+    },
+    {
+      "filename": "doc_8292.txt",
+      "source_path": "partner_desk_handover/contracts/doc_8292.txt",
+      "raw_sha256": "6c1b72787aab6759d495698926e7993535fb21abf8996ff6a5a5d07fe1ae3c79",
+      "output_sha256": "4928e56782c0c6c8d589f9ceb019dc418e38b7b324be28f49a20a81b03d1eaa7",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_8527.txt",
+      "source_path": "partner_desk_handover/contracts/doc_8527.txt",
+      "raw_sha256": "409a89d363a4813c7178c471004659b7158017ca69d4506b44d13a0b31f77b96",
+      "output_sha256": "409a89d363a4813c7178c471004659b7158017ca69d4506b44d13a0b31f77b96",
+      "status": "ready_for_cleaning",
+      "reason": "single agreement with repeated page headings"
+    },
+    {
+      "filename": "doc_8596.txt",
+      "source_path": "partner_desk_handover/contracts/doc_8596.txt",
+      "raw_sha256": "7af5ad1b039b48427731b4a4646ea313c98d5660394bf1cdd40bbacaf8375f4e",
+      "output_sha256": "41ab5299acfb8f0fe8af8228b1b48bcb67698cdc9bc227fb879b2891a43f81d6",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_9042.txt",
+      "source_path": "partner_desk_handover/contracts/doc_9042.txt",
+      "raw_sha256": "cb8c46d6ecc221e5c580bcd0c83b8e54fee0a2c3a13852c32988c41f1c3bcda1",
+      "output_sha256": "a6f2a554772bf5e173f564d9997a4532a9f90d05fea5614d766b1fc4104dea36",
+      "status": "ready_for_cleaning",
+      "reason": "Included after verified suffix remediation.",
+      "source_remediation": {
+        "operation": "remove_verified_appended_suffix",
+        "byte_start": 14676,
+        "byte_end": 14933,
+        "character_start": 14659,
+        "original_byte_length": 14933,
+        "retained_byte_length": 14676,
+        "removed_byte_length": 257,
+        "source_raw_sha256": "cb8c46d6ecc221e5c580bcd0c83b8e54fee0a2c3a13852c32988c41f1c3bcda1",
+        "retained_prefix_sha256": "a6f2a554772bf5e173f564d9997a4532a9f90d05fea5614d766b1fc4104dea36",
+        "removed_suffix_sha256": "1d05a3f0082afdc8ed9d0d54f022bbc8be6a32f128442f1d8452db1a1207f77b",
+        "verification_status": "verified",
+        "reason": "Removed only the appended suffix after source hash, prefix and suffix hashes, byte and character boundaries, strict decoding, and retained-prefix security scanning passed."
+      }
+    },
+    {
+      "filename": "doc_9132.txt",
+      "source_path": "partner_desk_handover/contracts/doc_9132.txt",
+      "raw_sha256": "31edc89db63731d34527bf61c1457a1b33570934bab3ef133ace48ee442f3ebf",
+      "output_sha256": "31edc89db63731d34527bf61c1457a1b33570934bab3ef133ace48ee442f3ebf",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_9159.txt",
+      "source_path": "partner_desk_handover/contracts/doc_9159.txt",
+      "raw_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+      "output_sha256": "c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_9525.txt",
+      "source_path": "partner_desk_handover/contracts/doc_9525.txt",
+      "raw_sha256": "53c391863c306a2343f40af3d387d0e1559bf5bf534a0bab4401cc8608c65815",
+      "output_sha256": "53c391863c306a2343f40af3d387d0e1559bf5bf534a0bab4401cc8608c65815",
+      "status": "ready_for_cleaning",
+      "reason": "renewal and written amendment provisions remain contractual provisions"
+    },
+    {
+      "filename": "doc_9563.txt",
+      "source_path": "partner_desk_handover/contracts/doc_9563.txt",
+      "raw_sha256": "b4322d0d017a7c697dee87ca9b3d5aa963c4b5ca6f8b136c583fcc87e5f0e5c4",
+      "output_sha256": "b4322d0d017a7c697dee87ca9b3d5aa963c4b5ca6f8b136c583fcc87e5f0e5c4",
+      "status": "ready_for_cleaning",
+      "reason": "single agreement with repeated titles"
+    },
+    {
+      "filename": "doc_3244.txt",
+      "source_path": "partner_desk_handover/contracts/scan_batch_2019.zip/batch_2019/doc_3244.txt",
+      "raw_sha256": "c757bb1d6007551134d3831a8e3ee3ef1491c59513844f80a61989cac2b0897c",
+      "output_sha256": "c757bb1d6007551134d3831a8e3ee3ef1491c59513844f80a61989cac2b0897c",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_3939.txt",
+      "source_path": "partner_desk_handover/contracts/scan_batch_2019.zip/batch_2019/doc_3939.txt",
+      "raw_sha256": "2e36520ee703d5a5479fb7ce186228db4b29b01e4cdce386830c7705ba412cc4",
+      "output_sha256": "2e36520ee703d5a5479fb7ce186228db4b29b01e4cdce386830c7705ba412cc4",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_4468.txt",
+      "source_path": "partner_desk_handover/contracts/scan_batch_2019.zip/batch_2019/doc_4468.txt",
+      "raw_sha256": "8532356d811b76bd7ae536cf22910742ba61815dc39741fd9b295d7bc80c99f1",
+      "output_sha256": "8532356d811b76bd7ae536cf22910742ba61815dc39741fd9b295d7bc80c99f1",
+      "status": "ready_for_cleaning",
+      "reason": "passed_initial_filtering"
+    },
+    {
+      "filename": "doc_5150.txt",
+      "source_path": "partner_desk_handover/contracts/scan_batch_2019.zip/batch_2019/doc_5150.txt",
+      "raw_sha256": "defee8695f6aab9389fab7e5787a43b583db560688d8dcc698859c12903c4c6c",
+      "output_sha256": "defee8695f6aab9389fab7e5787a43b583db560688d8dcc698859c12903c4c6c",
+      "status": "ready_for_cleaning",
+      "reason": "ordinary amendments and waivers provisions"
+    },
+    {
+      "filename": "doc_7003.txt",
+      "source_path": "partner_desk_handover/contracts/scan_batch_2019.zip/batch_2019/doc_7003.txt",
+      "raw_sha256": "986a8d1167d9d73ce482eea02fbdb0527857d100a74da4ad627d860c723dfd38",
+      "output_sha256": "986a8d1167d9d73ce482eea02fbdb0527857d100a74da4ad627d860c723dfd38",
+      "status": "ready_for_cleaning",
+      "reason": "references an amendment of a separate licence agreement"
+    }
+  ],
+  "clean_corpus": "C:\\Users\\Dharmen\\Desktop\\Build_week_13\\Project_Contracts_IITGN\\data\\clean\\contracts",
+  "published": true
+}
