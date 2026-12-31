@@ -40,10 +40,15 @@ class RetrievalResult(TypedDict):
 
 
 def mask_query(text: str) -> str:
-    """Use Flow & Safety Owner's src/mask.py if present, else fallback regex masking."""
-    try:
-        from src.mask import mask_text  # type: ignore
+    """Use Flow & Safety Owner's src/mask.py if present, else fallback regex masking.
 
+    Raises ValueError if blocked bank account or credential data is detected.
+    """
+    try:
+        from src.mask import contains_blocked_sensitive_data, mask_text  # type: ignore
+
+        if contains_blocked_sensitive_data(text):
+            raise ValueError("Input contains blocked bank account or credential data.")
         return mask_text(text)
     except ImportError:
         masked = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[EMAIL]", text)
@@ -145,9 +150,6 @@ class ContractRetriever:
         score_threshold: float | None = None,
     ) -> RetrievalResult:
         """Retrieve passages plus eligibility, config/version, and decline/failure reason for flow.py."""
-        safe_query = mask_query(query)
-        candidate_files, eligible_corpus, eligibility_err = self._check_eligibility(file_filter, include_partial)
-
         config = {
             "mode": "chroma_baseline",
             "version": self.index_meta.get("version", "thin_v1"),
@@ -156,6 +158,20 @@ class ContractRetriever:
             "score_threshold": score_threshold,
             "include_partial": include_partial,
         }
+
+        try:
+            safe_query = mask_query(query)
+        except ValueError:
+            return {
+                "query_masked": "[BLOCKED]",
+                "candidate_files": [],
+                "passages": [],
+                "eligible_corpus": ["primary", "partial"] if include_partial else ["primary"],
+                "config": config,
+                "failure_reason": "blocked_sensitive_data",
+            }
+
+        candidate_files, eligible_corpus, eligibility_err = self._check_eligibility(file_filter, include_partial)
 
         if eligibility_err is not None:
             return {

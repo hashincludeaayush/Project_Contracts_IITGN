@@ -82,7 +82,15 @@ def answer_question(
     chat_llm,
     k: int = 4,
 ) -> dict:
-    safe_q = mask_query(question)
+    try:
+        safe_q = mask_query(question)
+    except ValueError:
+        return {
+            "qid": qid,
+            "route": "decline",
+            "answer": "Blocked sensitive bank or credential data cannot be sent to external models.",
+            "citations": [],
+        }
     docs = retriever.retrieve(safe_q, k=k)
     context = format_docs(docs)
 
