@@ -93,16 +93,25 @@ def load_manifest_documents(
             raise FileNotFoundError(f"Clean contract listed in manifest is missing: {clean_path}")
 
         raw_bytes = clean_path.read_bytes()
-        actual_sha256 = hashlib.sha256(raw_bytes).hexdigest()
-        expected_sha256 = str(entry.get("clean_sha256") or entry.get("sha256") or "").strip().lower()
-        if expected_sha256 and actual_sha256.lower() != expected_sha256:
-            raise ValueError(
-                f"SHA-256 mismatch for {filename}: expected {expected_sha256}, got {actual_sha256}"
-            )
-
-        text = raw_bytes.decode("utf-8")
+        text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
         if not text.strip():
             raise ValueError(f"Empty clean contract in manifest: {clean_path}")
+
+        raw_sha256 = hashlib.sha256(raw_bytes).hexdigest().lower()
+        lf_sha256 = hashlib.sha256(text.encode("utf-8")).hexdigest().lower()
+        expected_sha256 = str(entry.get("clean_sha256") or entry.get("sha256") or "").strip().lower()
+        if expected_sha256:
+            if expected_sha256 == raw_sha256:
+                actual_sha256 = raw_sha256
+            elif expected_sha256 == lf_sha256:
+                # Git on Windows (core.autocrlf) converts LF -> CRLF on checkout; keep LF text & hash.
+                actual_sha256 = lf_sha256
+            else:
+                raise ValueError(
+                    f"SHA-256 mismatch for {filename}: expected {expected_sha256}, got {raw_sha256} (lf={lf_sha256})"
+                )
+        else:
+            actual_sha256 = lf_sha256
 
         doc_id = str(entry.get("document_id") or entry.get("doc_id") or Path(filename).stem).strip()
         corpus_type = str(entry.get("corpus_type") or default_corpus_type).strip()
