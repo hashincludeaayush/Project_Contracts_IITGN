@@ -2,7 +2,6 @@
 .env
 
 # Rebuilt by your ingest script and your index script
-data/clean/
 data/index/
 chroma/
 
@@ -12,3 +11,5 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+/data/clean/mail/normalized_mails.csv
+/data/clean/finance/normalized_ledger.csv
