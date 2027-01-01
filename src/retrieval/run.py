@@ -13,6 +13,7 @@ from src.retrieval.retrieve import (
     DEFAULT_ADAPTIVE_REL_RATIO,
     DEFAULT_INDEX_DIR,
     DEFAULT_RERANKER_MODEL,
+    DEFAULT_RERANKER_PROVIDER,
     DEFAULT_RERANK_POOL,
     Passage,
 )
@@ -159,8 +160,9 @@ def main() -> None:
     parser.add_argument("--mode", choices=["hybrid", "thin", "chroma", "bm25"], default="hybrid")
     parser.add_argument("--k", type=int, default=None, help="Passages to retrieve (defaults to 4 for thin/chroma, 8 for hybrid).")
     parser.add_argument("--k-bm25", type=int, default=4)
-    parser.add_argument("--rerank", action="store_true", help="Rerank candidate pool with local CrossEncoder.")
+    parser.add_argument("--rerank", action="store_true", help="Rerank candidate pool with local CrossEncoder or Azure Cohere.")
     parser.add_argument("--reranker-model", default=DEFAULT_RERANKER_MODEL)
+    parser.add_argument("--reranker-provider", choices=["auto", "local", "cohere"], default=DEFAULT_RERANKER_PROVIDER)
     parser.add_argument("--rerank-pool", type=int, default=DEFAULT_RERANK_POOL)
     parser.add_argument("--adaptive-k", action="store_true", help="Adaptively pick between --min-k and --max-k passages.")
     parser.add_argument("--min-k", type=int, default=DEFAULT_ADAPTIVE_MIN_K)
@@ -190,6 +192,7 @@ def main() -> None:
         load_vectorstore=(args.mode != "bm25"),
         rerank=args.rerank,
         reranker_model=args.reranker_model,
+        reranker_provider=args.reranker_provider,
         rerank_pool=args.rerank_pool,
         adaptive_k=args.adaptive_k,
         min_k=args.min_k,

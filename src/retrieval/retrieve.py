@@ -10,11 +10,12 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from rank_bm25 import BM25Okapi
 
-from src.retrieval.llm_client import LoggedEmbeddings
+from src.retrieval.llm_client import AzureCohereReranker, LoggedEmbeddings
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_INDEX_DIR = ROOT / "data" / "index"
 DEFAULT_RERANKER_MODEL = "BAAI/bge-reranker-base"
+DEFAULT_RERANKER_PROVIDER = "auto"
 DEFAULT_RERANK_POOL = 25
 DEFAULT_ADAPTIVE_MIN_K = 8
 DEFAULT_ADAPTIVE_MAX_K = 12
@@ -83,6 +84,7 @@ class ContractRetriever:
         load_vectorstore: bool = True,
         rerank: bool = False,
         reranker_model: str = DEFAULT_RERANKER_MODEL,
+        reranker_provider: str = DEFAULT_RERANKER_PROVIDER,
         rerank_pool: int = DEFAULT_RERANK_POOL,
         reranker: Any = None,
         adaptive_k: bool = False,
@@ -94,6 +96,7 @@ class ContractRetriever:
         self.index_dir = Path(index_dir)
         self.rerank = rerank
         self.reranker_model = reranker_model
+        self.reranker_provider = reranker_provider
         self.rerank_pool = rerank_pool
         self._reranker = reranker
         self.adaptive_k = adaptive_k
@@ -275,12 +278,22 @@ class ContractRetriever:
             for cid in ordered_ids
         ]
 
-    def _get_reranker(self) -> Any:
-        """Lazily load local CrossEncoder model only when reranking is invoked."""
-        if self._reranker is None:
-            from sentence_transformers import CrossEncoder
+    def _resolve_reranker_provider(self) -> str:
+        if self.reranker_provider in ("local", "cohere"):
+            return self.reranker_provider
+        if "cohere" in self.reranker_model.lower():
+            return "cohere"
+        return "local"
 
-            self._reranker = CrossEncoder(self.reranker_model)
+    def _get_reranker(self) -> Any:
+        """Lazily load local CrossEncoder or Azure Cohere reranker when reranking is invoked."""
+        if self._reranker is None:
+            if self._resolve_reranker_provider() == "cohere":
+                self._reranker = AzureCohereReranker(model=self.reranker_model)
+            else:
+                from sentence_transformers import CrossEncoder
+
+                self._reranker = CrossEncoder(self.reranker_model)
         return self._reranker
 
     def _rerank_hits(
@@ -394,6 +407,7 @@ class ContractRetriever:
             "rrf_k": rrf_k if normalized_mode == "hybrid" else None,
             "rerank": use_rerank,
             "reranker_model": self.reranker_model if use_rerank else None,
+            "reranker_provider": self._resolve_reranker_provider() if use_rerank else None,
             "rerank_pool": pool_k if use_rerank else None,
             "adaptive_k": use_adaptive_k,
             "min_k": eff_min_k if use_adaptive_k else None,
@@ -541,8 +555,9 @@ def main() -> None:
     parser.add_argument("--mode", choices=["hybrid", "chroma", "thin", "bm25"], default="hybrid")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--k-bm25", type=int, default=4)
-    parser.add_argument("--rerank", action="store_true", help="Rerank candidate pool with local CrossEncoder.")
+    parser.add_argument("--rerank", action="store_true", help="Rerank candidate pool with CrossEncoder or Azure Cohere.")
     parser.add_argument("--reranker-model", default=DEFAULT_RERANKER_MODEL)
+    parser.add_argument("--reranker-provider", choices=["auto", "local", "cohere"], default=DEFAULT_RERANKER_PROVIDER)
     parser.add_argument("--rerank-pool", type=int, default=DEFAULT_RERANK_POOL)
     parser.add_argument("--adaptive-k", action="store_true", help="Adaptively choose k between --min-k and --max-k.")
     parser.add_argument("--min-k", type=int, default=DEFAULT_ADAPTIVE_MIN_K)
@@ -557,6 +572,7 @@ def main() -> None:
         load_vectorstore=(args.mode != "bm25"),
         rerank=args.rerank,
         reranker_model=args.reranker_model,
+        reranker_provider=args.reranker_provider,
         rerank_pool=args.rerank_pool,
         adaptive_k=args.adaptive_k,
         min_k=args.min_k,

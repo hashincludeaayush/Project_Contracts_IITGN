@@ -21,9 +21,9 @@ Frozen-test run at tag `v1-freeze`, commit `<hash>`, written by `client/accept.p
 pip install -r requirements.txt
 python src/build_corpus.py                                                                                              # rebuild the clean corpus from handover/partner_desk_handover.zip
 python -m src.retrieval.index --include-partial --index-dir data/index_partial --rebuild                                # build the index (omit --include-partial and --index-dir for primary-only thin)
-python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank --adaptive-k --min-k 8 --max-k 12 --index-dir data/index_partial --question "Can we terminate the Purolator agreement without cause?"  # ask one question
-python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank --adaptive-k --min-k 8 --max-k 12 --index-dir data/index_partial --questions golden/golden_set.jsonl --out results/golden/flow_v3_rerank_adaptive.jsonl
-python client/accept.py score --key golden/golden_set.jsonl --pred results/golden/flow_v3_rerank_adaptive.jsonl --out results/golden/flow_v3_rerank_adaptive.json
+python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank --reranker-model Cohere-rerank-v4.0-pro --adaptive-k --min-k 8 --max-k 12 --adaptive-min-score 0.50 --adaptive-rel-ratio 0.65 --index-dir data/index_partial --question "Can we terminate the Purolator agreement without cause?"  # ask one question (omit --reranker-model/--adaptive-* overrides for local BGE)
+python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank --reranker-model Cohere-rerank-v4.0-pro --adaptive-k --min-k 8 --max-k 12 --adaptive-min-score 0.50 --adaptive-rel-ratio 0.65 --index-dir data/index_partial --questions golden/golden_set.jsonl --out results/golden/flow_v4_cohere_rerank_adaptive.jsonl
+python client/accept.py score --key golden/golden_set.jsonl --pred results/golden/flow_v4_cohere_rerank_adaptive.jsonl --out results/golden/flow_v4_cohere_rerank_adaptive.json
 ```
 
 <State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>

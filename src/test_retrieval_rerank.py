@@ -6,6 +6,7 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
+from src.retrieval.llm_client import AzureCohereReranker
 from src.retrieval.retrieve import ContractRetriever
 
 
@@ -133,3 +134,76 @@ def test_adaptive_k_expands_up_to_max_k_when_many_passages_relevant(tmp_path):
 
     assert len(audit["passages"]) == 10
     assert audit["config"]["selected_k"] == 10
+
+
+def test_cohere_reranker_retries_429_and_logs_without_secrets(tmp_path, monkeypatch):
+    import httpx
+    import src.retrieval.llm_client as llm_client
+
+    monkeypatch.setenv("AZURE_FOUNDRY_SWEDEN_API_KEY", "secret-sweden-key")
+    monkeypatch.setenv("AZURE_FOUNDRY_SWEDEN_BASE_URL", "https://example.services.ai.azure.com")
+
+    logged_calls = []
+
+    def fake_logged_call(purpose, fn, **sent):
+        logged_calls.append({"purpose": purpose, "sent": sent})
+        return fn(**sent)
+
+    monkeypatch.setattr(llm_client, "logged_call", fake_logged_call)
+    monkeypatch.setattr(llm_client.time, "sleep", lambda _: None)
+
+    attempts = {"count": 0}
+
+    class FakeResp:
+        def __init__(self, status_code, payload=None, headers=None):
+            self.status_code = status_code
+            self._payload = payload or {}
+            self.headers = headers or {}
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise httpx.HTTPStatusError("err", request=None, response=self)
+
+        def json(self):
+            return self._payload
+
+    class FakeHttpClient:
+        def __init__(self, timeout=30.0):
+            self.calls = []
+
+        def post(self, url, headers=None, json=None):
+            self.calls.append((url, headers, json))
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                return FakeResp(429, headers={"retry-after-ms": "10"})
+            return FakeResp(
+                200,
+                payload={
+                    "results": [
+                        {"index": 1, "relevance_score": 0.91},
+                        {"index": 0, "relevance_score": 0.12},
+                    ]
+                },
+            )
+
+    monkeypatch.setattr(llm_client.httpx, "Client", FakeHttpClient)
+
+    chunks = [_chunk(0, "Unrelated boiler"), _chunk(1, "Priority assignment notice provision")]
+    retriever = _make_retriever(
+        tmp_path,
+        chunks,
+        rerank=True,
+        reranker_model="Cohere-rerank-v4.0-pro",
+    )
+    audit = retriever.retrieve_with_audit("assignment notice", mode="bm25", k=2)
+
+    assert attempts["count"] == 2
+    assert isinstance(retriever._reranker, AzureCohereReranker)
+    assert retriever._reranker.url == "https://example.services.ai.azure.com/providers/cohere/v2/rerank"
+    assert audit["config"]["reranker_provider"] == "cohere"
+    assert audit["passages"][0]["chunk_id"] == "doc_1001.txt::1"
+    assert audit["passages"][0]["score"] == 0.91
+    assert len(logged_calls) == 1
+    assert logged_calls[0]["purpose"] == "rerank_cohere"
+    assert "secret-sweden-key" not in json.dumps(logged_calls[0])
+
