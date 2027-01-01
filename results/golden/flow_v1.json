@@ -1,0 +1,21 @@
+{
+  "key": "golden/golden_set.jsonl",
+  "pred": "results/golden/flow_v1.jsonl",
+  "commit": "dd3f23d",
+  "n": 161,
+  "with_clause": 99,
+  "without_clause": 62,
+  "answered": 82,
+  "grounded": 82,
+  "right_clause": 78,
+  "wrong_clause": 4,
+  "wrongly_declined": 17,
+  "correct_decline": 62,
+  "false_clause": 0,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": true
+  },
+  "all_terms_pass": true
+}

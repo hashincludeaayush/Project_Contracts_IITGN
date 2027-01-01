@@ -1,5 +1,5 @@
 {
-  "archive": "C:\\Users\\Dharmen\\Desktop\\Build_week_13\\Project_Contracts_IITGN\\handover\\partner_desk_handover.zip",
+  "archive": "C:\\Users\\harsh\\Project_Contracts_IITGN\\handover\\partner_desk_handover.zip",
   "documents": [
     {
       "filename": "doc_1035.txt",
@@ -320,6 +320,6 @@
       "reason": "references an amendment of a separate licence agreement"
     }
   ],
-  "clean_corpus": "C:\\Users\\Dharmen\\Desktop\\Build_week_13\\Project_Contracts_IITGN\\data\\clean\\contracts",
+  "clean_corpus": "C:\\Users\\harsh\\Project_Contracts_IITGN\\data\\clean\\contracts",
   "published": true
 }

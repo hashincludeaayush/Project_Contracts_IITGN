@@ -1,0 +1,21 @@
+{
+  "key": "golden/golden_set.jsonl",
+  "pred": "results/golden/thin_hybrid_routed.jsonl",
+  "commit": "d097655",
+  "n": 161,
+  "with_clause": 99,
+  "without_clause": 62,
+  "answered": 84,
+  "grounded": 80,
+  "right_clause": 76,
+  "wrong_clause": 4,
+  "wrongly_declined": 19,
+  "correct_decline": 58,
+  "false_clause": 4,
+  "terms": {
+    "Answers whose every quote is in the cited file": false,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": true
+  },
+  "all_terms_pass": false
+}

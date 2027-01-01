@@ -30,6 +30,7 @@
 
 - Verified all 38 primary contracts in `data/clean/contracts/corpus_manifest.json` after LF normalization (`38 checked, 0 SHA-256 mismatches`).
 - Built the baseline Chroma index with `python -m src.retrieval.index --rebuild` (`chunk_size=1500`, `chunk_overlap=150`, `dimensions=768`) and ran a smoke check on `client/sample_questions.jsonl` (`python -m src.retrieval.run --questions client/sample_questions.jsonl --out results/sample_thin.jsonl`).
+- On Day 3 (`R5`), also tested `SemanticChunker` (`min_chunk_size=500`, `percentile=95` + `1500/150` cap) on `thin_hybrid` (`thin_hybrid_sem`): `Right clause` dropped from `68/99` (`68.7%`) to `66/99` (`66.7%`), `wrongly_declined` rose `20 -> 22`, and `False clause` stayed `15/62` (`24.2%`), while chunk lengths shrank to avg `997` chars (`min=1`). Reverted and kept `recursive 1500/150`.
 - Verified with `client/accept.py check` and `client/accept.py pii`: `S03` (`doc_2200.txt`, Clause `19.1`) matched verbatim (`100%` grounded); `S05` and `S06` declined cleanly; `S01` declined because `doc_5288.txt` is excluded in `partial_contracts/`; `S02` missed `doc_4861.txt` in global dense `k=4`; `S04` failed quote check due to missing `R7` verification; `accept.py pii` passed on all `20` logged calls (`0` PII hits).
 
 ## 5. What we chose, and why
@@ -47,7 +48,7 @@ Clauses longer than 1500 characters can still span two chunks (mitigated by 150-
 | Whose idea was the option we chose? | Aayush Singh |
 | Who argued for another option, and which one? | None for the baseline (semantic/clause-aware alternatives deferred to Day 3 `R5` testing) |
 | Who decided? | Aayush Singh |
-| Who reviewed this record? | Pending PR review on `retrieval_owner_aayush` |
+| Who reviewed this record? | Harshvardhan Raj (PR #7, `408b117`) |
 
 ## 8. The answer in 60 seconds
 

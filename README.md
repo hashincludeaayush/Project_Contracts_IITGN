@@ -19,13 +19,14 @@ Frozen-test run at tag `v1-freeze`, commit `<hash>`, written by `client/accept.p
 
 ```
 pip install -r requirements.txt
-<command>      # rebuild the clean corpus from handover/partner_desk_handover.zip
-<command>      # build the index
-<command>      # ask one question
-<command>      # answer the golden set and score it
+python src/build_corpus.py                                                                                              # rebuild the clean corpus from handover/partner_desk_handover.zip
+python -m src.retrieval.index --include-partial --index-dir data/index_partial --rebuild                                # build the index (omit --include-partial and --index-dir for primary-only thin)
+python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank --reranker-model Cohere-rerank-v4.0-pro --adaptive-k --min-k 8 --max-k 12 --adaptive-min-score 0.50 --adaptive-rel-ratio 0.65 --index-dir data/index_partial --question "Can we terminate the Purolator agreement without cause?"  # ask one question (omit --reranker-model/--adaptive-* overrides for local BGE)
+python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank --reranker-model Cohere-rerank-v4.0-pro --adaptive-k --min-k 8 --max-k 12 --adaptive-min-score 0.50 --adaptive-rel-ratio 0.65 --index-dir data/index_partial --questions golden/golden_set.jsonl --out results/golden/flow_v4_cohere_rerank_adaptive.jsonl
+python client/accept.py score --key golden/golden_set.jsonl --pred results/golden/flow_v4_cohere_rerank_adaptive.jsonl --out results/golden/flow_v4_cohere_rerank_adaptive.json
 ```
 
-<State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>
+Observed runtime: `index --rebuild` takes ~15s (40 contracts), one live `flow_v4_cohere_rerank_adaptive` query takes ~19s, and the full 161-question golden run completes in ~7m 26s under Azure AI Foundry Sweden's `20,000 TPM / 20 RPM` limit (local `BAAI/bge-reranker-base` fallback is available by omitting `--reranker-model` / `--adaptive-*` overrides).
 
 ## Context
 

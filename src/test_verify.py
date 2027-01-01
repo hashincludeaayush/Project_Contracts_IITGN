@@ -2,7 +2,10 @@
 
 import pytest
 
-from verify import verify_citation
+try:
+    from src.verify import verify_citation
+except ImportError:
+    from verify import verify_citation
 
 
 @pytest.fixture
@@ -187,3 +190,79 @@ def test_finds_quote_near_end_of_long_source(source_archive, tmp_path):
         )
     result = verify_citation({"file": "doc_1001.txt", "quote": quote}, long_archive)
     assert result["verified"] is True
+
+
+def test_verifies_quote_inside_nested_batch_zip(tmp_path):
+    import io
+
+    nested_buf = io.BytesIO()
+    with ZipFile(nested_buf, "w") as nested:
+        nested.writestr(
+            "batch_2019/doc_3939.txt",
+            "Distributor shall comply with all applicable anti-bribery laws in the territory.",
+        )
+
+    outer_path = tmp_path / "handover.zip"
+    with ZipFile(outer_path, "w") as outer:
+        outer.writestr("partner_desk_handover/contracts/scan_batch_2019.zip", nested_buf.getvalue())
+
+    result = verify_citation(
+        {
+            "file": "doc_3939.txt",
+            "quote": "Distributor shall comply with all applicable anti-bribery laws in the territory.",
+        },
+        outer_path,
+    )
+    assert result["verified"] is True
+    assert result["source_path"] == "partner_desk_handover/contracts/scan_batch_2019.zip/batch_2019/doc_3939.txt"
+
+
+def test_verifies_cleaned_quote_with_stripped_page_marker(tmp_path):
+    archive_path = tmp_path / "handover.zip"
+    with ZipFile(archive_path, "w") as archive:
+        archive.writestr(
+            "partner_desk_handover/contracts/doc_1001.txt",
+            (
+                "This Agreement shall remain in full force and effect for an initial period of one year "
+                "and will automatically\n\nPage 4 of 10\n\nrenew for successive one year periods unless "
+                "either party gives written notice prior to expiration."
+            ),
+        )
+    clean_dir = tmp_path / "clean"
+    clean_dir.mkdir()
+    (clean_dir / "doc_1001.txt").write_text(
+        (
+            "This Agreement shall remain in full force and effect for an initial period of one year "
+            "and will automatically renew for successive one year periods unless "
+            "either party gives written notice prior to expiration."
+        ),
+        encoding="utf-8",
+    )
+
+    result = verify_citation(
+        {
+            "file": "doc_1001.txt",
+            "quote": (
+                "This Agreement shall remain in full force and effect for an initial period of one year "
+                "and will automatically renew for successive one year periods unless "
+                "either party gives written notice prior to expiration."
+            ),
+        },
+        archive_path,
+        clean_contracts_dir=clean_dir,
+    )
+    assert result["verified"] is True
+
+    bad = verify_citation(
+        {
+            "file": "doc_1001.txt",
+            "quote": (
+                "This Agreement shall remain in full force and effect for an initial period of one year "
+                "and will automatically renew for successive two year periods unless "
+                "either party gives written notice prior to expiration."
+            ),
+        },
+        archive_path,
+        clean_contracts_dir=clean_dir,
+    )
+    assert bad["verified"] is False
