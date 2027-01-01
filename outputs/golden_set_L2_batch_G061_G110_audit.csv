@@ -1,0 +1,51 @@
+qid,decision,source_file,evidence_quote,source_verified,quote_verified,question_support_verified,validation_status
+G061,decline,doc_4861.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G062,answer,doc_4893.txt,"Agency Agreement Expiration Date and Last Delivery Date: October 31, 2006",True,True,supported,validated_answer
+G063,answer,doc_4893.txt,"NOTHING IN THIS AGREEMENT SHALL BE OR SHALL BE DEEMED TO BE, A COMMITMENT ON THE PART OF EITHER THE COMPANY OR LESSOR TO EXECUTE OR OTHERWISE ENTER INTO ANY EQUIPMENT SCHEDULES AFTER THE DATE OF THIS AGREEMENT.",True,True,supported,validated_answer
+G064,decline,doc_4893.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G065,decline,doc_4893.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G066,answer,doc_5116.txt,"if such Condition remains at the end of thirty (30) days thereafter, the party affected by the other party's delay or inability to perform may elect to terminate or suspend this Agreement",True,True,supported,validated_answer
+G067,answer,doc_5116.txt,"This Agreement will be governed by and construed in accordance with the laws of the State of California, exclusive of conflicts of law principles",True,True,supported,validated_answer
+G068,answer,doc_5116.txt,"The agreements contained in this Paragraph shall survive the expiration, or termination of this Agreement.",True,True,supported,validated_answer
+G069,decline,doc_5116.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G070,answer,doc_5150.txt,any price increase shall be effective immediately upon notice to Distributor and apply to those accepted but undelivered orders.,True,True,supported,validated_answer
+G071,answer,doc_5150.txt,no more than one such audit may be conducted in any three-month period.,True,True,supported,validated_answer
+G072,decline,doc_5150.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G073,decline,doc_5150.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G074,answer,doc_5156.txt,"iVillage assigns to FMC all right, title and interest in and to the content, design and intellectual property, rights created specifically for and unique to the Bridge Site, advertising units, and other promotional elements set forth in this Agreement",True,True,supported,validated_answer
+G075,answer,doc_5156.txt,"upon prior written notice by Ford Motor Company to iVillage, this Agreement may be assigned by FMM to another advertising agency",True,True,supported,validated_answer
+G076,answer,doc_5156.txt,The distribution list shall be approved by both Parties no less than five (5) business days prior to the release date.,True,True,supported,validated_answer
+G077,decline,doc_5156.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G078,answer,doc_5589.txt,"either ITS or COMWARE shall have the right to terminate this Agreement with 30 days written notice from the other party, for any reason whatsoever.",True,True,supported,validated_answer
+G079,answer,doc_5589.txt,This Agreement shall be interpreted and governed by the laws of the State of Texas.,True,True,supported,validated_answer
+G080,decline,doc_5589.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G081,decline,doc_5589.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G082,answer,doc_6744.txt,any Event of Default will not be deemed to have occurred until fifteen (15) days after the non-defaulting party has provided the defaulting party with written notice specifying the Event of Default and such Event of Default remains uncured.,True,True,supported,validated_answer
+G083,answer,doc_6744.txt,No payment is due from Programmer to Licensee for broadcast of the Programs pursuant to this Agreement.,True,True,supported,validated_answer
+G084,answer,doc_6744.txt,"The failure of either party hereto to comply with its obligations under this Agreement due to (i) facility maintenance, repair or modification at a transmitter site or to move a transmitter site in response to FCC authorization of an improvement to or modification of the Station's operating parameters, or (ii) with respect to a failure to comply with an obligation under this Agreement, acts of God, strikes or threats thereof or a force majeure event or due to causes beyond such party's reasonable control, will not constitute an Event of Default under Section 11 of this Agreement",True,True,supported,validated_answer
+G085,decline,doc_6744.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G086,answer,doc_6836.txt,"Distributor will deliver, at Erchonia's expense, all recalled, discontinued or products otherwise rendered unmarketable (under the terms of this paragraph) to Erchonia.",True,True,supported,validated_answer
+G087,answer,doc_6836.txt,Distributor shall pay half (1/2) of the purchase price prior to shipment and the remaining balance 30 days after shipment of the Products.,True,True,supported,validated_answer
+G088,decline,doc_6836.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G089,decline,doc_6836.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G090,answer,doc_7003.txt,"Dong-A shall not be responsible for any taxes levied on account of the payments under this Agreement. In the event that any taxes are required to be paid on account of any payment hereunder, NeuroBo shall pay all such taxes.",True,True,supported,validated_answer
+G091,answer,doc_7003.txt,"NeuroBo shall, and shall cause its Affiliates and sublicensees to, comply with all applicable laws, including any applicable anti-corruption or anti-bribery laws or regulation",True,True,supported,validated_answer
+G092,answer,doc_7003.txt,Dong-A shall not be obligated to correct any deficiencies documented by the Governmental Authority as a result of any such inspection.,True,True,supported,validated_answer
+G093,decline,doc_7003.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G094,answer,doc_7080.txt,Company further warrants all Products to be free from defects in material or workmanship under normal use and service for a period of ninety (90) days from the date of delivery.,True,True,supported,validated_answer
+G095,answer,doc_7080.txt,Any such notice or communication so mailed shall be deemed delivered and effective seventy-two (72) hours after mailing thereof in the United States.,True,True,supported,validated_answer
+G096,decline,doc_7080.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G097,decline,doc_7080.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G098,answer,doc_7140.txt,"ensure that it and its employees, agents or affiliates, or by any independent contractors on its behalf or for its benefit, shall comply with the United States' Foreign Corrupt Practices Act of 1977, as amended (15 U.S.C. §§ 78dd-1 et seq.) and any analogous anti-bribery and anti-corruption law",True,True,supported,validated_answer
+G099,answer,doc_7140.txt,"If either Party is prevented or hindered from carrying out its obligations under this Agreement due to a Force Majeure, this Agreement shall be suspended as long as the Force Majeure persists. If such period exceeds 1 month, either Party may terminate this Agreement on giving written notice to the other.",True,True,supported,validated_answer
+G100,answer,doc_7140.txt,"Reseller shall defend, indemnify and hold harmless Supplier and its employees, officers, directors, suppliers, and successors from and against any third-party claim, suit, proceeding, damages, losses and/or liability",True,True,supported,validated_answer
+G101,decline,doc_7140.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G102,answer,doc_7384.txt,"This Agreement shall only be amended, varied or modified by an instrument in writing executed by Transporter and Shipper.",True,True,supported,validated_answer
+G103,answer,doc_7384.txt,shall be deemed to have been duly delivered on the third business day following the date on which same was deposited in the United States mail,True,True,supported,validated_answer
+G104,decline,doc_7384.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G105,decline,doc_7384.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G106,answer,doc_7484.txt,"Any work that is to be done by any Party under this Agreement may be subcontracted to a third party in accordance with the approved Marketing Authorisation, cGMPs and any applicable PMDA guidelines",True,True,supported,validated_answer
+G107,answer,doc_7484.txt,"Any action which in any way involves the rights, duties and obligations of either party hereto under this Agreement shall be brought in the courts of Geneva",True,True,supported,validated_answer
+G108,answer,doc_7484.txt,INTERSECT shall pay the price to HOVIONE for API within thirty (30) calendar days of the date of invoice of such API.,True,True,supported,validated_answer
+G109,decline,doc_7484.txt,,True,not_applicable,insufficient_evidence_confirmed,decline_source_reviewed
+G110,answer,doc_7774.txt,"unless the audit reveals an underpayment by the other party of more than 5%, in which case the other party will reimburse all reasonable expenses of the auditor.",True,True,supported,validated_answer
