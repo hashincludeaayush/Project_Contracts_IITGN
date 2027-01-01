@@ -129,3 +129,59 @@ def test_flow_declines_when_retrieval_finds_no_passages():
     assert result["route"] == "decline"
     assert result["failure_reason"] == "no_matching_passages"
     assert result["citations"] == []
+
+
+def test_flow_passes_router_file_filter_and_retry_feedback(monkeypatch):
+    import src.flow as flow
+
+    class RoutedFakeRetriever:
+        def __init__(self):
+            self.kwargs = None
+
+        def retrieve_with_audit(self, query, **kwargs):
+            self.kwargs = kwargs
+            return {
+                "query_masked": query,
+                "passages": [PASSAGE],
+                "failure_reason": None,
+                "candidate_files": ["doc_1234.txt"],
+                "eligible_corpus": ["primary"],
+                "config": {},
+            }
+
+    class FakeRouter:
+        def resolve(self, question, agreement_id=None):
+            return {"candidate_files": ["doc_1234.txt"], "matched_by": "test", "agreement_id": agreement_id}
+
+    prompts = []
+
+    def fake_logged_chat(purpose, chat_llm, messages):
+        prompts.append(messages[1]["content"])
+        if len(prompts) == 1:
+            return (
+                '{"route":"answer","answer":"Too long.",'
+                '"citations":[{"file":"doc_1234.txt","quote":"Unverified wording"}]}'
+            )
+        return (
+            '{"route":"answer","answer":"Verified.",'
+            '"citations":[{"file":"doc_1234.txt","quote":"The supplier shall maintain accurate financial records"}]}'
+        )
+
+    monkeypatch.setattr(flow, "logged_chat", fake_logged_chat)
+    monkeypatch.setattr(flow, "verify_citation", lambda citation, **kwargs: {"verified": True})
+
+    retriever = RoutedFakeRetriever()
+    result = run_flow(
+        "Q5",
+        "What records must be maintained?",
+        retriever,
+        object(),
+        router=FakeRouter(),
+        max_retries=1,
+    )
+
+    assert retriever.kwargs["file_filter"] == ["doc_1234.txt"]
+    assert retriever.kwargs["k"] == 8
+    assert result["route"] == "answer"
+    assert result["attempts"] == 2
+    assert "Previous draft failed quote verification" in prompts[1]

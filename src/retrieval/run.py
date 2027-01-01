@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from src.retrieval.llm_client import build_chat_llm, logged_chat
-from src.retrieval.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage, mask_query
+from src.retrieval.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage
 from src.retrieval.router import ContractRouter
 
 SYSTEM_PROMPT = """You are a contract review assistant for Amul's Partner Desk.
@@ -139,15 +139,17 @@ def answer_question(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run contract QA (thin Chroma or hybrid BM25+Chroma RRF) on one question or a JSONL file.")
+    parser = argparse.ArgumentParser(description="Run contract QA (thin Chroma, hybrid RRF, or LangGraph R6 flow) on one question or a JSONL file.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--question", help="Ask a single question and print JSON.")
     group.add_argument("--questions", type=Path, help="Input JSONL file of questions.")
     parser.add_argument("--out", type=Path, help="Output JSONL path when using --questions.")
     parser.add_argument("--mode", choices=["hybrid", "thin", "chroma", "bm25"], default="hybrid")
-    parser.add_argument("--k", type=int, default=5)
+    parser.add_argument("--k", type=int, default=None, help="Passages to retrieve (defaults to 4 for thin/chroma, 8 for hybrid).")
     parser.add_argument("--k-bm25", type=int, default=4)
     parser.add_argument("--route-files", action="store_true", help="Filter retrieval to candidate contract files using local reviewed metadata/register.")
+    parser.add_argument("--use-flow", action="store_true", help="Run through the R6/R7 LangGraph verification flow (src/flow.py).")
+    parser.add_argument("--max-retries", type=int, default=1)
     parser.add_argument("--score-threshold", type=float, default=None)
     parser.add_argument("--chat-model", default=None)
     parser.add_argument("--embed-model", default=None)
@@ -158,27 +160,61 @@ def main() -> None:
     if args.questions and not args.out:
         parser.error("--out is required when using --questions.")
 
+    k = args.k if args.k is not None else (4 if args.mode in ("thin", "chroma") else 8)
+
     retriever = ContractRetriever(
         index_dir=args.index_dir,
         dimensions=args.dimensions,
         embed_model=args.embed_model,
         load_vectorstore=(args.mode != "bm25"),
     )
-    router = ContractRouter() if args.route_files else None
+    router = ContractRouter() if (args.route_files or args.use_flow) else None
     chat_llm = build_chat_llm(model=args.chat_model)
 
-    if args.question:
-        result = answer_question(
-            "Q01",
-            args.question,
+    flow_graph = None
+    if args.use_flow:
+        from src.flow import build_flow
+
+        flow_graph = build_flow(
             retriever,
             chat_llm,
-            k=args.k,
+            k=k,
+            score_threshold=args.score_threshold,
+            max_retries=args.max_retries,
+            router=router,
+        )
+
+    def _run_one(qid: str, question: str, agreement_id: str | None = None) -> dict:
+        if flow_graph is not None:
+            final_state = flow_graph.invoke(
+                {
+                    "qid": qid,
+                    "question": question,
+                    "agreement_id": agreement_id,
+                    "attempts": 0,
+                }
+            )
+            return {
+                "qid": qid,
+                "route": final_state.get("route", "decline"),
+                "answer": final_state.get("answer", "The agreement has no clause on this point."),
+                "citations": final_state.get("citations", []) if final_state.get("route") == "answer" else [],
+            }
+        return answer_question(
+            qid=qid,
+            question=question,
+            retriever=retriever,
+            chat_llm=chat_llm,
+            k=k,
             mode=args.mode,
             k_bm25=args.k_bm25,
             router=router,
+            agreement_id=agreement_id,
             score_threshold=args.score_threshold,
         )
+
+    if args.question:
+        result = _run_one("Q01", args.question)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
 
@@ -190,17 +226,10 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         for i, row in enumerate(rows, 1):
-            res = answer_question(
+            res = _run_one(
                 qid=row["qid"],
                 question=row["question"],
-                retriever=retriever,
-                chat_llm=chat_llm,
-                k=args.k,
-                mode=args.mode,
-                k_bm25=args.k_bm25,
-                router=router,
                 agreement_id=row.get("agreement_id"),
-                score_threshold=args.score_threshold,
             )
             f.write(json.dumps(res, ensure_ascii=False) + "\n")
             print(f"[{i}/{len(rows)}] {row['qid']} -> {res['route']} ({len(res['citations'])} quotes)")

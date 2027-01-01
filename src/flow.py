@@ -15,6 +15,7 @@ from src.verify import HANDOVER, verify_citation
 class FlowState(TypedDict, total=False):
     qid: str
     question: str
+    agreement_id: str | None
     masked_question: str
     retrieval: dict[str, Any]
     answer: str
@@ -54,11 +55,12 @@ def build_flow(
     retriever: ContractRetriever,
     chat_llm: Any,
     *,
-    k: int = 4,
+    k: int = 8,
     include_partial: bool = False,
     score_threshold: float | None = None,
     max_retries: int = 1,
     source_archive=None,
+    router: Any = None,
 ):
     """Build and compile the contract-answer LangGraph workflow."""
 
@@ -83,12 +85,26 @@ def build_flow(
 
     def retrieve(state: FlowState) -> dict:
         try:
-            result = retriever.retrieve_with_audit(
-                query=state["masked_question"],
-                k=k,
-                include_partial=include_partial,
-                score_threshold=score_threshold,
-            )
+            if router is not None:
+                route_info = router.resolve(
+                    state["masked_question"],
+                    agreement_id=state.get("agreement_id"),
+                )
+                file_filter = route_info["candidate_files"] or None
+                result = retriever.retrieve_with_audit(
+                    query=state["masked_question"],
+                    k=k,
+                    file_filter=file_filter,
+                    include_partial=include_partial,
+                    score_threshold=score_threshold,
+                )
+            else:
+                result = retriever.retrieve_with_audit(
+                    query=state["masked_question"],
+                    k=k,
+                    include_partial=include_partial,
+                    score_threshold=score_threshold,
+                )
         except Exception as error:
             return {
                 "route": "decline",
@@ -115,6 +131,24 @@ def build_flow(
         attempts = state.get("attempts", 0) + 1
         passages = state["retrieval"]["passages"]
 
+        retry_note = ""
+        prev_checks = state.get("verification_results") or []
+        if attempts > 1 and prev_checks:
+            reasons = []
+            for item in prev_checks:
+                if not item.get("verified"):
+                    src_reason = (item.get("source_verification") or {}).get("reason", "")
+                    if not item.get("excerpt_match"):
+                        reasons.append(f"{item.get('file')}: quote was not copied verbatim from the retrieved excerpt")
+                    elif src_reason:
+                        reasons.append(f"{item.get('file')}: {src_reason}")
+            if reasons:
+                retry_note = (
+                    "\n\nPrevious draft failed quote verification ("
+                    + "; ".join(reasons)
+                    + "). Either copy an exact contiguous 5 to 120 word substring verbatim from the excerpts above, or return route=\"decline\" with citations=[]."
+                )
+
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
@@ -122,6 +156,7 @@ def build_flow(
                 "content": (
                     f"Context:\n{format_docs(passages)}"
                     f"\n\nQuestion:\n{state['masked_question']}"
+                    f"{retry_note}"
                 ),
             },
         ]
@@ -253,6 +288,8 @@ def run_flow(
     question: str,
     retriever: ContractRetriever,
     chat_llm: Any,
+    *,
+    agreement_id: str | None = None,
     **flow_options,
 ) -> dict:
     """Run the graph for one question and return its final state."""
@@ -261,5 +298,6 @@ def run_flow(
     return graph.invoke({
         "qid": qid,
         "question": question,
+        "agreement_id": agreement_id,
         "attempts": 0,
     })
