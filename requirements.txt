@@ -4,11 +4,12 @@ langgraph
 langchain
 langchain-openai
 langchain-chroma
+langchain-experimental
+langchain-text-splitters
 chromadb
 rank-bm25
 spacy
 pandas
 python-dotenv
-langchain-text-splitters
 beautifulsoup4
 rapidfuzz

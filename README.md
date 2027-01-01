@@ -19,10 +19,11 @@ Frozen-test run at tag `v1-freeze`, commit `<hash>`, written by `client/accept.p
 
 ```
 pip install -r requirements.txt
-<command>      # rebuild the clean corpus from handover/partner_desk_handover.zip
-<command>      # build the index
-<command>      # ask one question
-<command>      # answer the golden set and score it
+python src/build_corpus.py                                                                                              # rebuild the clean corpus from handover/partner_desk_handover.zip
+python -m src.retrieval.index --include-partial --index-dir data/index_partial --rebuild                                # build the index (omit --include-partial and --index-dir for primary-only thin)
+python -m src.retrieval.run --use-flow --include-partial --mode hybrid --k 8 --index-dir data/index_partial --question "Can we terminate the Purolator agreement without cause?"  # ask one question
+python -m src.retrieval.run --use-flow --include-partial --mode hybrid --k 8 --index-dir data/index_partial --questions golden/golden_set.jsonl --out results/golden/flow_v2_partial.jsonl
+python client/accept.py score --key golden/golden_set.jsonl --pred results/golden/flow_v2_partial.jsonl --out results/golden/flow_v2_partial.json
 ```
 
 <State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>
