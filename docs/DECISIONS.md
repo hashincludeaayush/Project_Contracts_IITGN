@@ -31,7 +31,7 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 | 3 | Settle | What happens to a question on which your two labellers disagree? | Evaluation Owner | | open | |
 | 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | | open | |
 | 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Malav Modi | decided | [Register Reconciliation](decisions/05_register_reconciliation.md) |
-| 6 | Measure | Keyword search, dense search or both, for agreement numbers and party names? | Retrieval Owner | Aayush Singh | open | |
+| 6 | Measure | Keyword search, dense search or both, for agreement numbers and party names? | Retrieval Owner | Aayush Singh | decided | [Hybrid Search Method](decisions/06_search_method.md) |
 | 7 | Measure | How large must a change be before you keep it? | Evaluation Owner | | open | |
 | 8 | Measure | What checks a draft before it leaves, and how many tries does the flow get? | Flow and Safety Owner | | open | |
 | 9 | Argue | Some register rows are wrong. How far do you trust the register to pick the file for a question? | Data Owner | Malav Modi | decided | [Register Trust and Document Routing](decisions/09_register_trust.md) |

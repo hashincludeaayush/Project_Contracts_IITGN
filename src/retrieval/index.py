@@ -23,6 +23,7 @@ PRIMARY_MANIFEST = ROOT / "data" / "clean" / "contracts" / "corpus_manifest.json
 PARTIAL_MANIFEST = ROOT / "data" / "clean" / "partial_contracts" / "corpus_manifest.json"
 INDEX_DIR = ROOT / "data" / "index"
 CHROMA_DIR = INDEX_DIR / "chroma"
+CHUNKS_PATH = INDEX_DIR / "chunks.jsonl"
 INDEX_META_PATH = INDEX_DIR / "index_meta.json"
 
 
@@ -211,6 +212,14 @@ def build_chroma_index(
     return vectorstore
 
 
+def save_chunks_jsonl(chunks: list[Document], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for c in chunks:
+            f.write(json.dumps({"page_content": c.page_content, "metadata": c.metadata}, ensure_ascii=False) + "\n")
+    print(f"Saved {len(chunks)} chunks to {path}")
+
+
 def save_index_meta(
     path: Path,
     records: list[dict],
@@ -257,6 +266,7 @@ def main() -> None:
         records.extend(p_records)
 
     chunks = chunk_documents(docs, chunk_size=args.chunk_size, chunk_overlap=args.chunk_overlap)
+    save_chunks_jsonl(chunks, args.index_dir / "chunks.jsonl")
     build_chroma_index(chunks, embeddings, args.index_dir / "chroma", rebuild=args.rebuild)
     save_index_meta(
         args.index_dir / "index_meta.json",
