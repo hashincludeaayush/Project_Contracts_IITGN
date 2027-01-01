@@ -161,6 +161,10 @@ def _run_live_query(question: str, agreement_id: str | None) -> dict[str, Any]:
     }
 
 
+def _set_preset_query(preset_q: str) -> None:
+    st.session_state["query_input"] = preset_q
+
+
 def render_ask_verify_tab() -> None:
     sample_questions = load_sample_questions()
     agreement_options = load_agreement_options()
@@ -211,11 +215,15 @@ def render_ask_verify_tab() -> None:
         ("Governing Law (Fonterra)", "Which law governs the supply agreement between Premier Nutrition and Fonterra (AGR-1591)?"),
         ("Silent Clause Test (Decline)", "What insurance must a party carry under the distributor agreement between Erchonia and InnerScope (AGR-4142)?"),
     ]
-    for col, (label, preset_q) in zip(chip_cols, quick_presets):
+    for idx, (col, (label, preset_q)) in enumerate(zip(chip_cols, quick_presets)):
         with col:
-            if st.button(label, use_container_width=True):
-                st.session_state["query_input"] = preset_q
-                st.rerun()
+            st.button(
+                label,
+                key=f"preset_btn_{idx}",
+                use_container_width=True,
+                on_click=_set_preset_query,
+                args=(preset_q,),
+            )
 
     if ask_clicked and question.strip():
         try:
