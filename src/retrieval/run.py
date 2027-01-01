@@ -30,7 +30,21 @@ Return ONLY a valid JSON object with these exact keys:
 
 Rules:
 1. Every quote MUST be copied word-for-word from the excerpt (5 to 120 words). Do not paraphrase inside "quote".
-2. If no excerpt clearly settles the question, set "route" to "decline" and "citations" to []. Never invent a clause."""
+2. If no excerpt clearly settles the question, set "route" to "decline" and "citations" to []. Never invent a clause.
+3. Silence / absent provision = DECLINE: If the contract is silent on the specific right, restriction, or term asked about (for example, no non-solicitation, exclusivity, MFN, minimum purchase, liability cap, or change-of-control clause appears, or a referenced amendment/exhibit is missing from the excerpts), set "route" to "decline" and "citations" to []. NEVER set "route" to "answer" just to state that the agreement does not contain or mention a clause, and NEVER cite general clauses (such as Pricing or Term) as proof that a missing clause does not exist. Only use "route": "answer" for a "No" when an explicit verbatim clause directly governs and prohibits or denies the exact point asked.
+4. Strict clause-boundary precision (do NOT stretch related clauses):
+   - General Anti-Assignment ("neither party may assign without consent") is NOT Change of Control unless ownership transfer, merger, acquisition, or change of control is explicitly addressed.
+   - General Indemnification is NOT a Cap on Liability or Disclaimer/Exclusion of Damages unless a monetary cap, fee multiple, or explicit damage exclusion (e.g., consequential/indirect damages) is stated.
+   - General Pricing / Payment terms are NOT Most-Favored-Nation (MFN) pricing, Minimum Purchase commitments, or Liquidated Damages unless expressly stated.
+   - Authorized Territory / Appointment scope is NOT Exclusivity or a Non-Compete unless exclusive rights or competitive restrictions are explicitly stated.
+   - General Term / Renewal is NOT a Termination Notice Period or Post-Termination survival/restriction unless notice timing or post-termination obligations are explicitly stated."""
+
+_ABSENT_CLAUSE_RE = re.compile(
+    r"(?:\bdoes not (?:contain|include|mention|address|specify|govern)\b"
+    r"|\bcontains no\b|\bis silent on\b|\bno clause\b|\bno provision\b"
+    r"|\bexcerpts? (?:contain|provide|show) no\b|\bmissing from the\b)",
+    re.IGNORECASE,
+)
 
 
 def format_docs(passages: list[Passage]) -> str:
@@ -77,6 +91,10 @@ def _parse_json_reply(raw: str) -> dict:
     if route == "answer" and not valid_cites:
         route = "decline"
         answer = answer or "The retrieved excerpts contain no verbatim clause supporting an answer."
+
+    if route == "answer" and _ABSENT_CLAUSE_RE.search(answer):
+        route = "decline"
+        valid_cites = []
 
     if route == "decline":
         return {

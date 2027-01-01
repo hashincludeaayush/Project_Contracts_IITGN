@@ -1,0 +1,15 @@
+# Slim dependencies for Render deployment (uses Azure Cohere Rerank over HTTPS, avoiding PyTorch/sentence-transformers)
+langgraph
+langchain
+langchain-openai
+langchain-chroma
+langchain-experimental
+langchain-text-splitters
+chromadb
+rank-bm25
+pandas
+python-dotenv
+beautifulsoup4
+rapidfuzz
+streamlit
+httpx

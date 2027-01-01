@@ -1,0 +1,21 @@
+{
+  "name": "flow_v4_cohere_rerank_adaptive",
+  "commit": "99735d2",
+  "when": "2027-01-01 23:59 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 61,
+  "grounded": 61,
+  "right_clause": 45,
+  "wrong_clause": 2,
+  "wrongly_declined": 13,
+  "correct_decline": 26,
+  "false_clause": 14,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}

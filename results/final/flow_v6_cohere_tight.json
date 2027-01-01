@@ -1,0 +1,21 @@
+{
+  "name": "flow_v6_cohere_tight",
+  "commit": "99735d2",
+  "when": "2027-01-02 01:07 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 56,
+  "grounded": 56,
+  "right_clause": 42,
+  "wrong_clause": 3,
+  "wrongly_declined": 15,
+  "correct_decline": 29,
+  "false_clause": 11,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}

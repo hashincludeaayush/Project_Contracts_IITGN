@@ -8,6 +8,7 @@ from langchain_core.documents import Document
 
 from src.retrieval.llm_client import AzureCohereReranker
 from src.retrieval.retrieve import ContractRetriever
+from src.retrieval.run import _parse_json_reply
 
 
 class _FakeReranker:
@@ -206,4 +207,21 @@ def test_cohere_reranker_retries_429_and_logs_without_secrets(tmp_path, monkeypa
     assert len(logged_calls) == 1
     assert logged_calls[0]["purpose"] == "rerank_cohere"
     assert "secret-sweden-key" not in json.dumps(logged_calls[0])
+
+
+def test_parse_json_reply_declines_absent_clause_answers():
+    absent = _parse_json_reply(
+        '{"route":"answer","answer":"The agreement does not contain any non-solicitation clause.",'
+        '"citations":[{"file":"doc_1001.txt","quote":"Independent contractor relationship applies between both parties."}]}'
+    )
+    assert absent["route"] == "decline"
+    assert absent["citations"] == []
+
+    explicit_no = _parse_json_reply(
+        '{"route":"answer","answer":"No, Section 8 prohibits assignment without prior written consent.",'
+        '"citations":[{"file":"doc_1001.txt","quote":"This Agreement shall not be assigned without prior written consent."}]}'
+    )
+    assert explicit_no["route"] == "answer"
+    assert len(explicit_no["citations"]) == 1
+
 

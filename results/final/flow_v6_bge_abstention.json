@@ -1,0 +1,21 @@
+{
+  "name": "flow_v6_bge_abstention",
+  "commit": "4295e86",
+  "when": "2027-01-02 01:15 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 49,
+  "grounded": 49,
+  "right_clause": 39,
+  "wrong_clause": 1,
+  "wrongly_declined": 20,
+  "correct_decline": 31,
+  "false_clause": 9,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}

@@ -1,0 +1,21 @@
+{
+  "name": "thin",
+  "commit": "99735d2",
+  "when": "2027-01-01 23:59 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 66,
+  "grounded": 54,
+  "right_clause": 29,
+  "wrong_clause": 15,
+  "wrongly_declined": 16,
+  "correct_decline": 18,
+  "false_clause": 22,
+  "terms": {
+    "Answers whose every quote is in the cited file": false,
+    "Right clause, where the agreement has one": false,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}

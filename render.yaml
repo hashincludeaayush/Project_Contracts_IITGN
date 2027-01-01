@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cia-contract-intelligence
+    runtime: python
+    plan: starter
+    branch: web_app_demo
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: sh start.sh
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: AZURE_FOUNDRY_BASE_URL
+        sync: false
+      - key: AZURE_FOUNDRY_API_KEY
+        sync: false
+      - key: AZURE_FOUNDRY_SWEDEN_BASE_URL
+        sync: false
+      - key: AZURE_FOUNDRY_SWEDEN_API_KEY
+        sync: false

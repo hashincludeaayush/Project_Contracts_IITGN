@@ -1,0 +1,21 @@
+{
+  "name": "flow_v5_cohere_abstention",
+  "commit": "99735d2",
+  "when": "2027-01-02 00:27 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 59,
+  "grounded": 59,
+  "right_clause": 45,
+  "wrong_clause": 4,
+  "wrongly_declined": 11,
+  "correct_decline": 30,
+  "false_clause": 10,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}
