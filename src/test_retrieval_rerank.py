@@ -83,6 +83,41 @@ def test_reranker_promotes_lower_bm25_candidate_above_boilerplate(tmp_path):
     assert audit["config"]["selected_k"] == 3
 
 
+def test_personal_query_data_is_masked_before_reranker(tmp_path, monkeypatch):
+    monkeypatch.setenv("CONTRACTS_PERSON_NAMES", "Ada Example")
+    chunks = [_chunk(0, "Assignment notice provision and agreement terms")]
+    fake = _FakeReranker({"Assignment": 0.9})
+    retriever = _make_retriever(tmp_path, chunks, reranker=fake, rerank=True)
+
+    audit = retriever.retrieve_with_audit(
+        "Ada Example called 9876543210 about assignment", mode="bm25", k=1
+    )
+
+    assert audit["query_masked"] == "[PERSON] called [PHONE] about assignment"
+    assert fake.calls[0][0][0] == "[PERSON] called [PHONE] about assignment"
+    # Retrieved public contract text is intentionally left unchanged.
+    assert fake.calls[0][0][1] == chunks[0].page_content
+
+
+def test_personal_query_data_is_masked_before_embedding_search(tmp_path, monkeypatch):
+    monkeypatch.setenv("CONTRACTS_PERSON_NAMES", "Ada Example")
+    chunks = [_chunk(0, "Assignment notice provision and agreement terms")]
+    retriever = _make_retriever(tmp_path, chunks, rerank=False)
+    received_queries = []
+
+    def capture_search(safe_query, **kwargs):
+        received_queries.append(safe_query)
+        return [(chunks[0], 0.1)]
+
+    retriever._search_chroma = capture_search
+    audit = retriever.retrieve_with_audit(
+        "Ada Example called 9876543210 about assignment", mode="chroma", k=1
+    )
+
+    assert received_queries == ["[PERSON] called [PHONE] about assignment"]
+    assert audit["query_masked"] == received_queries[0]
+
+
 def test_adaptive_k_stops_when_tail_falls_below_floor(tmp_path):
     chunks = [_chunk(i, f"Assignment clause item [marker_{i:02d}]") for i in range(12)]
     scores = {

@@ -56,6 +56,28 @@ def test_flow_releases_verified_answer(monkeypatch):
     assert result["verification_passed"] is True
     assert len(model_calls) == 1
 
+
+def test_flow_masks_personal_question_before_retrieval_and_chat(monkeypatch):
+    import src.flow as flow
+
+    monkeypatch.setenv("CONTRACTS_PERSON_NAMES", "Ada Example")
+    retriever = FakeRetriever(passages=[PASSAGE])
+    prompts = []
+
+    def fake_logged_chat(purpose, chat_llm, messages):
+        prompts.extend(messages)
+        return '{"route":"decline","answer":"Insufficient evidence.","citations":[]}'
+
+    monkeypatch.setattr(flow, "logged_chat", fake_logged_chat)
+    result = run_flow(
+        "Q6", "Ada Example called 9876543210. What is required?", retriever, object()
+    )
+
+    assert retriever.calls == ["[PERSON] called [PHONE]. What is required?"]
+    assert "Ada Example" not in str(prompts)
+    assert "9876543210" not in str(prompts)
+    assert result["route"] == "decline"
+
 def test_flow_declines_when_quote_cannot_be_verified(monkeypatch):
     import src.flow as flow
 
