@@ -4,6 +4,8 @@ langgraph
 langchain
 langchain-openai
 langchain-chroma
+langchain-experimental
+langchain-text-splitters
 chromadb
 rank-bm25
 spacy

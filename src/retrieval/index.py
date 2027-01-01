@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import time
 from pathlib import Path
 
 from langchain_chroma import Chroma
@@ -134,17 +135,43 @@ def load_manifest_documents(
 
 def chunk_documents(
     docs: list[Document],
+    chunker: str = "recursive",
     chunk_size: int = 1500,
     chunk_overlap: int = 150,
+    min_chunk_size: int = 500,
+    percentile_threshold: float = 95.0,
+    embeddings: LoggedEmbeddings | None = None,
 ) -> list[Document]:
-    """Split agreements into chunks while preserving exact decoded offsets and provenance."""
-    splitter = RecursiveCharacterTextSplitter(
+    """Split agreements into chunks while preserving provenance and decoded offsets."""
+    cap_splitter = RecursiveCharacterTextSplitter(
         separators=["\n\n", "\n", ". ", " ", ""],
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
         add_start_index=True,
     )
-    raw_chunks = splitter.split_documents(docs)
+
+    if chunker == "semantic":
+        if embeddings is None:
+            raise ValueError("embeddings must be provided when chunker='semantic'.")
+        from langchain_experimental.text_splitter import SemanticChunker
+
+        semantic_splitter = SemanticChunker(
+            embeddings=embeddings,
+            breakpoint_threshold_type="percentile",
+            breakpoint_threshold_amount=percentile_threshold,
+            min_chunk_size=min_chunk_size,
+        )
+        semantic_docs: list[Document] = []
+        for idx, doc in enumerate(docs, 1):
+            semantic_docs.extend(semantic_splitter.split_documents([doc]))
+            print(f"Semantic split {idx}/{len(docs)}: {doc.metadata['file']}")
+            if idx < len(docs):
+                time.sleep(0.2)
+        raw_chunks = cap_splitter.split_documents(semantic_docs)
+    elif chunker == "recursive":
+        raw_chunks = cap_splitter.split_documents(docs)
+    else:
+        raise ValueError(f"Unknown chunker: {chunker}. Use 'recursive' or 'semantic'.")
 
     chunks: list[Document] = []
     per_doc_idx: dict[str, int] = {}
@@ -178,7 +205,7 @@ def chunk_documents(
                 },
             )
         )
-    print(f"Total chunks created: {len(chunks)}")
+    print(f"Total chunks created ({chunker}): {len(chunks)}")
     return chunks
 
 
@@ -223,19 +250,24 @@ def save_chunks_jsonl(chunks: list[Document], path: Path) -> None:
 def save_index_meta(
     path: Path,
     records: list[dict],
+    chunker: str,
     chunk_size: int,
     chunk_overlap: int,
+    min_chunk_size: int,
+    percentile_threshold: float,
     embed_model: str,
     dimensions: int,
     include_partial: bool,
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     meta = {
-        "version": "thin_v1",
+        "version": "semantic_v1" if chunker == "semantic" else "thin_v1",
         "include_partial_indexed": include_partial,
-        "chunker": "recursive",
+        "chunker": chunker,
         "chunk_size": chunk_size,
         "chunk_overlap": chunk_overlap,
+        "min_chunk_size": min_chunk_size if chunker == "semantic" else None,
+        "percentile_threshold": percentile_threshold if chunker == "semantic" else None,
         "embed_model": embed_model,
         "dimensions": dimensions,
         "document_count": len(records),
@@ -251,8 +283,11 @@ def main() -> None:
     parser.add_argument("--partial-manifest", type=Path, default=PARTIAL_MANIFEST)
     parser.add_argument("--include-partial", action="store_true", help="Also index partial contracts (excluded in thin baseline).")
     parser.add_argument("--index-dir", type=Path, default=INDEX_DIR)
+    parser.add_argument("--chunker", choices=["recursive", "semantic"], default="recursive")
     parser.add_argument("--chunk-size", type=int, default=1500)
     parser.add_argument("--chunk-overlap", type=int, default=150)
+    parser.add_argument("--min-chunk-size", type=int, default=500)
+    parser.add_argument("--percentile-threshold", type=float, default=95.0)
     parser.add_argument("--dimensions", type=int, default=768)
     parser.add_argument("--embed-model", default=None)
     parser.add_argument("--rebuild", action="store_true", help="Delete and rebuild existing Chroma index.")
@@ -265,14 +300,25 @@ def main() -> None:
         docs.extend(p_docs)
         records.extend(p_records)
 
-    chunks = chunk_documents(docs, chunk_size=args.chunk_size, chunk_overlap=args.chunk_overlap)
+    chunks = chunk_documents(
+        docs,
+        chunker=args.chunker,
+        chunk_size=args.chunk_size,
+        chunk_overlap=args.chunk_overlap,
+        min_chunk_size=args.min_chunk_size,
+        percentile_threshold=args.percentile_threshold,
+        embeddings=embeddings if args.chunker == "semantic" else None,
+    )
     save_chunks_jsonl(chunks, args.index_dir / "chunks.jsonl")
     build_chroma_index(chunks, embeddings, args.index_dir / "chroma", rebuild=args.rebuild)
     save_index_meta(
         args.index_dir / "index_meta.json",
         records=records,
+        chunker=args.chunker,
         chunk_size=args.chunk_size,
         chunk_overlap=args.chunk_overlap,
+        min_chunk_size=args.min_chunk_size,
+        percentile_threshold=args.percentile_threshold,
         embed_model=embeddings.model,
         dimensions=args.dimensions,
         include_partial=args.include_partial,

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from src.retrieval.llm_client import build_chat_llm, logged_chat
 from src.retrieval.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage, mask_query
+from src.retrieval.router import ContractRouter
 
 SYSTEM_PROMPT = """You are a contract review assistant for Amul's Partner Desk.
 Use ONLY the provided contract excerpts to answer the question.
@@ -83,17 +84,48 @@ def answer_question(
     k: int = 5,
     mode: str = "hybrid",
     k_bm25: int = 4,
+    router: ContractRouter | None = None,
+    agreement_id: str | None = None,
+    score_threshold: float | None = None,
 ) -> dict:
-    try:
-        safe_q = mask_query(question)
-    except ValueError:
+    file_filter: list[str] | None = None
+    if router is not None:
+        route_info = router.resolve(question, agreement_id=agreement_id)
+        file_filter = route_info["candidate_files"] or None
+
+    audit = retriever.retrieve_with_audit(
+        question,
+        k=k,
+        file_filter=file_filter,
+        score_threshold=score_threshold,
+        mode=mode,
+        k_bm25=k_bm25,
+    )
+    if audit["failure_reason"] in ("blocked_sensitive_data",) or (
+        audit["failure_reason"] is not None
+        and (
+            audit["failure_reason"].startswith("ineligible_or_missing_file")
+            or audit["failure_reason"].startswith("partial_corpus_excluded")
+            or audit["failure_reason"] == "below_score_threshold"
+        )
+    ):
         return {
             "qid": qid,
             "route": "decline",
-            "answer": "Blocked sensitive bank or credential data cannot be sent to external models.",
+            "answer": f"Cannot answer from eligible contracts ({audit['failure_reason']}).",
             "citations": [],
         }
-    docs = retriever.retrieve(safe_q, k=k, mode=mode, k_bm25=k_bm25)
+
+    safe_q = audit["query_masked"]
+    docs = audit["passages"]
+    if not docs:
+        return {
+            "qid": qid,
+            "route": "decline",
+            "answer": "No matching contract excerpts were found for this question.",
+            "citations": [],
+        }
+
     context = format_docs(docs)
 
     messages = [
@@ -115,6 +147,8 @@ def main() -> None:
     parser.add_argument("--mode", choices=["hybrid", "thin", "chroma", "bm25"], default="hybrid")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--k-bm25", type=int, default=4)
+    parser.add_argument("--route-files", action="store_true", help="Filter retrieval to candidate contract files using local reviewed metadata/register.")
+    parser.add_argument("--score-threshold", type=float, default=None)
     parser.add_argument("--chat-model", default=None)
     parser.add_argument("--embed-model", default=None)
     parser.add_argument("--dimensions", type=int, default=768)
@@ -130,10 +164,21 @@ def main() -> None:
         embed_model=args.embed_model,
         load_vectorstore=(args.mode != "bm25"),
     )
+    router = ContractRouter() if args.route_files else None
     chat_llm = build_chat_llm(model=args.chat_model)
 
     if args.question:
-        result = answer_question("Q01", args.question, retriever, chat_llm, k=args.k, mode=args.mode, k_bm25=args.k_bm25)
+        result = answer_question(
+            "Q01",
+            args.question,
+            retriever,
+            chat_llm,
+            k=args.k,
+            mode=args.mode,
+            k_bm25=args.k_bm25,
+            router=router,
+            score_threshold=args.score_threshold,
+        )
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
 
@@ -153,6 +198,9 @@ def main() -> None:
                 k=args.k,
                 mode=args.mode,
                 k_bm25=args.k_bm25,
+                router=router,
+                agreement_id=row.get("agreement_id"),
+                score_threshold=args.score_threshold,
             )
             f.write(json.dumps(res, ensure_ascii=False) + "\n")
             print(f"[{i}/{len(rows)}] {row['qid']} -> {res['route']} ({len(res['citations'])} quotes)")
