@@ -3,6 +3,7 @@
 
 # Rebuilt by your ingest script and your index script
 data/index/
+data/index*/
 chroma/
 
 # Python and notebook leftovers
