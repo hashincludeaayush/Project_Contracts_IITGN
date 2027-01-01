@@ -38,6 +38,16 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 | 10 | Argue | How many passages reach the model, in what order, and what score is too weak to send? | Retrieval Owner | Aayush Singh | decided | [Retrieval Top-k and Cutoff](decisions/10_cutoff_and_k.md) |
 | 11 | Argue | Which questions make a golden set that predicts the desk's test without copying it? | Evaluation Owner | | open | |
 | 12 | Argue | When does the assistant decline? A wrong decline costs time, a false clause costs trust. | Flow and Safety Owner | Harshvardhan raj| decided | Decline Policy|
+| 3 | Settle | What happens to a question on which your two labellers disagree? | Evaluation Owner | Akhil Maliwal | decided | [Disagreement Resolution](decisions/03_disagreements.md) |
+| 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | | open | |
+| 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Malav Modi | decided | [Register Reconciliation](decisions/05_register_reconciliation.md) |
+| 6 | Measure | Keyword search, dense search or both, for agreement numbers and party names? | Retrieval Owner | Aayush Singh | decided | [Hybrid Search Method](decisions/06_search_method.md) |
+| 7 | Measure | How large must a change be before you keep it? | Evaluation Owner | Akhil Maliwal | decided | [Significance Threshold and Keep/Revert Rule](decisions/07_significance_threshold.md) |
+| 8 | Measure | What checks a draft before it leaves, and how many tries does the flow get? | Flow and Safety Owner | | open | |
+| 9 | Argue | Some register rows are wrong. How far do you trust the register to pick the file for a question? | Data Owner | Malav Modi | decided | [Register Trust and Document Routing](decisions/09_register_trust.md) |
+| 10 | Argue | How many passages reach the model, in what order, and what score is too weak to send? | Retrieval Owner | Aayush Singh | changed | [Retrieval Top-k and Cutoff](decisions/10_cutoff_and_k.md) |
+| 11 | Argue | Which questions make a golden set that predicts the desk's test without copying it? | Evaluation Owner | Akhil Maliwal | decided | [Golden Set Design](decisions/11_golden_set_design.md) |
+| 12 | Argue | When does the assistant decline? A wrong decline costs time, a false clause costs trust. | Flow and Safety Owner | | open | |
 | 13 | Measure | Should the two partial contracts (`doc_4857.txt`, `doc_5288.txt`) be included when guarded by `R6`/`R7` verification? | Retrieval Owner | Aayush Singh | decided | [Partial Corpus Inclusion Policy](decisions/13_partial_corpus_policy.md) |
 
 
