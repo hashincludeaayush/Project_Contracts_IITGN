@@ -9,6 +9,33 @@ def test_masks_email_and_phone():
     )
 
 
+@pytest.mark.parametrize("digits", [10, 15, 16, 18])
+def test_masks_acceptance_length_phone_like_runs(digits):
+    number = "7" * digits
+    assert mask_text(f"Call {number} now") == "Call [PHONE] now"
+
+
+def test_masks_supported_compact_separated_indian_and_country_code_formats():
+    text = (
+        "9876543210; +91 98765 43210; 91-98765-43210; "
+        "98-76543-21098; +1 (202) 555-0147"
+    )
+    assert mask_text(text) == "[PHONE]; [PHONE]; [PHONE]; [PHONE]; [PHONE]"
+
+
+def test_phone_masking_preserves_identifiers_dates_and_labeled_references():
+    text = (
+        "AGR-12345; AGR-123456789012; REF-12345; 2025-01-02; "
+        "12345; reference 9876543210; case number 9876543210; "
+        "invoice 9876543210; ID: 9876543210"
+    )
+    assert mask_text(text) == (
+        "AGR-12345; AGR-123456789012; REF-12345; 2025-01-02; "
+        "12345; reference [PHONE]; case number [PHONE]; "
+        "invoice [PHONE]; ID: [PHONE]"
+    )
+
+
 def test_masks_approved_person_names_case_insensitively():
     assert mask_text("Contact Ada Example about the file.", ["Ada Example"]) == (
         "Contact [PERSON] about the file."
@@ -21,9 +48,12 @@ def test_preserves_organisation_and_agreement_id():
     assert mask_text(text, ["Ada Example"]) == text
 
 
-def test_phone_detection_leaves_agreement_ids_and_bare_numeric_references():
-    text = "AGR-4169; reference 1234567890; ref 202-555-01."
-    assert mask_text(text) == text
+def test_acceptance_checker_equivalent_finds_no_synthetic_phone_after_masking():
+    import re
+
+    text = mask_text("reference 9876543210 and call 123456789012345678")
+    found = re.findall(r"\d(?:[ \-]?\d){9,17}", text)
+    assert found == []
 
 
 def test_preserves_placeholders_and_is_idempotent():
@@ -46,6 +76,25 @@ def test_avoids_partial_word_replacement_and_preserves_punctuation():
 def test_approved_names_can_be_configured_locally(monkeypatch):
     monkeypatch.setenv("CONTRACTS_PERSON_NAMES", "Ada Example|Rae Tester")
     assert mask_text("Ada Example and RAE TESTER") == "[PERSON] and [PERSON]"
+
+
+def test_masks_initials_headers_and_signature_blocks(monkeypatch):
+    monkeypatch.setenv("CONTRACTS_PERSON_NAMES", "Ada Example|Rae Tester|D.T.|R.D.")
+    text = (
+        "From: A.E. <ada@example.test>\n"
+        "Regards,\nRae Tester\nD.T. / r d"
+    )
+    assert mask_text(text) == (
+        "From: [PERSON] <[EMAIL]>\n"
+        "Regards,\n[PERSON]\n[PERSON] / [PERSON]"
+    )
+
+
+def test_protected_legal_entities_are_preserved(monkeypatch):
+    monkeypatch.setenv("CONTRACTS_PERSON_NAMES", "Ada Example")
+    monkeypatch.setenv("CONTRACTS_PROTECTED_ENTITIES", "Ada Example Holdings Ltd")
+    text = "Ada Example Holdings Ltd signed; Ada Example called."
+    assert mask_text(text) == "Ada Example Holdings Ltd signed; [PERSON] called."
 
 
 def test_empty_and_invalid_inputs():

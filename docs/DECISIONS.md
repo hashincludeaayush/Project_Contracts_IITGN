@@ -29,7 +29,7 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 | 1 | Settle | Which files of the pack never reach the index, and by what rule? | Data Owner | Malav Modi | decided | [Document Selection and Filtering](decisions/01_document_selection.md) |
 | 2 | Settle | How is an agreement cut into passages: by its clauses, by length, or both? | Retrieval Owner | Aayush Singh | decided | [Chunking Strategy](decisions/02_chunking.md) |
 | 3 | Settle | What happens to a question on which your two labellers disagree? | Evaluation Owner | | open | |
-| 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | Harshvardhan raj| decided | Masking Policy|
+| 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | Harshvardhan Raj | open (team confirmation pending) | [Masking Policy](decisions/04_masking_policy.md) |
 | 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Malav Modi | decided | [Register Reconciliation](decisions/05_register_reconciliation.md) |
 | 6 | Measure | Keyword search, dense search or both, for agreement numbers and party names? | Retrieval Owner | Aayush Singh | decided | [Hybrid Search Method](decisions/06_search_method.md) |
 | 7 | Measure | How large must a change be before you keep it? | Evaluation Owner | | open | |
