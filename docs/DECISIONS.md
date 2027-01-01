@@ -38,7 +38,7 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 | 10 | Argue | How many passages reach the model, in what order, and what score is too weak to send? | Retrieval Owner | Aayush Singh | decided | [Retrieval Top-k and Cutoff](decisions/10_cutoff_and_k.md) |
 | 11 | Argue | Which questions make a golden set that predicts the desk's test without copying it? | Evaluation Owner | | open | |
 | 12 | Argue | When does the assistant decline? A wrong decline costs time, a false clause costs trust. | Flow and Safety Owner | | open | |
-| 13 | | | | | | |
+| 13 | Measure | Should the two partial contracts (`doc_4857.txt`, `doc_5288.txt`) be included when guarded by `R6`/`R7` verification? | Retrieval Owner | Aayush Singh | decided | [Partial Corpus Inclusion Policy](decisions/13_partial_corpus_policy.md) |
 
 
 Status is one of `open`, `decided` or `changed`. The record column holds the path of the record file.

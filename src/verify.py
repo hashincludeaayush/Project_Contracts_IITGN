@@ -187,6 +187,10 @@ def verify_citation(
 
     if effective_clean_dir is not None:
         clean_path = Path(effective_clean_dir) / filename
+        if not clean_path.is_file() and clean_contracts_dir is None:
+            partial_path = ROOT / "data" / "clean" / "partial_contracts" / filename
+            if partial_path.is_file():
+                clean_path = partial_path
         if clean_path.is_file():
             clean_tokens = _tokens(clean_path.read_text(encoding="utf-8", errors="replace"))
             if quote_seq in " ".join(clean_tokens) and _five_gram_overlap(quote_tokens, source_tokens) >= QUOTE_MATCH:

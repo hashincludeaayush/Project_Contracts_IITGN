@@ -87,6 +87,7 @@ def answer_question(
     router: ContractRouter | None = None,
     agreement_id: str | None = None,
     score_threshold: float | None = None,
+    include_partial: bool = False,
 ) -> dict:
     file_filter: list[str] | None = None
     if router is not None:
@@ -97,6 +98,7 @@ def answer_question(
         question,
         k=k,
         file_filter=file_filter,
+        include_partial=include_partial,
         score_threshold=score_threshold,
         mode=mode,
         k_bm25=k_bm25,
@@ -148,6 +150,7 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=None, help="Passages to retrieve (defaults to 4 for thin/chroma, 8 for hybrid).")
     parser.add_argument("--k-bm25", type=int, default=4)
     parser.add_argument("--route-files", action="store_true", help="Filter retrieval to candidate contract files using local reviewed metadata/register.")
+    parser.add_argument("--include-partial", action="store_true", help="Allow partial contracts (doc_4857.txt, doc_5288.txt) if indexed.")
     parser.add_argument("--use-flow", action="store_true", help="Run through the R6/R7 LangGraph verification flow (src/flow.py).")
     parser.add_argument("--max-retries", type=int, default=1)
     parser.add_argument("--score-threshold", type=float, default=None)
@@ -179,6 +182,7 @@ def main() -> None:
             retriever,
             chat_llm,
             k=k,
+            include_partial=args.include_partial,
             score_threshold=args.score_threshold,
             max_retries=args.max_retries,
             router=router,
@@ -211,6 +215,7 @@ def main() -> None:
             router=router,
             agreement_id=agreement_id,
             score_threshold=args.score_threshold,
+            include_partial=args.include_partial,
         )
 
     if args.question:

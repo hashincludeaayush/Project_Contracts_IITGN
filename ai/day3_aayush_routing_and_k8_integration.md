@@ -19,4 +19,5 @@
 5. **What we verified, and how:**
    - `thin_hybrid_routed` (`k=5`): `76/99` (`76.8%`), `4/62` false (`6.5%`), `80/84` grounded (`95.2%`); `accept.py pii`: `1,339` calls, `0` hits.
    - `thin_hybrid_routed_k8` (`k=8`): `83/99` (`83.8%`), `5/62` false (`8.1%`), `89/94` grounded (`94.7%`); `accept.py pii`: `1,645` calls, `0` hits. Recorded Decision 10 (`docs/decisions/10_cutoff_and_k.md`).
-   - `pytest src/test_verify.py src/test_flow.py` and final `flow_v1`: `82/82` grounded (`100.0%`, `PASS`), `78/99` right clause (`78.8%` ± `4.1`, `PASS`), `0/62` false clause (`0.0%`, `PASS`); `accept.py check`: `0` missing quotes; `accept.py pii`: `2,303` calls, `0` hits (`PASS`).
+   - `pytest src/test_verify.py src/test_flow.py` and `flow_v1`: `82/82` grounded (`100.0%`, `PASS`), `78/99` right clause (`78.8%` ± `4.1`, `PASS`), `0/62` false clause (`0.0%`, `PASS`); `accept.py check`: `0` missing quotes; `accept.py pii`: `2,303` calls, `0` hits (`PASS`).
+   - `flow_v2_partial` (`--include-partial` on `data/index_partial`, Decision 13 `docs/decisions/13_partial_corpus_policy.md`): `88/88` grounded (`100.0%`, `PASS`), `83/99` right clause (`83.8%`, `PASS`), `2/62` false clause (`3.2%`, `PASS`), `all_terms_pass: true`.
