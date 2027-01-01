@@ -26,7 +26,7 @@ python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank 
 python client/accept.py score --key golden/golden_set.jsonl --pred results/golden/flow_v4_cohere_rerank_adaptive.jsonl --out results/golden/flow_v4_cohere_rerank_adaptive.json
 ```
 
-<State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>
+Observed runtime: `index --rebuild` takes ~15s (40 contracts), one live `flow_v4_cohere_rerank_adaptive` query takes ~19s, and the full 161-question golden run completes in ~7m 26s under Azure AI Foundry Sweden's `20,000 TPM / 20 RPM` limit (local `BAAI/bge-reranker-base` fallback is available by omitting `--reranker-model` / `--adaptive-*` overrides).
 
 ## Context
 

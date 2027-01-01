@@ -1,0 +1,1392 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R ] /Count 15 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5076 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F2 10 Tf 0.059 0.420 0.361 rg 42 752 Td (PROJECT_CONTRACTS_IITGN  |  BUILD 4 \(WEEK 13\)  |  TECHNICAL MASTER HANDOVER) Tj ET
+BT /F2 18 Tf 0.05 0.11 0.16 rg 42 736 Td (Retrieval Owner Technical Implementation and Master) Tj ET
+BT /F2 18 Tf 0.05 0.11 0.16 rg 42 714 Td (Handover) Tj ET
+BT /F1 10.5 Tf 0.25 0.35 0.47 rg 42 692 Td (Assigned Role: Retrieval Owner - Aayush Singh \(hashincludeaayush\) | Prepared For:) Tj ET
+BT /F1 10.5 Tf 0.25 0.35 0.47 rg 42 677.5 Td (Harshvardhan Raj \(Flow & Safety Owner\) & Team Presentation / Viva Audit | Minimum) Tj ET
+BT /F1 10.5 Tf 0.25 0.35 0.47 rg 42 663 Td (Typography Standard: >= 10 pt Across All Body, Tables, Code, & Footers) Tj ET
+0.059 0.420 0.361 RG 1.5 w 42 651.5 m 570 651.5 l S
+0.94 0.96 0.99 rg 42 553.3 528 85.2 re f
+0.18 0.36 0.56 rg 42 553.3 4 85.2 re f
+BT /F2 10.5 Tf 0.05 0.11 0.16 rg 54 623.5 Td (Scope & Project Alignment Note) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 607.5 Td (Prompt template refers to Build Week 3 and .docx; per your explicit request, this) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 593.7 Td (deliverable is generated as a 10pt+ Technical Master Handover PDF reflecting the) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 579.9 Td (actual Build 4 \(Cohort 2, Week 13\) repository state on branch retrieval_owner_aayush) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 566.1 Td (\(commit 454022b\).) Tj ET
+0.93 0.97 0.96 rg 42 393.1 528 154.2 re f
+0.059 0.420 0.361 rg 42 393.1 4 154.2 re f
+BT /F2 10.5 Tf 0.05 0.11 0.16 rg 54 532.3 Td (Executive Verdict \(Verified Repository State at Commit 454022b\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 516.3 Td (Starting from the thin baseline \(61/99 = 61.6% right clause, 14/62 = 22.6% false) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 502.5 Td (clause, 81/89 = 91.0% grounded\), Retrieval Owner implemented manifest SHA-256) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 488.7 Td (verification \(38 primary + 2 partial\), 1500/150 recursive chunking, BM25 + Chroma) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 474.9 Td (Hybrid RRF, local zero-PII ContractRouter, k=8 expansion, src/verify.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 461.1 Td (nested-ZIP/5-gram fixes, local BAAI/bge-reranker-base \(flow_v3: 88/99 = 88.9% right,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 447.3 Td (1/62 = 1.6% false, 91/91 = 100% grounded\), and Azure Sweden Cohere-rerank-v4.0-pro) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 433.5 Td (with R8 logging and tuned Adaptive k \(flow_v4: 91/99 = 91.9% right, 4/62 = 6.5% false,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 419.7 Td (96/96 = 100% grounded, 0 PII across 3,886 calls, 31/31 pytest pass\). Official) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 54 405.9 Td (v1-freeze frozen_test.jsonl run remains pending.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 378.1 Td (Table of Contents) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 363.1 Td (1. Project Evidence Audit & Verification Taxonomy) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 363.1 Td (Page 2) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 348.1 Td (2. Executive Overview of the Retrieval Owner Role) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 348.1 Td (Page 2) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 333.1 Td (3. Detailed Implementation Walkthrough \(Chronological Order\)) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 333.1 Td (Page 3) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 318.1 Td (4. Architecture & End-to-End Data Flow) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 318.1 Td (Page 6) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 303.1 Td (5. Decisions, Design Rationale & Ownership Register) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 303.1 Td (Page 7) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 288.1 Td (6. Handover Matrix Across All Four Project Roles) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 288.1 Td (Page 8) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 273.1 Td (7. Testing, Debugging & Verification Log) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 273.1 Td (Page 9) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 258.1 Td (8. Git, Commits & Pull Request Evidence) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 258.1 Td (Page 10) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 243.1 Td (9. Current Status & Prioritized Takeover Plan) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 243.1 Td (Page 11) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 228.1 Td (10. Teammate Takeover & Debugging Guide \('Start Here'\)) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 228.1 Td (Page 12) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 213.1 Td (11. Final Presentation & Viva Preparation Kit) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 213.1 Td (Page 13) Tj ET
+BT /F2 10 Tf 0.05 0.11 0.16 rg 42 198.1 Td (12. Final Quality-Control Audit & Checklist) Tj ET
+BT /F2 10 Tf 0.059 0.420 0.361 rg 525 198.1 Td (Page 15) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 1 of 15) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 7821 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 742 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 744 Td (1. Project Evidence Audit & Verification Taxonomy) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 724 Td (Before authoring this handover, the repository on branch retrieval_owner_aayush \(up to commit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 710 Td (454022b\) was audited directly across src/, docs/, data/, results/golden/, logs/llm_calls.jsonl, and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 696 Td (git history. All claims below distinguish verified current state from historical runs and pending) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 682 Td (work.) Tj ET
+0.059 0.420 0.361 rg 42 646 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 653 Td (Verification Status) Tj ET
+BT /F2 10 Tf 1 1 1 rg 162 653 Td (Components, Runs & Artifacts) Tj ET
+BT /F2 10 Tf 1 1 1 rg 390 653 Td (Direct Evidence Basis) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 572 m 570 572 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 633 Td (Implemented &) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 619.8 Td (Verified \(Tests +) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 606.6 Td (PII\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 633 Td (src/retrieval/index.py, retrieve.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 619.8 Td (router.py, llm_client.py, run.py; Flow &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 606.6 Td (Verify fixes in src/flow.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 593.4 Td (src/verify.py; Cohere v4 Pro Azure) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 580.2 Td (integration) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 633 Td (31/31 pytest pass) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 619.8 Td (\(test_verify.py 22, test_flow.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 606.6 Td (5, test_retrieval_rerank.py 4\);) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 593.4 Td (accept.py pii PASS on 3,886) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 580.2 Td (calls) Tj ET
+0.96 0.98 0.99 rg 42 498 528 74 re f
+0.83 0.87 0.91 RG 0.5 w 42 498 m 570 498 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 559 Td (Evaluated & Passed) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 545.8 Td (\(All Client Terms\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 559 Td (flow_v1 \(78.8% / 0% false\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 545.8 Td (flow_v2_partial \(83.8% / 3.2% false\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 532.6 Td (flow_v3_rerank_adaptive \(88.9% / 1.6%) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 519.4 Td (false\), flow_v4_cohere_rerank_adaptive) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 506.2 Td (\(91.9% / 6.5% false\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 559 Td (results/golden/flow_v1..v4) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 545.8 Td (.json/.jsonl + accept.py score &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 532.6 Td (check \(0 unverified quotes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 519.4 Td (across all 4 flow runs\)) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 437.2 m 570 437.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 485 Td (Tested) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 471.8 Td (Unsuccessfully &) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 458.6 Td (Reverted) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 485 Td (SemanticChunker \(min_chunk_size=500,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 471.8 Td (percentile=95 + 1500/150 cap\);) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 458.6 Td (cross-encoder/ms-marco-MiniLM-L-6-v2) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 485 Td (thin_hybrid_sem dropped 68/99 ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 471.8 Td (66/99; ms-marco-MiniLM dropped) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 458.6 Td (top-8 pool25 recall 84/95 ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 445.4 Td (75/95) Tj ET
+0.96 0.98 0.99 rg 42 363.2 528 74 re f
+0.83 0.87 0.91 RG 0.5 w 42 363.2 m 570 363.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 424.2 Td (Open / Unfilled /) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 411 Td (Pending) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 424.2 Td (Official v1-freeze test) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 411 Td (\(client/frozen_test.jsonl\); Decisions 3,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 397.8 Td (4, 7, 8, 11, 12; docs/EVAL_LOG.md;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 384.6 Td (docs/FEEDBACK_LOG.md; PR review/merge) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 371.4 Td (for retrieval updates beyond #7) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 424.2 Td (results/final/ empty;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 411 Td (docs/DECISIONS.md shows open) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 397.8 Td (rows; EVAL_LOG.md &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 384.6 Td (FEEDBACK_LOG.md still contain) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 371.4 Td (TEMPLATE headers) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 302.4 m 570 302.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 350.2 Td (Not Verified /) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 337 Td (Unavailable) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 350.2 Td (Previous vendor report numeric) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 337 Td (comparison; unrecorded verbal team chats) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 323.8 Td (outside PRs/handovers; production) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 162 310.6 Td (latency under 50 concurrent users) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 350.2 Td (reports/pilot_summary_previous_-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 337 Td (vendor.md not audited in this) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 323.8 Td (session; no concurrency load) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 390 310.6 Td (test exists in repo) Tj ET
+0.059 0.420 0.361 rg 42 282.4 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 284.4 Td (2. Executive Overview of the Retrieval Owner Role) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 259.4 Td (2.1 Plain-Language Explanation \(For Non-Technical Stakeholders\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 244.4 Td (Think of the Contract Assistant like a paralegal working inside a locked reading room. Before an AI) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 230.4 Td (model can answer whether Amul can terminate an agreement without cause, someone must verify that) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 216.4 Td (the 40 legal contracts were not tampered with, slice those long documents into readable paragraphs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 202.4 Td (without chopping sentences in half, file them in a fast index, and pick out the exact 8 to 12 most) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 188.4 Td (relevant paragraphs for each question without leaking staff emails or banking details. That) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 174.4 Td (librarian and search specialist is the Retrieval Owner.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 156.4 Td (If this role were missing, the assistant would either feed entire 50-page contracts into the AI) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 142.4 Td (\(exceeding limits and costing too much\), search the wrong company's contract, or miss key) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 128.4 Td (notice-period exceptions hidden halfway through an agreement.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 105.4 Td (2.2 Technical Engineering Explanation \(For Presentation & Viva\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 90.4 Td (The Retrieval Owner owns Requirement R3 \(reproducible indexing, baseline thin pipeline, retrieval) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 76.4 Td (interface\), empirical Retrieval progression under R5, Decisions 2, 6, 10 \(changed\), and 13, and) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 2 of 15) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 6788 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 752 Td (co-implemented R6/R7 wiring into src/flow.py and src/verify.py. The subsystem transforms verified) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 738 Td (clean contracts from corpus_manifest.json into dual representations: a persisted Chroma cosine) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 724 Td (vector index \(text-embedding-3-large, 768 dimensions\) and an exact-token BM25Okapi lexical corpus) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 710 Td (\(chunks.jsonl\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 692 Td (At runtime, ContractRouter maps queries locally \(zero LLM calls\) to candidate filenames,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 678 Td (ContractRetriever enforces corpus eligibility \(primary vs. partial\) and privacy screening) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 664 Td (\(mask_query\(\)\), retrieves a wider 25-chunk Hybrid Reciprocal Rank Fusion pool, optionally reranks) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 650 Td (via local BAAI/bge-reranker-base or Azure Sweden Cohere-rerank-v4.0-pro, selects between min_k=8) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 636 Td (and max_k=12 chunks using Adaptive k, and returns an audited RetrievalResult schema to LangGraph.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 613 Td (2.3 Inputs, Outputs & Ownership Boundaries) Tj ET
+0.059 0.420 0.361 rg 42 580 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 587 Td (Dimension) Tj ET
+BT /F2 10 Tf 1 1 1 rg 157 587 Td (Owned by Retrieval Owner) Tj ET
+BT /F2 10 Tf 1 1 1 rg 372 587 Td (Not Owned by Retrieval Owner) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 519.2 m 570 519.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 567 Td (Code Modules) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 567 Td (src/retrieval/__init__.py, index.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 553.8 Td (llm_client.py, retrieve.py, router.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 540.6 Td (run.py, src/test_retrieval_rerank.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 567 Td (Data cleaning \(src/build_corpus.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 553.8 Td (register_cleaner.py, etc.\), PII) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 540.6 Td (patterns \(src/mask.py\), golden) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 527.4 Td (dataset & accept.py) Tj ET
+0.96 0.98 0.99 rg 42 445.2 528 74 re f
+0.83 0.87 0.91 RG 0.5 w 42 445.2 m 570 445.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 506.2 Td (Inputs Received) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 506.2 Td (Data Owner clean contracts +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 493 Td (manifests, normalized_register.csv,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 479.8 Td (reconciliation_reviewed.csv,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 466.6 Td (reviewed_contract_metadata.json;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 453.4 Td (masked_question from privacy_gate) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 506.2 Td (Raw partner_desk_handover.zip) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 493 Td (extraction rules;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 479.8 Td (CONTRACTS_PERSON_NAMES policy;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 466.6 Td (golden set labeling decisions) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 371.2 m 570 371.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 432.2 Td (Outputs Provided) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 432.2 Td (Chroma + chunks.jsonl +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 419 Td (index_meta.json; RetrievalResult) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 405.8 Td ({query_masked, candidate_files,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 392.6 Td (passages, eligible_corpus, config,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 379.4 Td (failure_reason}; run.py predictions) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 432.2 Td (Official v1-freeze scoring) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 419 Td (decisions \(Evaluation Owner\) and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 405.8 Td (final UI/deployment hosting) Tj ET
+0.96 0.98 0.99 rg 42 310.4 528 60.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 310.4 m 570 310.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 358.2 Td (Shared Files) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 345 Td (\(Coordinated\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 358.2 Td (src/flow.py & src/verify.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 345 Td (\(integration fixes coordinated on PRs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 331.8 Td (#5/#8 + retrieval branch\);) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 157 318.6 Td (docs/CONTRIBUTIONS.md; README.md) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 358.2 Td (docs/DATA_RULES.md \(Flow & Safety\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 345 Td (docs/DATA_AUDIT.md \(Data Owner\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 372 331.8 Td (docs/EVAL_LOG.md \(Evaluation Owner\)) Tj ET
+0.059 0.420 0.361 rg 42 290.4 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 292.4 Td (3. Detailed Implementation Walkthrough \(Chronological Order\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 272.4 Td (Work was executed chronologically in six controlled engineering phases following git commit history) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 258.4 Td (\(32e42e8 through 454022b\): \(1\) Verified Index & Chunking, \(2\) Privacy-Logged Client & Azure Cohere) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 244.4 Td (Reranker, \(3\) Hybrid RRF, Reranking & Adaptive k Retriever, \(4\) Deterministic Local Candidate-File) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 230.4 Td (Router, \(5\) CLI Runner & Structured Drafting, and \(6\) R6/R7 LangGraph Integration & Citation) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 216.4 Td (Verification Fixes.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 193.4 Td (3.1 Component 1: Manifest-Verified Indexing & Chunking) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 178.4 Td (\(src/retrieval/index.py\)) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 160.4 Td (A. Objective & Requirement) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 145.9 Td (Build a reproducible vector + chunk store from Data Owner-approved agreements only, verifying) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 131.9 Td (SHA-256 file integrity and preserving provenance offsets needed for R3, Decision #2, and R7 quote) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 117.9 Td (verification.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 96.9 Td (B. Inputs & Validation) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 82.4 Td (Consumes PRIMARY_MANIFEST \(data/clean/contracts/corpus_manifest.json, 38 contracts\) and optionally) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 3 of 15) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 5989 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 752 Td (PARTIAL_MANIFEST \(data/clean/partial_contracts/corpus_manifest.json, 2 contracts when) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 738 Td (--include-partial is passed\). Fails fast on missing files, duplicate filename/source_path entries,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 724 Td (empty text, or SHA-256 hash mismatch.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 703 Td (C. Step-by-Step Implementation) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 688.5 Td (* load_manifest_documents\(\): Parses JSON manifest entries via _extract_entries\(\), resolves) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 674.7 Td (paths via _resolve_clean_path\(\), reads raw_bytes, decodes UTF-8 while normalizing CRLF) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 660.9 Td (\(\\r\\n -> \\n\), and checks expected clean_sha256 against BOTH raw_sha256 and lf_sha256.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 644.6 Td (* chunk_documents\(\): Supports chunker='recursive' \(default\) or 'semantic'. Default uses) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 630.8 Td (LangChain RecursiveCharacterTextSplitter\(separators=['\\n\\n', '\\n', '. ', ' ', ''],) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 617 Td (chunk_size=1500, chunk_overlap=150, add_start_index=True\). Strips whitespace cleanly,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 603.2 Td (adjusts start_offset = start_index + leading_ws and end_offset = start_offset +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 589.4 Td (len\(stripped\), assigning deterministic chunk_id = '<document_id>::<idx>'.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 573.1 Td (* build_chroma_index\(\) / save_*: Writes Chroma persistent DB \(collection='contracts',) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 559.3 Td (collection_metadata={'hnsw:space': 'cosine'}\) using LoggedEmbeddings\(dimensions=768\) in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 545.5 Td (batches of 100, alongside chunks.jsonl and index_meta.json.) Tj ET
+0.07 0.10 0.16 rg 42 439.200000000001 528 94 re f
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 518.200000000001 Td (text = raw_bytes.decode\('utf-8'\).replace\('\\r\\n', '\\n'\)) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 505.200000000001 Td (if expected_sha256 not in \(raw_sha256, lf_sha256\):) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 492.200000000001 Td (    raise ValueError\(f'SHA-256 mismatch for {filename}'\)) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 479.200000000001 Td (cap_splitter = RecursiveCharacterTextSplitter\() Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 466.200000000001 Td (    separators=['\\n\\n', '\\n', '. ', ' ', ''], chunk_size=1500, chunk_overlap=150, ) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 453.200000000001 Td (add_start_index=True\)) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 426.200000000001 Td (D. Reasoning, Alternatives & Trade-offs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 411.700000000001 Td (Recursive 1500/150 splitting preserves paragraph boundaries across heterogeneous law-firm) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 397.700000000001 Td (formatting. Tested SemanticChunker\(min_chunk_size=500, percentile=95\) + 1500/150 cap on) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 383.700000000001 Td (thin_hybrid_sem: right clause fell 68/99 -> 66/99 \(shrank avg chunks to 997 chars and detached) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 369.700000000001 Td (headings due to zero overlap at semantic splits\), so semantic chunking was reverted. Trade-off:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 355.700000000001 Td (clauses >1500 chars still split across 2 chunks \(mitigated by 150-char overlap\), and section_title) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 341.700000000001 Td (remains ''.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 320.700000000001 Td (E. Outputs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 306.200000000001 Td (Writes data/index/ \(38 primary\) or data/index_partial/ \(40 total\) containing chroma/, chunks.jsonl,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 292.200000000001 Td (and index_meta.json.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 271.200000000001 Td (F. Validation & G. Limitations) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 256.700000000001 Td (Verified 38/38 primary manifests and 40/40 partial manifests rebuilt without SHA-256 errors after) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 242.700000000001 Td (CRLF normalization \(ce79802, 4a0c6ff\). Limitation: expects manifest paths under ROOT and assumes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 228.700000000001 Td (UTF-8 clean files.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 205.700000000001 Td (3.2 Component 2: Privacy-Logged Clients & Azure Cohere Reranker) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 190.700000000001 Td (\(src/retrieval/llm_client.py\)) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 172.700000000001 Td (A. Objective) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 158.200000000001 Td (Centralize Azure AI Foundry / OpenAI embedding, chat, and Cohere rerank HTTP calls so every) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 144.200000000001 Td (external payload is strictly logged to logs/llm_calls.jsonl \(R8\) with zero secret leakage.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 123.200000000001 Td (B. Inputs & Implementation) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 108.700000000001 Td (get_api_config\(\) resolves AZURE_FOUNDRY_API_KEY + AZURE_FOUNDRY_BASE_URL \(or OPENAI_API_KEY) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 94.7000000000005 Td (fallback\). LoggedEmbeddings wraps OpenAIEmbeddings\(text-embedding-3-large, dim=768, max_retries=10\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 80.7000000000005 Td (via logged_call\('embed_documents'|'embed_query'\). build_chat_llm\(\) creates deterministic) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 4 of 15) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 5877 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 752 Td (ChatOpenAI\(gpt-4.1-mini, temp=0, max_tokens=800\); logged_chat\(\) records calls via logged_call\(\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 734 Td (get_cohere_rerank_config\(\) reads AZURE_FOUNDRY_SWEDEN_API_KEY and AZURE_FOUNDRY_SWEDEN_BASE_URL) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 720 Td (\(appending /providers/cohere/v2/rerank if absent\). AzureCohereReranker exposes .predict\(pairs,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 706 Td (batch_size=25\) matching CrossEncoder, grouping pairs by query and wrapping _post_rerank\(model,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 692 Td (query, documents, top_n\) inside logged_call\('rerank_cohere', ...\). API headers \(Bearer + api-key\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 678 Td (stay inside _post_rerank closures and never enter logged_call kwargs.) Tj ET
+0.07 0.10 0.16 rg 42 596 528 68 re f
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 649 Td (data = logged_call\('rerank_cohere', self._post_rerank,) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 636 Td (    model=self.model, query=query, documents=docs, top_n=len\(docs\)\)) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 623 Td (if resp.status_code in \(429, 500, 502, 503, 504\) and attempt < self.max_retries:) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 610 Td (    # Honors retry-after-ms / retry-after headers or exponential backoff) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 583 Td (D. Reasoning, Validation & Limitations) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 568.5 Td (Used httpx directly instead of adding a new cohere SDK dependency because Azure AI Foundry exposes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 554.5 Td (a standard v2/rerank JSON endpoint and Azure's 20,000 TPM / 20 RPM limit required explicit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 540.5 Td (header-aware 429 retry logic. Validated via) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 526.5 Td (test_cohere_reranker_retries_429_and_logs_without_secrets \(429 retry + zero secret leakage\) and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 512.5 Td (accept.py pii PASS on 3,886 calls. Limitation: external API calls remain subject to Azure Sweden) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 498.5 Td (TPM quotas \(~7m 26s for 161 queries\).) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 475.5 Td (3.3 Component 3: Retrieval Engine, Reranking & Adaptive k) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 460.5 Td (\(src/retrieval/retrieve.py\)) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 442.5 Td (A. Objective) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 428 Td (Execute PII screening, strict primary/partial eligibility gating, dense/lexical/hybrid search,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 414 Td (cross-encoder reranking, Adaptive k truncation, and full audit reporting for LangGraph.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 393 Td (B. Implementation Step by Step) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 378.5 Td (* mask_query\(text\): Delegates to src.mask.contains_blocked_sensitive_data\(\) \(raises) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 364.7 Td (ValueError on bank/credential strings\) and src.mask.mask_text\(\); keeps regex fallback if) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 350.9 Td (src.mask unavailable.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 334.6 Td (* _check_eligibility\(\): Validates normalized candidate filenames against) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 320.8 Td (self.primary_files and \(if include_partial=True\) self.partial_files, returning) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 307 Td (deterministic failure strings \('partial_corpus_excluded:...',) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 293.2 Td ('ineligible_or_missing_file:...'\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 276.9 Td (* _search_chroma\(\) & _search_bm25\(\): Chroma converts cosine distance -> 1.0 - distance) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 263.1 Td (under _build_where\(\) filters. BM25Okapi scores alphanumeric lowercase _tokenize\(\) tokens) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 249.3 Td (strictly enforcing corpus_type and candidate_files.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 233 Td (* _search_hybrid_rrf\(\): Computes Reciprocal Rank Fusion weighted sum: sum\(weight / \(rank +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 219.2 Td (rrf_k\)\) normalized by sum\(weights\) / \(1 + rrf_k\) with weights=\(0.5, 0.5\), rrf_k=60. When) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 205.4 Td (rerank=True or adaptive_k=True, pool_k expands first-stage BM25 and Chroma fetches to) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 191.6 Td (max\(rerank_pool=25, max_k=12\) so buried ranks #5-#21 enter the reranker pool.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 175.3 Td (* _rerank_hits\(\) & _apply_adaptive_k\(\): _get_reranker\(\) selects AzureCohereReranker when) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 161.5 Td (reranker_provider='cohere' or 'cohere' in reranker_model, else local CrossEncoder) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 147.7 Td (\(BAAI/bge-reranker-base, FP32\). _apply_adaptive_k\(\) always retains min_k \(default 8\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 133.9 Td (chunks and continues up to max_k \(default 12\) while tail score >= max\(adaptive_min_score,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 120.1 Td (top_score * adaptive_rel_ratio\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 103.8 Td (* retrieve_with_audit\(\): Returns RetrievalResult {query_masked, candidate_files, passages,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 89.9999999999998 Td (eligible_corpus, config \(including selected_k\), failure_reason}.) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 5 of 15) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 5951 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 749 Td (D. Reasoning, Validation & Limitations) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 734.5 Td (Pure RRF scores are rank-only \(not calibrated probabilities\), preventing reliable score thresholds) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 720.5 Td (\(Decision 10\); testing mini cross-encoder ms-marco-MiniLM-L-6-v2 dropped pool-25 top-8 recall from) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 706.5 Td (84/95 -> 75/95, whereas BAAI/bge-reranker-base reached 92/95 by k=12 and Cohere-rerank-v4.0-pro hit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 692.5 Td (91/99 end-to-end. FP32 was kept for local BGE after FP16 tested ~2.5x slower on GTX 1650 \(467.96s) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 678.5 Td (vs ~3m\). Limitations: cross-encoder score scales differ \(BGE near 0.01 tail vs Cohere 0.37-0.77\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 664.5 Td (requiring --adaptive-min-score 0.50 --adaptive-rel-ratio 0.65 for Cohere.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 641.5 Td (3.4 Component 4: Deterministic Local Candidate-File Router) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 626.5 Td (\(src/retrieval/router.py\)) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 608.5 Td (A. Objective & Inputs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 594 Td (Prevent cross-contract false clauses without extra LLM calls or PII leakage. Reads ONLY) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 580 Td (reviewed_contract_metadata.json \(reviewed parties for all 40 files including unregistered) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 566 Td (doc_1697.txt\), normalized_register.csv \(AGR_ID -> file ref\), and reconciliation_reviewed.csv) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 552 Td (\(overriding swapped AGR-9075 / AGR-8142\). Explicitly skips OWNER, OWNER_EMAIL, OWNER_PHONE, and raw) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 538 Td (register party columns.) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 517 Td (C. Implementation) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 502.5 Td (ContractRouter.resolve\(question, agreement_id\) applies a deterministic 4-tier cascade: \(1\) explicit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 488.5 Td (doc_XXXX.txt regex -> \(2\) reconciled AGR-XXXX ID \(preserving missing doc_8983.txt and partial) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 474.5 Td (doc_4857.txt/doc_5288.txt so _check_eligibility declines instead of guessing\) -> \(3\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 460.5 Td (_match_parties\(\) weighting exact _core_party_phrase\(\) hits \(+4\) and _brand_tokens\(\) >=4 chars) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 446.5 Td (excluding _LEGAL_SUFFIXES/_GENERIC_BRAND_WORDS \(+1\), requiring score >= 2 and <= 3 tied files ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 432.5 Td (\(4\) global fallback \([]\).) Tj ET
+BT /F2 10.5 Tf 0.10 0.18 0.25 rg 42 411.5 Td (D. Reasoning, Validation & Limitations) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 397 Td (Zero external API cost and zero PII exposure. Lifted Right clause from 68/99 -> 76/99 and slashed) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 383 Td (False clause 15/62 \(24.2%\) -> 4/62 \(6.5%\). Limitation: heuristic entity/alias matching depends on) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 369 Td (curated metadata/reconciliation files and cannot automatically synthesize metadata schemas on 500+) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 355 Td (unseen contracts.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 332 Td (3.5 Components 5 & 6: CLI Runner, Flow Integration & Verification Fixes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 317 Td (src/retrieval/run.py implements format_docs\(\), _parse_json_reply\(\) \(strip code fences, enforce) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 303 Td (route='answer'|'decline', cap citations <= 3, force decline if citations empty\), answer_question\(\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 289 Td (and CLI main\(\) supporting thin/hybrid/bm25/chroma, --route-files, --include-partial, --rerank,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 275 Td (--adaptive-k, and --use-flow.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 257 Td (In src/flow.py, build_flow\(\) was updated to wire optional router=ContractRouter\(\) and default k=8) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 243 Td (\(forwarding rerank/adaptive-k kwargs only when explicitly non-None so FakeRetriever in test_flow.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 229 Td (stays unbroken\), plus retry_note in draft\(\) feeding verification errors back to the LLM on retry.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 215 Td (In src/verify.py, Retrieval Owner diagnosed and co-fixed two bugs losing 28 answers in flow_v1:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 201 Td (_read_member_from_zip\(\) recursively unpacks nested scan_batch_2019.zip \(recovering 5 contracts\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 187 Td (and verify_citation\(\) adds _five_gram_overlap\(\) >= 0.80 against raw handover bytes paired with) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 173 Td (contiguous clean_contracts match \(recovering 15 cleaned-text answers\).) Tj ET
+0.059 0.420 0.361 rg 42 145 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 147 Td (4. Architecture & End-to-End Data Flow) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 127 Td (The diagram below reflects the exact implemented flow in index.py, router.py, retrieve.py, flow.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 113 Td (and verify.py. Offline ingestion \(top track\) builds verified local indexes; online query handling) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 99 Td (\(bottom track\) enforces privacy masking before any external embedding, rerank, or chat API call.) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 6 of 15) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 8284 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.94 0.96 0.99 rg 42 696 148 56 re f
+0.25 0.40 0.55 RG 1.0 w 42 696 148 56 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 50 736 Td (Data Owner Clean Files) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 50 722 Td (38 primary + 2 partial +) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 50 709.5 Td (manifests & metadata) Tj ET
+0.059 0.420 0.361 RG 1.5 w 190 724 m 220 724 l S
+0.059 0.420 0.361 rg 220 724 m 214 727.5 l 214 720.5 l f
+0.93 0.97 0.96 rg 220 696 168 56 re f
+0.059 0.420 0.361 RG 1.0 w 220 696 168 56 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 228 736 Td (retrieval/index.py) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 228 722 Td (LF SHA-256 + 1500/150) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 228 709.5 Td (recursive split) Tj ET
+0.059 0.420 0.361 RG 1.5 w 388 724 m 418 724 l S
+0.059 0.420 0.361 rg 418 724 m 412 727.5 l 412 720.5 l f
+0.93 0.97 0.96 rg 418 696 152 56 re f
+0.059 0.420 0.361 RG 1.0 w 418 696 152 56 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 426 736 Td (Chroma + chunks.jsonl) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 426 722 Td (dim=768 + index_meta.json) Tj ET
+0.99 0.96 0.92 rg 42 606 148 64 re f
+0.75 0.45 0.05 RG 1.0 w 42 606 148 64 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 50 654 Td (1. privacy_gate) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 50 640 Td (src/mask.py mask_text +) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 50 627.5 Td (block credentials/bank) Tj ET
+0.059 0.420 0.361 RG 1.5 w 190 638 m 220 638 l S
+0.059 0.420 0.361 rg 220 638 m 214 641.5 l 214 634.5 l f
+0.93 0.97 0.96 rg 220 606 168 64 re f
+0.059 0.420 0.361 RG 1.0 w 220 606 168 64 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 228 654 Td (2. router.py + retrieve) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 228 640 Td (Local file_filter -> Hybrid) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 228 627.5 Td (Pool 25 -> Rerank -> Adapt k) Tj ET
+0.059 0.420 0.361 RG 1.5 w 494 696 m 494 660 l S
+0.059 0.420 0.361 rg 494 660 m 490.5 666 l 497.5 666 l f
+0.059 0.420 0.361 RG 1.2 w 388 660 m 494 660 l S
+0.059 0.420 0.361 RG 1.5 w 388 632 m 418 632 l S
+0.059 0.420 0.361 rg 418 632 m 412 635.5 l 412 628.5 l f
+0.94 0.96 0.99 rg 418 606 152 64 re f
+0.25 0.40 0.55 RG 1.0 w 418 606 152 64 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 426 654 Td (3. draft \(gpt-4.1-mini\)) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 426 640 Td (Logged JSON route, answer) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 426 627.5 Td (& 1-3 verbatim quotes) Tj ET
+0.059 0.420 0.361 RG 1.5 w 494 606 m 494 578 l S
+0.059 0.420 0.361 rg 494 578 m 490.5 584 l 497.5 584 l f
+0.99 0.96 0.92 rg 362 512 208 66 re f
+0.75 0.45 0.05 RG 1.0 w 362 512 208 66 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 370 562 Td (4. verify.py \(R7\)) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 370 548 Td (Nested ZIP + clean match + >=80%) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 370 535.5 Td (5-gram \(<=1 retry\)) Tj ET
+0.059 0.420 0.361 RG 1.5 w 362 545 m 317 545 l S
+0.059 0.420 0.361 rg 317 545 m 323 548.5 l 323 541.5 l f
+0.94 0.98 0.95 rg 42 512 275 66 re f
+0.059 0.420 0.361 RG 1.0 w 42 512 275 66 re S
+BT /F2 10 Tf 0.05 0.11 0.16 rg 50 562 Td (5. release\(\) / decline\(\) + R8 Audit) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 50 548 Td (Verified answer OR safe decline ->) Tj ET
+BT /F1 10 Tf 0.22 0.29 0.36 rg 50 535.5 Td (logs/llm_calls.jsonl) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 491 Td (4.1 Error, Empty-Evidence & Rejection Handling) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 476 Td (* Sensitive Credentials / Bank Data: mask_query\(\) raises ValueError -> privacy_gate) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 462.2 Td (short-circuits to route='decline', failure_reason='blocked_sensitive_data'; zero retrieval) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 448.4 Td (or chat calls occur.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 432.1 Td (* Missing or Excluded Partial Contract: ContractRouter returns ['doc_8983.txt'] or) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 418.3 Td (['doc_4857.txt']; _check_eligibility rejects ineligible files before search ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 404.5 Td (route='decline' \('ineligible_or_missing_file:...' or 'partial_corpus_excluded:...'\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 388.2 Td (* Quote Verification Failure: verify\(\) checks _quote_in_retrieved_passage\(\) and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 374.4 Td (verify_citation\(\). On failure, flow retries draft\(\) once \(max_retries=1\) with specific) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 360.6 Td (feedback; second failure transitions cleanly to decline\(citations=[],) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 346.8 Td (failure_reason='verification_failed'\).) Tj ET
+0.059 0.420 0.361 rg 42 320.5 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 322.5 Td (5. Decisions, Design Rationale & Ownership Register) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 302.5 Td (Formal decisions #2, #6, #10 \(changed\), and #13 are recorded in docs/decisions/ and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 288.5 Td (docs/DECISIONS.md. Implementation sub-decisions below are verified from code and git commits; team) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 274.5 Td (discussions not logged in PRs or handovers are marked without inventing participants.) Tj ET
+0.059 0.420 0.361 rg 42 238.5 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 245.5 Td (ID / Decision) Tj ET
+BT /F2 10 Tf 1 1 1 rg 155 245.5 Td (Options & Selected) Tj ET
+BT /F2 10 Tf 1 1 1 rg 285 245.5 Td (Rationale, Trade-offs & Evidence) Tj ET
+BT /F2 10 Tf 1 1 1 rg 485 245.5 Td (Owner / Status) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 151.3 m 570 151.3 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 225.5 Td (D2: Chunking) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 212.3 Td (Strategy) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 225.5 Td (Considered:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 212.3 Td (clause-only,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 199.1 Td (SemanticChunker.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 185.9 Td (Selected: Recursive) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 172.7 Td (1500/150 \(LF text\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 225.5 Td (Preserves paragraphs + exact) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 212.3 Td (offsets with zero split-time embed) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 199.1 Td (cost. SemanticChunker reverted) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 185.9 Td (\(68/99 -> 66/99\). Evidence:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 172.7 Td (docs/decisions/02_chunking.md,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 159.5 Td (index.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 225.5 Td (Aayush Singh |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 212.3 Td (Decided \(PR #7,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 199.1 Td (408b117\)) Tj ET
+0.96 0.98 0.99 rg 42 64.0999999999999 528 87.2 re f
+0.83 0.87 0.91 RG 0.5 w 42 64.0999999999999 m 570 64.0999999999999 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 138.3 Td (D6: Search Method) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 138.3 Td (Considered: Chroma) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 125.1 Td (only, BM25 only.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 111.9 Td (Selected: Hybrid RRF) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 98.6999999999999 Td ([0.5, 0.5] +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 85.4999999999999 Td (ContractRouter) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 138.3 Td (Combines exact names/AGR IDs +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 125.1 Td (semantics; lifted Right clause) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 111.9 Td (61/99 -> 68/99 \(+7.1 pts\) then ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 98.6999999999999 Td (76/99 routed. Trade-off: dual) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 85.4999999999999 Td (index. Evidence:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 72.2999999999999 Td (06_search_method.md) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 138.3 Td (Aayush Singh |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 125.1 Td (Decided) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 111.9 Td (\(d097655,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 98.6999999999999 Td (4f3bb3a\)) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 7 of 15) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 9287 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 734 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 741 Td (ID / Decision) Tj ET
+BT /F2 10 Tf 1 1 1 rg 155 741 Td (Options & Selected) Tj ET
+BT /F2 10 Tf 1 1 1 rg 285 741 Td (Rationale, Trade-offs & Evidence) Tj ET
+BT /F2 10 Tf 1 1 1 rg 485 741 Td (Owner / Status) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 620.4 m 570 620.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 721 Td (D10: Top-k, Cutoff) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 707.8 Td (& Reranker) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 721 Td (Orig: k=8,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 707.8 Td (threshold=None. Final) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 694.6 Td (Choice: Pool 25 +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 681.4 Td (Cohere v4 \(flow_v4\) +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 668.2 Td (Adaptive k \(8..12,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 655 Td (0.50/0.65\); BGE) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 641.8 Td (fallback \(flow_v3\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 721 Td (RRF lacked calibrated scores &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 707.8 Td (k_bm25=4/k=8 dropped ranks #9-#21.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 694.6 Td (Cohere v4 Pro chosen as final:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 681.4 Td (91/99 \(91.9% right, 6.5% false,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 668.2 Td (100% grounded\); local BGE) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 655 Td (88.9%/1.6% kept as offline) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 641.8 Td (fallback. Evidence:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 628.6 Td (10_cutoff_and_k.md) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 721 Td (Aayush Singh |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 707.8 Td (Changed & Final) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 694.6 Td (\(704c7dd,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 681.4 Td (454022b\)) Tj ET
+0.96 0.98 0.99 rg 42 546.4 528 74 re f
+0.83 0.87 0.91 RG 0.5 w 42 546.4 m 570 546.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 607.4 Td (D13: Partial) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 594.2 Td (Corpus Policy) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 607.4 Td (Considered: permanent) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 594.2 Td (exclude \(flow_v1\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 581 Td (Selected:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 567.8 Td (--include-partial) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 554.6 Td (under R6/R7) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 607.4 Td (Recovers G154, G155, G158, G159 \(+5) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 594.2 Td (right clauses: 78 -> 83\) while) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 581 Td (R6/R7 blocks guessing \(3.2% false\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 567.8 Td (Evidence:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 554.6 Td (13_partial_corpus_policy.md) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 607.4 Td (Aayush & Malav) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 594.2 Td (| Decided) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 581 Td (\(4a0c6ff\)) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 485.6 m 570 485.6 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 533.4 Td (Sub-Decision:) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 520.2 Td (Windows LF SHA-256) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 533.4 Td (Check clean_sha256 on) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 520.2 Td (both raw &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 507 Td (LF-normalized bytes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 533.4 Td (Git core.autocrlf=true broke byte) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 520.2 Td (hashes on doc_1035.txt. Keeps text) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 507 Td (clean without altering repo data.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 493.8 Td (Evidence: index.py:98-114) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 533.4 Td (Aayush Singh |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 520.2 Td (Verified) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 507 Td (\(ce79802\)) Tj ET
+0.96 0.98 0.99 rg 42 385.2 528 100.4 re f
+0.83 0.87 0.91 RG 0.5 w 42 385.2 m 570 385.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 472.6 Td (Sub-Decision:) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 459.4 Td (verify.py Archive) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 446.2 Td (& 5-gram) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 472.6 Td (Strict top-level raw) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 459.4 Td (match vs nested-ZIP +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 446.2 Td (clean/raw 80% 5-gram) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 472.6 Td (Fixed scan_batch_2019.zip blindspot) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 459.4 Td (+ cleaned-page-header false) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 446.2 Td (rejections, recovering 28 answers) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 433 Td (\(58 -> 83 -> 96\). Evidence:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 285 419.8 Td (verify.py:77-203) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 472.6 Td (Aayush &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 459.4 Td (Harshvardhan) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 446.2 Td (\(Inferred joint) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 433 Td (via PR) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 419.8 Td (#5/commit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 406.6 Td (5d9ea49\) |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 485 393.4 Td (Verified) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 375.2 Td (Boundary Rule: Decisions 2, 10, 13, src/retrieval/retrieve.py RetrievalResult schema, and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 361.2 Td (src/verify.py rules must NOT be altered without coordinating across Flow & Safety \(verify/flow) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 347.2 Td (assumptions\) and Evaluation \(frozen baseline vs final fairness\). Decisions 3, 4, 7, 8, 11, 12) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 333.2 Td (remain open in docs/DECISIONS.md under other roles.) Tj ET
+0.059 0.420 0.361 rg 42 305.2 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 307.2 Td (6. Handover Matrix Across All Four Project Roles) Tj ET
+0.059 0.420 0.361 rg 42 269.2 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 276.2 Td (Role & Teammate) Tj ET
+BT /F2 10 Tf 1 1 1 rg 155 276.2 Td (Exchanged Contracts & Responsibilities) Tj ET
+BT /F2 10 Tf 1 1 1 rg 370 276.2 Td (Assumptions, Risks & Handover Status) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 155.6 m 570 155.6 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 256.2 Td (A. Data Owner) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 243 Td (\(Malav Modi\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 256.2 Td (Retrieval consumes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 243 Td (data/clean/contracts/corpus_manifest.-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 229.8 Td (json \(38\), partial_contracts/ \(2\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 216.6 Td (normalized_register.csv,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 203.4 Td (reconciliation_reviewed.csv,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 190.2 Td (reviewed_contract_metadata.json.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 177 Td (Returns clean_sha256 & manifest) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 163.8 Td (mismatch errors.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 256.2 Td (Preserves clean filenames,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 243 Td (clean_sha256 LF hashes, and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 229.8 Td (reviewed_contract_metadata.json) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 216.6 Td (party schema. Risk: new unseen) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 203.4 Td (contracts require refreshing) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 190.2 Td (reviewed metadata. Status: Completed) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 177 Td (\(all 40 files indexed & verified\).) Tj ET
+0.96 0.98 0.99 rg 42 68.4 528 87.2 re f
+0.83 0.87 0.91 RG 0.5 w 42 68.4 m 570 68.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 142.6 Td (B. Retrieval) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 129.4 Td (Continuity \(Self /) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 116.2 Td (Next Dev\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 142.6 Td (ContractRetriever) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 129.4 Td (\(retrieve_with_audit, retrieve\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 116.2 Td (ContractRouter \(resolve\), index.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 103 Td (rebuild CLI. Must keep data/index/) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 89.8 Td (primary-only for thin and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 76.6 Td (data/index_partial/ for final flow.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 142.6 Td (Preserve Passage & RetrievalResult) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 129.4 Td (TypedDict keys, --mode thin) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 116.2 Td (defaults, and BGE/Cohere score-floor) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 103 Td (parameters. Verified by pytest) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 89.8 Td (src/test_retrieval_rerank.py \(4/4) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 76.6 Td (pass\). Status: Completed.) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 8 of 15) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 8526 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 734 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 741 Td (Role & Teammate) Tj ET
+BT /F2 10 Tf 1 1 1 rg 155 741 Td (Exchanged Contracts & Responsibilities) Tj ET
+BT /F2 10 Tf 1 1 1 rg 370 741 Td (Assumptions, Risks & Handover Status) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 607.2 m 570 607.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 721 Td (C. Flow & Safety) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 707.8 Td (Owner) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 694.6 Td (\(Harshvardhan Raj\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 721 Td (Flow consumes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 707.8 Td (retrieve_with_audit\(query, k,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 694.6 Td (file_filter, include_partial,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 681.4 Td (score_threshold\) and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 668.2 Td (ContractRouter.resolve\(\). Retrieval) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 655 Td (consumes src.mask.mask_text\(\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 641.8 Td (contains_blocked_sensitive_data\(\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 628.6 Td (src/llm_log.logged_call\(\), and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 615.4 Td (src/verify.verify_citation\(\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 721 Td (Do not rename RetrievalResult keys,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 707.8 Td (do not make retrieve_with_audit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 694.6 Td (require extra positional args) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 681.4 Td (\(breaks FakeRetriever\), and preserve) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 668.2 Td (CONTRACTS_PERSON_NAMES env privacy.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 655 Td (Needs coordination before changing) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 641.8 Td (verify MIN/MAX_WORDS. Status:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 628.6 Td (Completed & Integrated \(31/31 pytest) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 615.4 Td (pass, flow_v1..v4 verified\).) Tj ET
+0.96 0.98 0.99 rg 42 480.4 528 126.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 480.4 m 570 480.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 594.2 Td (D. Evaluation) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 581 Td (Owner \(Akhil) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 567.8 Td (Maliwal\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 594.2 Td (Provided thin.jsonl, thin_hybrid*,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 581 Td (flow_v1, flow_v2_partial,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 567.8 Td (flow_v3_rerank_adaptive,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 554.6 Td (flow_v4_cohere_rerank_adaptive) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 541.4 Td (predictions + scores; frozen_test) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 155 528.2 Td (commands in README.md.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 594.2 Td (Must freeze baseline commit & model) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 581 Td (versions before v1-freeze; Cohere v4) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 567.8 Td (requires active) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 554.6 Td (AZURE_FOUNDRY_SWEDEN_* credentials &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 541.4 Td (20k TPM patience \(~7m 26s\), or use) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 528.2 Td (local BAAI/bge-reranker-base.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 515 Td (Status: Partial \(golden runs done;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 501.8 Td (EVAL_LOG.md & v1-freeze test pending) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 370 488.6 Td (Evaluation Owner\).) Tj ET
+0.059 0.420 0.361 rg 42 460.4 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 462.4 Td (7. Testing, Debugging & Verification Log) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 437.4 Td (7.1 Executed Test & Verification Matrix) Tj ET
+0.059 0.420 0.361 rg 42 404.4 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 411.4 Td (Test / Benchmark Item) Tj ET
+BT /F2 10 Tf 1 1 1 rg 159 411.4 Td (Location & Command) Tj ET
+BT /F2 10 Tf 1 1 1 rg 321 411.4 Td (Actual Observed Result) Tj ET
+BT /F2 10 Tf 1 1 1 rg 451 411.4 Td (What It Proves & Limits) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 251.2 m 570 251.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 391.4 Td (Unit & Integration) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 378.2 Td (Suite \(31 tests\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 391.4 Td (src/test_verify.py \(22\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 378.2 Td (src/test_flow.py \(5\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 365 Td (src/test_retrieval_rerank.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 351.8 Td (\(4\) | python -m pytest) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 338.6 Td (src/test_verify.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 325.4 Td (src/test_flow.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 312.2 Td (src/test_retrieval_rerank.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 391.4 Td (PASS: 31 passed in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 378.2 Td (3.84s \(verified after) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 365 Td (final edits\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 391.4 Td (Proves cite) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 378.2 Td (verification,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 365 Td (LangGraph) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 351.8 Td (routing/retry/privacy) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 338.6 Td (block, BGE) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 325.4 Td (rerank/adaptive-k, &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 312.2 Td (Cohere 429) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 299 Td (retry/no-secret) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 285.8 Td (logging. Uses mocked) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 272.6 Td (HTTP/LLM for unit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 259.4 Td (isolation.) Tj ET
+0.96 0.98 0.99 rg 42 177.2 528 74 re f
+0.83 0.87 0.91 RG 0.5 w 42 177.2 m 570 177.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 238.2 Td (Baseline Thin Eval) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 225 Td (\(R3\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 238.2 Td (golden/golden_set.jsonl |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 225 Td (--mode thin --k 4 |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 211.8 Td (results/golden/thin.json) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 238.2 Td (61/99 right \(61.6%\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 225 Td (14/62 false \(22.6%\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 211.8 Td (81/89 grounded \(91.0%\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 238.2 Td (Baseline FAILs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 225 Td (Grounded & False) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 211.8 Td (terms; proves dense) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 198.6 Td (global k=4 alone is) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 185.4 Td (insufficient.) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 76.8000000000001 m 570 76.8000000000001 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 164.2 Td (Local BGE Rerank +) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 151 Td (Adaptive k) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 137.8 Td (\(flow_v3\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 164.2 Td (src/retrieval/run.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 151 Td (--use-flow --include-partial) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 137.8 Td (--rerank --adaptive-k |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 124.6 Td (results/golden/flow_v3_rera-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 111.4 Td (nk_adaptive.json) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 164.2 Td (PASS all: 88/99 right) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 151 Td (\(88.9%\), 1/62 false) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 137.8 Td (\(1.6%\), 91/91 grounded) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 124.6 Td (\(100%\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 164.2 Td (Best local) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 151 Td (false-clause safety &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 137.8 Td (zero cloud rerank) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 124.6 Td (quota dependency;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 111.4 Td (misses 9) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 98.2000000000001 Td (multi-section/verify) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 85.0000000000001 Td (clauses.) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 9 of 15) Tj ET
+
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 7363 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 734 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 741 Td (Test / Benchmark Item) Tj ET
+BT /F2 10 Tf 1 1 1 rg 159 741 Td (Location & Command) Tj ET
+BT /F2 10 Tf 1 1 1 rg 321 741 Td (Actual Observed Result) Tj ET
+BT /F2 10 Tf 1 1 1 rg 451 741 Td (What It Proves & Limits) Tj ET
+0.96 0.98 0.99 rg 42 646.8 528 87.2 re f
+0.83 0.87 0.91 RG 0.5 w 42 646.8 m 570 646.8 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 721 Td (Cohere v4 Pro Tuned) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 707.8 Td (\(flow_v4\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 721 Td (run.py --reranker-model) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 707.8 Td (Cohere-rerank-v4.0-pro) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 694.6 Td (--adaptive-min-score 0.50) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 681.4 Td (--adaptive-rel-ratio 0.65 |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 668.2 Td (results/golden/flow_v4_cohe-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 655 Td (re_rerank_adaptive.json) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 721 Td (PASS all: 91/99 right) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 707.8 Td (\(91.9%\), 4/62 false) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 694.6 Td (\(6.5%\), 96/96 grounded) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 681.4 Td (\(100%\), 1 wrong) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 668.2 Td (clause, 7 declined) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 721 Td (Highest recall across) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 707.8 Td (golden set; 0) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 694.6 Td (unverified quotes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 681.4 Td (\(accept.py check\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 668.2 Td (Runtime 7m 26s under) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 655 Td (Azure 20k TPM cap.) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 559.6 m 570 559.6 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 633.8 Td (PII Boundary Audit) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 620.6 Td (\(R8\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 633.8 Td (logs/llm_calls.jsonl |) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 620.6 Td (python client/accept.py pii) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 159 607.4 Td (--log logs/llm_calls.jsonl) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 633.8 Td (PASS: Scanned 3,886) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 620.6 Td (logged calls; 0) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 607.4 Td (emails, 0) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 594.2 Td (phones/accounts, 0) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 321 581 Td (staff names) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 633.8 Td (Proves no desk) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 620.6 Td (PII/secrets leaked in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 607.4 Td (logged runs; regex) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 594.2 Td (PII checks cannot) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 581 Td (guarantee 100% unseen) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 451 567.8 Td (name forms.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 544.6 Td (7.2 Real Debugging Challenges & Fixes \(Verified from Code & Runs\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 529.6 Td (* 1. Windows core.autocrlf SHA-256 Mismatch: Running index.py failed immediately with) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 515.8 Td (ValueError SHA-256 mismatch on doc_1035.txt \(96a6... vs expected 653a...\). Root cause:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 502 Td (Windows Git converted LF line endings to CRLF on checkout while manifest hashes recorded) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 488.2 Td (LF clean bytes. Fix: normalize \\r\\n -> \\n and accept matching lf_sha256 in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 474.4 Td (load_manifest_documents\(\) \(index.py:98-114\). Verified 40/40 files load cleanly.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 458.1 Td (* 2. SemanticChunker Recall Regression & Revert: Hypothesis that) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 444.3 Td (SemanticChunker\(min_chunk_size=500, percentile=95\) would outperform recursive splitting) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 430.5 Td (failed on golden_set.jsonl: Right clause dropped 68/99 -> 66/99 \(G018, G027, G035 wrongly) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 416.7 Td (declined\) because zero-overlap semantic boundaries detached headings and shrank avg chunk) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 402.9 Td (size to 997 chars \(min 1\). Fix: kept recursive 1500/150 default.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 386.6 Td (* 3. src/verify.py Lost 28 Flow Answers \(Nested ZIP + Clean Text\): Initial flow_v1 dropped) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 372.8 Td (from 83/99 \(k8\) to 58/99. Audit revealed two bugs: \(a\) 5 contracts \(doc_3244, doc_3939,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 359 Td (doc_4468, doc_5150, doc_7003\) live inside scan_batch_2019.zip nested inside handover.zip) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 345.2 Td (\(13 answers lost\); \(b\) raw contiguous matching rejected cleaned text where page headers) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 331.4 Td (were stripped \(15 answers lost\). Fix: recursive _read_member_from_zip\(\) + clean contiguous) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 317.6 Td (& >=80% raw 5-gram check \(verify.py:77-203\), lifting verified flow from 58 -> 78 -> 83 ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 303.8 Td (96/99.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 287.5 Td (* 4. Azure Sweden 429 Quota & Reranker Score Calibration: Naive Cohere benchmarking hit) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 273.7 Td (429 Too Many Requests at query 9 \(20,000 TPM / 20 RPM cap\), and BGE-calibrated Adaptive k) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 259.9 Td (\(0.01/0.01\) left Cohere locked at k=12 \(tail scores 0.37-0.77\). Meanwhile ms-marco-MiniLM) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 246.1 Td (dropped BGE recall \(75/95 vs 84/95\), and FP16 ran 2.5x slower on GTX 1650 \(467.96s vs ~3m) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 232.3 Td (FP32\). Fix: retry-after-ms backoff in AzureCohereReranker, FP32 default for local BGE, and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 218.5 Td (Cohere tuning \(0.50/0.65\) yielding 91.9% Right clause.) Tj ET
+0.059 0.420 0.361 rg 42 192.2 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 194.2 Td (8. Git, Commits & Pull Request Evidence) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 174.2 Td (Active working branch: retrieval_owner_aayush \(author identity: Aayush Singh) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 160.2 Td (<202117b3731@wilp.bits-pilani.ac.in>\). Pull requests merged earlier into master: PR #7 \(408b117,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 146.2 Td (retrieval baseline\), plus reviewed/merged cross-role PRs #4 \(eea03e3\), #5 \(3b82ae5\), #8 \(64c3e9c\),) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 132.2 Td (and #9 \(3f523f7\).) Tj ET
+0.059 0.420 0.361 rg 42 96.1999999999997 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 103.2 Td (Commit Hash) Tj ET
+BT /F2 10 Tf 1 1 1 rg 132 103.2 Td (Summary & Key Ownership Changes) Tj ET
+BT /F2 10 Tf 1 1 1 rg 425 103.2 Td (Branch / PR Status) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 10 of 15) Tj ET
+
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 8047 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 734 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 741 Td (Commit Hash) Tj ET
+BT /F2 10 Tf 1 1 1 rg 132 741 Td (Summary & Key Ownership Changes) Tj ET
+BT /F2 10 Tf 1 1 1 rg 425 741 Td (Branch / PR Status) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 673.2 m 570 673.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 721 Td (fc0dc13 ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 707.8 Td (32e42e8 ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 694.6 Td (ce79802 ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 681.4 Td (c300fcf) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 721 Td (Merged master, refactored into src/retrieval/) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 707.8 Td (subfolder, fixed Windows LF SHA-256 verification,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 694.6 Td (recorded Decision 2, added src.mask query screening) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 721 Td (Included in PR #7 \(merged) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 707.8 Td (into master at 408b117\)) Tj ET
+0.96 0.98 0.99 rg 42 612.4 528 60.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 612.4 m 570 612.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 660.2 Td (98efd3a ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 647 Td (d097655 ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 633.8 Td (4f3bb3a ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 620.6 Td (8ad4300) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 660.2 Td (Measured thin \(61/99\), added BM25+Chroma RRF \(68/99,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 647 Td (Decision 6\), SemanticChunker revert \(66/99\), local) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 633.8 Td (ContractRouter \(76/99\), and k=8 expansion \(83/99,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 620.6 Td (Decision 10\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 660.2 Td (On) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 647 Td (origin/retrieval_owner_aa-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 633.8 Td (yush \(pending post-#7 PR) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 620.6 Td (merge to master\)) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 538.4 m 570 538.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 599.4 Td (dd3f23d ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 586.2 Td (5d9ea49 ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 573 Td (4a0c6ff) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 599.4 Td (Merged PR #8 flow-safety-owner; fixed circular) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 586.2 Td (import, verify.py nested ZIP & clean/raw 5-gram,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 573 Td (added retry feedback, flow_v1 \(78/99\) &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 559.8 Td (--include-partial flow_v2_partial \(83/99, Decision) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 546.6 Td (13\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 599.4 Td (On) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 586.2 Td (origin/retrieval_owner_aa-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 573 Td (yush \(pending PR) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 559.8 Td (review/merge\)) Tj ET
+0.96 0.98 0.99 rg 42 477.6 528 60.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 477.6 m 570 477.6 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 525.4 Td (704c7dd ->) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 512.2 Td (454022b) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 525.4 Td (Added BAAI/bge-reranker-base + Adaptive k \(flow_v3:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 512.2 Td (88/99\), *.pdf binary .gitattributes,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 499 Td (AzureCohereReranker with R8 logged_call & 429 retry) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 132 485.8 Td (\(flow_v4: 91/99\), updated docs/PDF) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 525.4 Td (HEAD on) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 512.2 Td (origin/retrieval_owner_aa-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 499 Td (yush \(pushed; pending PR) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 425 485.8 Td (to master\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 467.6 Td (Uncommitted local workspace artifacts remaining outside git index: logs/llm_calls.jsonl \(untracked) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 453.6 Td (runtime call audit log\) and results/sample_thin.jsonl \(untracked smoke output\).) Tj ET
+0.059 0.420 0.361 rg 42 425.6 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 427.6 Td (9. Current Status & Prioritized Takeover Plan) Tj ET
+0.059 0.420 0.361 rg 42 389.6 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 396.6 Td (Priority) Tj ET
+BT /F2 10 Tf 1 1 1 rg 119 396.6 Td (Task / Component) Tj ET
+BT /F2 10 Tf 1 1 1 rg 249 396.6 Td (Current State) Tj ET
+BT /F2 10 Tf 1 1 1 rg 367 396.6 Td (Remaining Work & Owner) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 315.6 m 570 315.6 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 376.6 Td (1. CRITICAL) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 376.6 Td (PR Merge & Official) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 363.4 Td (v1-freeze Run) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 376.6 Td (Retrieval code &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 363.4 Td (flow integration) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 350.2 Td (complete on) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 337 Td (retrieval_owner_aay-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 323.8 Td (ush \(454022b\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 376.6 Td (Team review & merge to master;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 363.4 Td (Evaluation Owner \(Akhil\) tags) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 350.2 Td (v1-freeze & runs client/accept.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 337 Td (test on client/frozen_test.jsonl) Tj ET
+0.96 0.98 0.99 rg 42 215.2 528 100.4 re f
+0.83 0.87 0.91 RG 0.5 w 42 215.2 m 570 215.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 302.6 Td (1. CRITICAL) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 302.6 Td (Complete Open Decision) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 289.4 Td (Records & EVAL_LOG /) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 276.2 Td (FEEDBACK_LOG) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 302.6 Td (Decisions 2, 6, 10) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 289.4 Td (\(changed\), 13) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 276.2 Td (complete; Decisions) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 263 Td (3, 4, 7, 8, 11, 12) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 249.8 Td (open; EVAL_LOG.md &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 236.6 Td (FEEDBACK_LOG.md are) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 223.4 Td (blank templates) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 302.6 Td (Evaluation Owner fills EVAL_LOG.md &) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 289.4 Td (Decisions 3, 7, 11; Flow & Safety) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 276.2 Td (Owner fills Decisions 4, 8, 12; Team) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 263 Td (fills FEEDBACK_LOG.md) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 114.8 m 570 114.8 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 202.2 Td (2. HIGH) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 202.2 Td (Confirm v1-freeze) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 189 Td (Credentials for Chosen) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 175.8 Td (flow_v4) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 202.2 Td (flow_v4) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 189 Td (\(Cohere-rerank-v4.0-) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 175.8 Td (-pro, 91.9% right,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 162.6 Td (6.5% false\) selected) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 149.4 Td (as FINAL; local BGE) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 136.2 Td (\(88.9%/1.6%\) kept as) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 123 Td (fallback) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 202.2 Td (Ensure AZURE_FOUNDRY_SWEDEN_*) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 189 Td (secrets & 20k TPM window \(~7m 26s\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 175.8 Td (are active on v1-freeze runner) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 11 of 15) Tj ET
+
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 6204 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 734 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 741 Td (Priority) Tj ET
+BT /F2 10 Tf 1 1 1 rg 119 741 Td (Task / Component) Tj ET
+BT /F2 10 Tf 1 1 1 rg 249 741 Td (Current State) Tj ET
+BT /F2 10 Tf 1 1 1 rg 367 741 Td (Remaining Work & Owner) Tj ET
+0.96 0.98 0.99 rg 42 633.6 528 100.4 re f
+0.83 0.87 0.91 RG 0.5 w 42 633.6 m 570 633.6 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 721 Td (3. MEDIUM) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 721 Td (Resolve 6) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 707.8 Td (Verification-Declined) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 694.6 Td (Retrieved Clauses) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 721 Td (G013, G098, G110,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 707.8 Td (G111, G127, G140) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 694.6 Td (ranked #1-#5 by) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 681.4 Td (Cohere but declined) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 668.2 Td (by verify/draft) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 655 Td (\(>120 words /) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 641.8 Td (non-contiguous\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 721 Td (Flow & Safety prompt/retry tuning in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 707.8 Td (src/flow.py to split/shorten) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 694.6 Td (>120-word quotes cleanly without) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 681.4 Td (paraphrasing) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 572.8 m 570 572.8 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 620.6 Td (4. LOW) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 620.6 Td (Future Production) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 119 607.4 Td (Scaling \(Post-Build\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 620.6 Td (Not implemented;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 607.4 Td (in-process) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 594.2 Td (Chroma+BM25 suits 40) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 249 581 Td (contracts) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 620.6 Td (Migrate to persistent Chroma/Qdrant) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 607.4 Td (server + auto schema discovery for) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 594.2 Td (500+ unseen contracts & 50) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 367 581 Td (concurrent users) Tj ET
+0.059 0.420 0.361 rg 42 552.8 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 554.8 Td (10. Teammate Takeover & Debugging Guide \('Start Here'\)) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 529.8 Td (10.1 Recommended Reading & Execution Order) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 514.8 Td (* 1. Read Contracts & Interfaces First: Start with docs/DATA_RULES.md ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 501 Td (docs/decisions/02, 06, 10, 13 -> src/retrieval/retrieve.py \(Passage & RetrievalResult\) ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 487.2 Td (src/retrieval/router.py -> src/flow.py.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 470.9 Td (* 2. Environment Setup: Ensure .env contains AZURE_FOUNDRY_API_KEY,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 457.1 Td (AZURE_FOUNDRY_BASE_URL, and \(for Cohere v4\) AZURE_FOUNDRY_SWEDEN_API_KEY +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 443.3 Td (AZURE_FOUNDRY_SWEDEN_BASE_URL. Install requirements.txt.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 427 Td (* 3. Run Verification Before Any Edit: Always run pytest src/test_verify.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 413.2 Td (src/test_flow.py src/test_retrieval_rerank.py \(must show 31 passed\) and inspect accept.py) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 399.4 Td (pii on logs/llm_calls.jsonl.) Tj ET
+0.07 0.10 0.16 rg 42 228.1 528 159 re f
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 372.1 Td (# Rebuild primary-only thin index and 40-file partial index) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 359.1 Td (python -m src.retrieval.index --rebuild) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 346.1 Td (python -m src.retrieval.index --include-partial --index-dir data/index_partial \\) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 333.1 Td (  --rebuild) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 320.1 Td (# Run pytest \(31 fast offline/mocked unit tests\)) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 307.1 Td (python -m pytest src/test_verify.py src/test_flow.py src/test_retrieval_rerank.py) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 294.1 Td (# Run local best \(flow_v3\) or cloud Cohere best \(flow_v4\) on 1 question) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 281.1 Td (python -m src.retrieval.run --use-flow --include-partial --mode hybrid --rerank \\) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 268.1 Td (  --adaptive-k --index-dir data/index_partial \\) Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 255.1 Td (  --question 'Can Purolator terminate without cause?') Tj ET
+BT /F3 10 Tf 0.89 0.92 0.95 rg 52 242.1 Td (python client/accept.py pii --log logs/llm_calls.jsonl) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 213.1 Td (10.2 Common Errors & Safe Modification Guardrails) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 198.1 Td (* ValueError SHA-256 mismatch during index: Verify build_corpus.py ran and check git) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 184.3 Td (autocrlf; never delete expected_sha256 verification.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 168 Td (* HTTPError 429 on Cohere Rerank: Azure Sweden limits to 20,000 TPM / 20 RPM;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 154.2 Td (AzureCohereReranker auto-retries up to 12 times. Wait or switch --reranker-model) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 140.4 Td (BAAI/bge-reranker-base.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 124.1 Td (* Do Not Modify Casually: Never alter src/retrieval/index.py chunk offsets without) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 110.3 Td (rebuilding indexes, never pass unmasked text to LoggedEmbeddings, and never modify) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 96.4999999999999 Td (FakeRetriever compatibility in src/flow.py.) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 12 of 15) Tj ET
+
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 7553 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+0.059 0.420 0.361 rg 42 742 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 744 Td (11. Final Presentation & Viva Preparation Kit) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 719 Td (11.1 Presentation-Ready Storyline) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 704 Td (Amul's Partner Desk needs exact, verifiable answers across 38 primary and 2 partial contracts) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 690 Td (without leaking desk staff PII or inventing clauses. Our baseline dense retriever hit only 61.6%) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 676 Td (right clauses and hallucinated 22.6% false clauses. Through seven measured iterations verified on) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 662 Td (161 golden questions, we added BM25 + Chroma Hybrid RRF \(+7.1 pts\), deterministic zero-PII) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 648 Td (ContractRouter \(cutting false clauses 24.2% -> 6.5%\), k=8 + verified partial inclusion +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 634 Td (nested-ZIP/5-gram verify fixes \(83.8% right, 100% grounded\), local BAAI/bge-reranker-base with) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 620 Td (Adaptive k \(88.9% right, 1.6% false\), and tuned Azure Cohere Rerank v4 Pro reaching 91.9% right) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 606 Td (clauses, 100% grounded citations, and zero PII across 3,886 logged API calls.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 583 Td (11.2 Suggested PPT Slides \(4 Slides for Retrieval\)) Tj ET
+0.059 0.420 0.361 rg 42 550 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 557 Td (Slide # & Title) Tj ET
+BT /F2 10 Tf 1 1 1 rg 172 557 Td (Key Bullet Points) Tj ET
+BT /F2 10 Tf 1 1 1 rg 400 557 Td (Visual / Metric & Core Takeaway) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 462.8 m 570 462.8 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 537 Td (Slide 1: Indexing &) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 523.8 Td (Integrity Gate) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 537 Td (Strict manifest-driven loading \(38) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 523.8 Td (primary + 2 partial separated\); Windows) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 510.6 Td (LF SHA-256 verification; Recursive) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 497.4 Td (1500/150 vs reverted SemanticChunker) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 537 Td (Show index.py LF fix +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 523.8 Td (Decision #2 metric \(Semantic) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 510.6 Td (dropped 68 -> 66\). Takeaway:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 497.4 Td (Clean boundaries & exact) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 484.2 Td (offsets underpin grounded) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 471 Td (quotes.) Tj ET
+0.96 0.98 0.99 rg 42 402 528 60.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 402 m 570 402 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 449.8 Td (Slide 2: Hybrid) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 436.6 Td (Search + Zero-PII) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 423.4 Td (Router) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 449.8 Td (Why dense missed names/IDs; BM25 +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 436.6 Td (Chroma RRF [0.5,0.5]; 4-tier local) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 423.4 Td (ContractRouter ignoring unverified) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 410.2 Td (register parties & PII) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 449.8 Td (Funnel chart: 40 files ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 436.6 Td (Router -> RRF Pool 25. Metric:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 423.4 Td (False clause fell 24.2% ->) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 410.2 Td (6.5%.) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 341.2 m 570 341.2 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 389 Td (Slide 3:) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 375.8 Td (Cross-Encoder) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 362.6 Td (Reranking & Adaptive) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 349.4 Td (k) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 389 Td (Pool=25 closes rank #9-#21 blindspot;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 375.8 Td (BGE FP32 vs MiniLM revert vs Cohere v4) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 362.6 Td (Pro \(32k window, 429 retry\); Adaptive k) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 349.4 Td (\(8..12\) threshold calibration) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 389 Td (Progression bar chart: thin) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 375.8 Td (61.6% -> v2 83.8% -> v3 BGE) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 362.6 Td (88.9% -> v4 Cohere 91.9% \(100%) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 349.4 Td (grounded\).) Tj ET
+0.96 0.98 0.99 rg 42 280.4 528 60.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 280.4 m 570 280.4 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 328.2 Td (Slide 4: Honest) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 315 Td (Limits & Production) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 301.8 Td (Gaps) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 328.2 Td (7 remaining missed Qs \(mostly downstream) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 315 Td (verify >120w\); Azure 20k TPM cap;) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 301.8 Td (curated router metadata & persistent) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 172 288.6 Td (server needed at 500+ docs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 328.2 Td (3 concise honest limits +) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 400 315 Td (3,886 PII-clean pass badge.) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 265.4 Td (11.3 Viva Questions & Verified Answers \(16 Q&A\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 250.4 Td (* Q1. Why keep Recursive 1500/150 chunking instead of SemanticChunker?: We tested) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 236.6 Td (SemanticChunker\(min_chunk_size=500, percentile=95\) + 1500/150 cap on thin_hybrid_sem and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 222.8 Td (measured Right clause drop from 68/99 to 66/99 \(shrank avg chunks to 997 chars with) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 209 Td (0-overlap semantic cuts detaching headings\), so Decision #2 stayed recursive 1500/150.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 192.7 Td (* Q2. Why Hybrid RRF over Chroma-only or BM25-only?: Dense vectors handle paraphrased) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 178.9 Td (legal concepts while BM25 catches exact counterparty names and AGR IDs. Weighted RRF) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 165.1 Td (\(weights=[0.5, 0.5], rrf_k=60\) lifted Right clause +7.1 pts \(61/99 -> 68/99\) in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 151.3 Td (thin_hybrid \(Decision #6\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 135 Td (* Q3. How did ContractRouter slash false clauses from 24.2% to 6.5% without any LLM call?:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 121.2 Td (Global search retrieved plausible boilerplate from unrelated agreements. ContractRouter) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 107.4 Td (resolves explicit doc IDs, reconciled AGR IDs \(fixing swapped AGR-9075/AGR-8142\), and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 93.5999999999999 Td (reviewed party names locally before search, locking retrieval to candidate file\(s\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 77.2999999999999 Td (* Q4. Why exclude register party/owner columns inside ContractRouter?: Per Data Owner) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 13 of 15) Tj ET
+
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 6861 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 752 Td (audit, register party fields have unverified quirks \(e.g. AGR-4789\) and register rows hold) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 738.2 Td (OWNER/EMAIL/PHONE PII. Using reviewed_contract_metadata.json + reconciliation_reviewed.csv) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 724.4 Td (avoids errors and prevents PII leakage.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 708.1 Td (* Q5. Why couldn't a simple RRF score threshold reject unanswerable questions?: RRF sums) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 694.3 Td (inverse ranks \(1/\(rank+60\)\), assigning score 1.0 to the #1 hit regardless of true semantic) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 680.5 Td (match \(Decision 10\). Only calibrated cross-encoders \(BGE sigmoid / Cohere relevance\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 666.7 Td (support meaningful score floors.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 650.4 Td (* Q6. Why did cross-encoder/ms-marco-MiniLM-L-6-v2 perform worse than Hybrid RRF?:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 636.6 Td (Benchmarked on cached pools, MiniLM \(trained on web snippets\) rewarded cover-page party) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 622.8 Td (boilerplate, cutting pool-25 top-8 recall from 84/95 down to 75/95. Replacing it with) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 609 Td (BAAI/bge-reranker-base reached 92/95 by k=12.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 592.700000000001 Td (* Q7. Why did widening the first-stage pool from k_bm25=4 / k=8 to 25 matter so much?:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 578.900000000001 Td (Error analysis on flow_v2_partial's 13 misses showed 7 target clauses sat at BM25 rank) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 565.100000000001 Td (5-17 and Chroma rank 10-21; they never reached top-8 RRF until pool_k expanded to 25.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 548.800000000001 Td (* Q8. Why run local BAAI/bge-reranker-base in FP32 instead of FP16 on your GTX 1650?:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 535.000000000001 Td (Timed benchmark showed FP16 took 467.96s across 2,789 pairs vs ~3m in FP32 because GTX) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 521.200000000001 Td (1650 Turing TU117 lacks FP16 Tensor Cores.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 504.900000000001 Td (* Q9. How does Adaptive k differ between BGE \(0.01/0.01\) and Cohere \(0.50/0.65\)?: BGE's) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 491.100000000001 Td (sigmoid scores decay below 0.01 for irrelevant chunks, whereas Cohere v4 Pro outputs) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 477.300000000001 Td (0.37-0.77 on tail passages. Tuning min_score=0.50 and rel_ratio=0.65 allowed Cohere to) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 463.500000000001 Td (adapt cleanly between min_k=8 and max_k=12.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 447.200000000001 Td (* Q10. Why keep both BAAI/bge-reranker-base and Cohere-rerank-v4.0-pro?: Cohere maximizes) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 433.400000000001 Td (recall \(91/99 = 91.9%, 1 wrong clause\) via its 32k context and multilingual training \(e.g.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 419.600000000001 Td (Hinglish G106\), but hits a 20k TPM quota and 6.5% false clause; local BGE achieves 88.9%) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 405.800000000001 Td (right with only 1.6% false and zero cloud throttling.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 389.500000000001 Td (* Q11. How do you guarantee Cohere rerank API keys and PII do not leak in logs or) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 375.700000000001 Td (requests?: ContractRetriever calls mask_query\(\) first \(src.mask\), and AzureCohereReranker) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 361.900000000001 Td (wraps only {model, query, documents, top_n} in logged_call\(\) while keeping headers/keys) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 348.100000000001 Td (inside closures. Verified via test_cohere_reranker_retries_429_and_logs_without_secrets) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 334.300000000001 Td (and accept.py pii \(3,886 calls\).) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 318.000000000001 Td (* Q12. How are partial contracts \(doc_4857.txt, doc_5288.txt\) handled safely?: Decision 13) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 304.200000000001 Td (keeps them out of data/index/ for thin \(include_partial=False\) and enables them in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 290.400000000001 Td (data/index_partial/ only under R6/R7 verification \(flow_v2_partial+\), recovering 4 valid) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 276.600000000001 Td (golden questions while blocking missing sections.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 260.300000000001 Td (* Q13. What happened to flow_v1 when src/flow.py and src/verify.py were first connected?:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 246.500000000001 Td (Recall dropped 83 -> 58/99 because verify.py didn't inspect nested scan_batch_2019.zip \(5) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 232.700000000001 Td (contracts, 13 answers\) and required raw contiguous match instead of clean contiguous + 80%) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 218.9 Td (raw 5-gram match \(15 answers\). Fixing both recovered 28 answers.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 202.6 Td (* Q14. What happens when a user inputs a missing contract ID or sensitive bank password?:) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 188.8 Td (Missing doc_8983.txt is preserved by ContractRouter so _check_eligibility declines) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 175 Td (deterministically; blocked credentials raise ValueError in mask_query\(\) before retrieval) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 161.2 Td (or LLM calls.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 144.9 Td (* Q15. How do you know the retrieval changes aren't just golden-set noise?: Improvements) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 131.1 Td (exceed 1 standard error across R5 steps: Hybrid RRF \(+7.1 pts vs 4.7 SE\), Router \(+8.1 pts) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 117.3 Td (vs 4.2 SE\), k=8 \(+7.0 pts\), Partial \(+5.0 pts\), BGE \(+5.1 pts\), Cohere \(+8.1 pts over) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 103.5 Td (flow_v2_partial, SE 2.7\). Final proof awaits frozen_test.jsonl.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 87.2000000000004 Td (* Q16. What would you NOT ship yet at enterprise scale \(500+ docs, 50 users\)?: In-process) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 73.4000000000004 Td (Chroma+BM25 \(needs a persistent search server\), curated metadata dependency in) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 14 of 15) Tj ET
+
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 5653 >>
+stream
+0.059 0.420 0.361 rg
+0 784 612 8 re f
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 752 Td (ContractRouter \(needs automated entity indexing\), Azure Sweden 20k TPM cap, and prompt) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 738.2 Td (tuning for the 6 retrieved clauses declined by verify \(>120 words\).) Tj ET
+BT /F2 11.5 Tf 0.059 0.420 0.361 rg 42 716.9 Td (11.4 Plain-English & Project Glossary) Tj ET
+0.059 0.420 0.361 rg 42 683.9 528 22 re f
+BT /F2 10 Tf 1 1 1 rg 47 690.9 Td (Term) Tj ET
+BT /F2 10 Tf 1 1 1 rg 182 690.9 Td (Simple Meaning & Project-Specific Usage) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 636.3 m 570 636.3 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 670.9 Td (Reciprocal Rank Fusion) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 657.7 Td (\(RRF\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 670.9 Td (Combines multiple ranked lists by rewarding top rank positions) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 657.7 Td (\(1/\(rank+60\)\) without needing matched score scales. Used in) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 644.5 Td (_search_hybrid_rrf\(\) to merge BM25 and Chroma.) Tj ET
+0.96 0.98 0.99 rg 42 575.5 528 60.8 re f
+0.83 0.87 0.91 RG 0.5 w 42 575.5 m 570 575.5 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 623.3 Td (Cross-Encoder Reranker) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 623.3 Td (Reads question + passage side by side to judge exact relevance instead) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 610.1 Td (of comparing independent vectors. Used via local) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 596.9 Td (BAAI/bge-reranker-base or Azure Cohere-rerank-v4.0-pro on top 25 RRF) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 583.7 Td (hits.) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 527.9 m 570 527.9 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 562.5 Td (Adaptive k) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 562.5 Td (Dynamically passes fewer chunks \(min_k=8\) when top hits suffice and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 549.3 Td (expands up to max_k=12 when tail relevance stays above) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 536.1 Td (min_score/rel_ratio.) Tj ET
+0.96 0.98 0.99 rg 42 480.3 528 47.6 re f
+0.83 0.87 0.91 RG 0.5 w 42 480.3 m 570 480.3 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 514.9 Td (Grounded vs. Right vs.) Tj ET
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 501.7 Td (False Clause) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 514.9 Td (Grounded = quote appears in cited agreement; Right clause = correct) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 501.7 Td (answer when clause exists \(91/99 in flow_v4\); False clause = falsely) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 488.5 Td (answering when contract lacks the clause \(4/62 = 6.5%\).) Tj ET
+0.83 0.87 0.91 RG 0.5 w 42 432.7 m 570 432.7 l S
+BT /F2 10 Tf 0.09 0.13 0.16 rg 47 467.3 Td (R8 Audit Log / PII Gate) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 467.3 Td (logged_call\(\) records every model/rerank payload to) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 454.1 Td (logs/llm_calls.jsonl so accept.py pii proves zero emails, phones,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 182 440.9 Td (accounts, or staff names left the code.) Tj ET
+0.059 0.420 0.361 rg 42 412.7 4 15 re f
+BT /F2 13.5 Tf 0.05 0.11 0.16 rg 52 414.7 Td (12. Final Quality-Control Audit & Checklist) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 394.7 Td (All 13 audit checks pass for PDF formatting \(every body, table, code, and footer element uses >=) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 380.7 Td (10.0 pt typography, page numbers included, zero unverified claims\): inspected) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 366.7 Td (src/retrieval/{__init__.py, index.py, llm_client.py, retrieve.py, router.py, run.py}, src/{flow.py,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 352.7 Td (verify.py, mask.py, llm_log.py, test_flow.py, test_retrieval_rerank.py}, docs/{DECISIONS.md,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 338.7 Td (CONTRIBUTIONS.md, DATA_RULES.md, EVAL_LOG.md, FEEDBACK_LOG.md}, docs/decisions/{02,06,10,13}*.md,) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 42 324.7 Td (results/golden/*.json, .env.example, and git log.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 306.7 Td (* Sections Incomplete / Pending External Evidence: Official v1-freeze frozen_test.jsonl) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 292.9 Td (run results; Evaluation Owner's docs/EVAL_LOG.md & Decisions 3, 7, 11; Flow & Safety's) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 279.1 Td (Decisions 4, 8, 12; Team Build 3 FEEDBACK_LOG.md; previous vendor report audit; concurrent) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 265.3 Td (multi-user load tests.) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 48 249 Td (* Questions Teammate \(Harshvardhan / Team\) Must Confirm Before Final Sign-Off: \(1\) Are) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 235.2 Td (AZURE_FOUNDRY_SWEDEN_API_KEY & BASE_URL configured cleanly on the v1-freeze runner for our) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 221.4 Td (chosen final flow_v4_cohere_rerank_adaptive \(91.9% right, ~7m 26s/161 Qs\)? \(2\) Can draft\(\)) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 207.6 Td (retry prompting in src/flow.py split >120-word clauses cleanly to recover) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 193.8 Td (G013/G098/G110/G111/G127/G140? \(3\) Have all open Decisions \(#3, #4, #7, #8, #11, #12\) and) Tj ET
+BT /F1 10 Tf 0.09 0.13 0.16 rg 58 180 Td (EVAL_LOG.md / FEEDBACK_LOG.md been filled before merging retrieval_owner_aayush?) Tj ET
+0.85 0.88 0.92 RG 0.6 w 42 44 m 570 44 l S
+BT /F1 10 Tf 0.35 0.42 0.50 rg 42 28 Td (Build 4 Master Handover | Retrieval Owner: Aayush Singh \(hashincludeaayush\)) Tj ET
+BT /F1 10 Tf 0.35 0.42 0.50 rg 508 28 Td (Page 15 of 15) Tj ET
+
+endstream
+endobj
+xref
+0 36
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000221 00000 n 
+0000000318 00000 n 
+0000000420 00000 n 
+0000000515 00000 n 
+0000000661 00000 n 
+0000005789 00000 n 
+0000005935 00000 n 
+0000013808 00000 n 
+0000013956 00000 n 
+0000020797 00000 n 
+0000020945 00000 n 
+0000026987 00000 n 
+0000027135 00000 n 
+0000033065 00000 n 
+0000033213 00000 n 
+0000039217 00000 n 
+0000039365 00000 n 
+0000047702 00000 n 
+0000047850 00000 n 
+0000057190 00000 n 
+0000057338 00000 n 
+0000065917 00000 n 
+0000066065 00000 n 
+0000073481 00000 n 
+0000073629 00000 n 
+0000081729 00000 n 
+0000081877 00000 n 
+0000088134 00000 n 
+0000088282 00000 n 
+0000095888 00000 n 
+0000096036 00000 n 
+0000102950 00000 n 
+0000103098 00000 n 
+trailer
+<< /Size 36 /Root 1 0 R >>
+startxref
+108804
+%%EOF
