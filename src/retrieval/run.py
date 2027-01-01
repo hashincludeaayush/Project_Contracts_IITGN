@@ -5,7 +5,17 @@ import re
 from pathlib import Path
 
 from src.retrieval.llm_client import build_chat_llm, logged_chat
-from src.retrieval.retrieve import ContractRetriever, DEFAULT_INDEX_DIR, Passage
+from src.retrieval.retrieve import (
+    ContractRetriever,
+    DEFAULT_ADAPTIVE_MAX_K,
+    DEFAULT_ADAPTIVE_MIN_K,
+    DEFAULT_ADAPTIVE_MIN_SCORE,
+    DEFAULT_ADAPTIVE_REL_RATIO,
+    DEFAULT_INDEX_DIR,
+    DEFAULT_RERANKER_MODEL,
+    DEFAULT_RERANK_POOL,
+    Passage,
+)
 from src.retrieval.router import ContractRouter
 
 SYSTEM_PROMPT = """You are a contract review assistant for Amul's Partner Desk.
@@ -149,6 +159,14 @@ def main() -> None:
     parser.add_argument("--mode", choices=["hybrid", "thin", "chroma", "bm25"], default="hybrid")
     parser.add_argument("--k", type=int, default=None, help="Passages to retrieve (defaults to 4 for thin/chroma, 8 for hybrid).")
     parser.add_argument("--k-bm25", type=int, default=4)
+    parser.add_argument("--rerank", action="store_true", help="Rerank candidate pool with local CrossEncoder.")
+    parser.add_argument("--reranker-model", default=DEFAULT_RERANKER_MODEL)
+    parser.add_argument("--rerank-pool", type=int, default=DEFAULT_RERANK_POOL)
+    parser.add_argument("--adaptive-k", action="store_true", help="Adaptively pick between --min-k and --max-k passages.")
+    parser.add_argument("--min-k", type=int, default=DEFAULT_ADAPTIVE_MIN_K)
+    parser.add_argument("--max-k", type=int, default=DEFAULT_ADAPTIVE_MAX_K)
+    parser.add_argument("--adaptive-min-score", type=float, default=DEFAULT_ADAPTIVE_MIN_SCORE)
+    parser.add_argument("--adaptive-rel-ratio", type=float, default=DEFAULT_ADAPTIVE_REL_RATIO)
     parser.add_argument("--route-files", action="store_true", help="Filter retrieval to candidate contract files using local reviewed metadata/register.")
     parser.add_argument("--include-partial", action="store_true", help="Allow partial contracts (doc_4857.txt, doc_5288.txt) if indexed.")
     parser.add_argument("--use-flow", action="store_true", help="Run through the R6/R7 LangGraph verification flow (src/flow.py).")
@@ -170,6 +188,14 @@ def main() -> None:
         dimensions=args.dimensions,
         embed_model=args.embed_model,
         load_vectorstore=(args.mode != "bm25"),
+        rerank=args.rerank,
+        reranker_model=args.reranker_model,
+        rerank_pool=args.rerank_pool,
+        adaptive_k=args.adaptive_k,
+        min_k=args.min_k,
+        max_k=args.max_k,
+        adaptive_min_score=args.adaptive_min_score,
+        adaptive_rel_ratio=args.adaptive_rel_ratio,
     )
     router = ContractRouter() if (args.route_files or args.use_flow) else None
     chat_llm = build_chat_llm(model=args.chat_model)

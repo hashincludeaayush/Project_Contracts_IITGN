@@ -61,6 +61,11 @@ def build_flow(
     max_retries: int = 1,
     source_archive=None,
     router: Any = None,
+    rerank: bool | None = None,
+    adaptive_k: bool | None = None,
+    rerank_pool: int | None = None,
+    min_k: int | None = None,
+    max_k: int | None = None,
 ):
     """Build and compile the contract-answer LangGraph workflow."""
 
@@ -85,6 +90,18 @@ def build_flow(
 
     def retrieve(state: FlowState) -> dict:
         try:
+            extra_kwargs: dict[str, Any] = {}
+            if rerank is not None:
+                extra_kwargs["rerank"] = rerank
+            if adaptive_k is not None:
+                extra_kwargs["adaptive_k"] = adaptive_k
+            if rerank_pool is not None:
+                extra_kwargs["rerank_pool"] = rerank_pool
+            if min_k is not None:
+                extra_kwargs["min_k"] = min_k
+            if max_k is not None:
+                extra_kwargs["max_k"] = max_k
+
             if router is not None:
                 route_info = router.resolve(
                     state["masked_question"],
@@ -97,6 +114,7 @@ def build_flow(
                     file_filter=file_filter,
                     include_partial=include_partial,
                     score_threshold=score_threshold,
+                    **extra_kwargs,
                 )
             else:
                 result = retriever.retrieve_with_audit(
@@ -104,6 +122,7 @@ def build_flow(
                     k=k,
                     include_partial=include_partial,
                     score_threshold=score_threshold,
+                    **extra_kwargs,
                 )
         except Exception as error:
             return {
