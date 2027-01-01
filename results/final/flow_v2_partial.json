@@ -1,0 +1,21 @@
+{
+  "name": "flow_v2_partial",
+  "commit": "622536e",
+  "when": "2027-01-02 03:03 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 56,
+  "grounded": 56,
+  "right_clause": 40,
+  "wrong_clause": 3,
+  "wrongly_declined": 17,
+  "correct_decline": 27,
+  "false_clause": 13,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}
